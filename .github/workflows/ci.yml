@@ -34,3 +34,9 @@ jobs:
       # that typecheck alone does not reach.
       - name: Build
         run: npm run build
+
+      # The intake form has to be in the prerendered HTML: a visitor on a slow
+      # phone should see the calculator as soon as the page paints, not after
+      # the bundle hydrates and a catalog round-trip comes back.
+      - name: Prerendered intake form
+        run: npm run check:prerendered-form

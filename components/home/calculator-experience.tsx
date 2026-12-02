@@ -3,6 +3,7 @@
 import * as React from "react"
 import type { CalculatePayload, CalculateResponse } from "@/lib/result"
 import { postCalculate } from "@/lib/result"
+import type { Catalog } from "@/lib/catalog"
 import { CalculatorCard } from "@/components/home/calculator-card"
 import { ResultDocument } from "@/components/result/result-document"
 import { ResultError } from "@/components/result/result-error"
@@ -20,7 +21,12 @@ type Phase =
  * single polite live region announces outcomes. The submit button relabels to
  * "Recalculate" only after a success — never after a failure.
  */
-export function CalculatorExperience() {
+export function CalculatorExperience({
+  initialCatalog,
+}: {
+  /** The build-time catalog, passed from the server so the form ships in the HTML. */
+  initialCatalog: Catalog
+}) {
   const [phase, setPhase] = React.useState<Phase>({ name: "form" })
   const [announcement, setAnnouncement] = React.useState("")
 
@@ -81,6 +87,7 @@ export function CalculatorExperience() {
       </p>
 
       <CalculatorCard
+        initialCatalog={initialCatalog}
         onSubmit={runCalculation}
         submitting={phase.name === "submitting"}
         submitted={hasResult}

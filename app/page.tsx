@@ -13,6 +13,7 @@ import {
   faqLd,
   jsonLdScript,
 } from "@/lib/json-ld"
+import { catalogPayload } from "@/lib/catalog-payload"
 
 /**
  * The Organization (#organization) and WebSite (#website) nodes are referenced
@@ -22,6 +23,14 @@ import {
  * structured data can never drift from the on-page copy.
  */
 const ld = graphLd(organizationLd(), websiteLd(), faqLd(FAQS))
+
+// The intake form is prerendered with the catalog already in hand. Before this
+// the page shipped a skeleton and the first field only appeared after the JS
+// bundle hydrated and a client fetch of /api/catalog came back — on a throttled
+// phone that was seconds after the rest of the page had painted. The catalog is
+// build-time data (same payload the API answers with), so it can go straight
+// into the HTML; SWR still revalidates it in the background.
+const catalog = catalogPayload()
 
 export default function HomePage() {
   return (
@@ -41,7 +50,7 @@ export default function HomePage() {
           </div>
 
           {/* Right column: the calculator (and, after submit, the result) */}
-          <CalculatorExperience />
+          <CalculatorExperience initialCatalog={catalog} />
         </div>
       </Container>
 

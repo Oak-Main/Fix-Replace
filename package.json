@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:security-floor": "node scripts/check-security-floor.mjs",
+    "check:prerendered-form": "node scripts/check-prerendered-form.mjs",
     "smoke:production": "node scripts/smoke-production.mjs"
   },
   "keywords": [

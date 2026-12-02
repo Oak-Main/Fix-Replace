@@ -3,6 +3,7 @@
 import * as React from "react"
 import useSWR from "swr"
 import { fetchCatalog, type Catalog } from "@/lib/catalog"
+import { EARLY_INPUT_SCRIPT, earlyForm, initialForm } from "@/lib/early-form"
 import type { CalculatePayload } from "@/lib/result"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -36,24 +37,41 @@ function validateQuote(value: string): string | null {
 }
 
 interface CalculatorCardProps {
+  /** Build-time catalog from the server: lets the form render in the page's HTML. */
+  initialCatalog: Catalog
   onSubmit: (payload: CalculatePayload) => void
   submitting: boolean
   /** True only after a successful verdict — drives the "Recalculate" relabel. */
   submitted: boolean
 }
 
-export function CalculatorCard({ onSubmit, submitting, submitted }: CalculatorCardProps) {
-  const { data: catalog, isLoading } = useSWR<Catalog>(
+export function CalculatorCard({
+  initialCatalog,
+  onSubmit,
+  submitting,
+  submitted,
+}: CalculatorCardProps) {
+  // The catalog is static build-time data, so the server passes it in and the
+  // form is in the prerendered HTML. Without this the card rendered a skeleton
+  // until the bundle had hydrated AND a client fetch of /api/catalog returned,
+  // which on a slow phone kept the first field off-screen for seconds after
+  // the rest of the page had painted. SWR still revalidates against the API.
+  // Gate on the catalog itself, not SWR's isLoading: isLoading is true on the
+  // first render whenever a request is in flight, fallback data or not.
+  const { data: catalog } = useSWR<Catalog>(
     "/api/catalog",
     fetchCatalog,
-    { revalidateOnFocus: false },
+    { fallbackData: initialCatalog, revalidateOnFocus: false },
   )
 
   return (
     <section
+      id="calculator-card"
       aria-labelledby="calculator-heading"
       className="relative flex scroll-mt-24 flex-col rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) shadow-(--shadow-md)"
     >
+      {/* Records input from the HTML until the form hydrates (lib/early-form.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: EARLY_INPUT_SCRIPT }} />
       <div className="flex flex-col gap-1 p-6 pb-4">
         <div className="flex items-center gap-2">
           <span className="inline-flex size-2 rounded-full bg-(--color-repair)" aria-hidden />
@@ -79,7 +97,7 @@ export function CalculatorCard({ onSubmit, submitting, submitted }: CalculatorCa
         </p>
       </div>
 
-      {isLoading || !catalog ? (
+      {!catalog ? (
         <FormSkeleton />
       ) : (
         <CalculatorForm
@@ -104,22 +122,12 @@ function CalculatorForm({
   submitting: boolean
   submitted: boolean
 }) {
+  // Read once, at hydration: whatever the visitor typed before this code loaded.
+  const early = React.useMemo(earlyForm, [])
+  const [form, setForm] = React.useState<FormState>(() => initialForm(catalog, early))
+  // The form owns its fields from here on; stop recording early input.
+  React.useEffect(() => early?.stop(), [early])
   const firstCategory = catalog.categories[0]
-
-  const [form, setForm] = React.useState<FormState>(() => ({
-    category: firstCategory.id,
-    tier: "mid",
-    age: "",
-    quote: "",
-    component: NOT_SURE,
-    fuel: firstCategory.defaultFuel,
-    locationMode: "metro",
-    metro: catalog.metros[0]?.slug ?? "",
-    zip: "",
-    warranty: false,
-    energyStar: true,
-    upc: "",
-  }))
   const [quoteError, setQuoteError] = React.useState<string | null>(null)
 
   const activeCategory =
