@@ -64,6 +64,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      ARGOS_UPLOAD: ${{ github.event_name != 'workflow_dispatch' || inputs.upload }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -87,8 +89,6 @@ jobs:
 
       - name: Run the visual tests
         working-directory: visual-tests
-        env:
-          ARGOS_UPLOAD: ${{ github.event_name != 'workflow_dispatch' || inputs.upload }}
         run: npx playwright test
 
       - name: Keep failure evidence
