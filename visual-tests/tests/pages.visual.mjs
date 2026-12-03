@@ -49,6 +49,21 @@ for (const [name, path, heading] of PAGES) {
       await page.setViewportSize(viewport);
       await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
+      if (name === "methodology") {
+        // The same seven sources use one layout at a time, never a duplicate
+        // table plus cards. These checks add no captures to the twelve-image suite.
+        const table = page.locator("table");
+        const cards = page.locator("dl");
+        if (viewport.width >= 700) {
+          await expect(table).toBeVisible();
+          await expect(cards).toBeHidden();
+        } else {
+          await expect(table).toBeHidden();
+          await expect(cards).toBeVisible();
+        }
+        await expect(table.locator("tbody tr")).toHaveCount(7);
+        await expect(cards.locator("dt")).toHaveCount(7);
+      }
       await expect.poll(
         () => page.evaluate(() =>
           Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
@@ -58,5 +73,38 @@ for (const [name, path, heading] of PAGES) {
     }
 
     await argosScreenshot(page, name, { viewports: VIEWPORTS, argosCSS: HIDE_CSS });
+
+    if (name === "home") {
+      // Exercise the real keyboard path after the initial-state captures. A
+      // footer can cover a focused control without increasing document width.
+      for (const viewport of VIEWPORTS) {
+        await page.setViewportSize(viewport);
+        await page.goto(path, { waitUntil: "networkidle" });
+        await expect(page.locator("#appliance")).toBeVisible();
+        await page.locator("#calculator-heading").evaluate((element) =>
+          element.scrollIntoView({ block: "start" }),
+        );
+        await page.locator("#appliance").focus();
+        for (let step = 1; step <= 10; step += 1) {
+          await page.keyboard.press("Tab");
+          if (step < 8) continue;
+          const control = page.locator(
+            step === 8 ? "#warranty" : step === 9 ? "#energy-star" : "form summary",
+          );
+          await expect(control).toBeFocused();
+          await expect.poll(
+            () => control.evaluate((element) => {
+              const rect = element.getBoundingClientRect();
+              const hit = document.elementFromPoint(
+                rect.x + rect.width / 2,
+                rect.y + rect.height / 2,
+              );
+              return hit === element || element.contains(hit);
+            }),
+            { message: `Focused calculator control must be unobscured at ${viewport.width}px` },
+          ).toBe(true);
+        }
+      }
+    }
   });
 }

@@ -100,7 +100,7 @@ export default function MethodologyPage() {
       <Container>
         <div className="py-12 pb-24">
           {/* Responsive source table: stacks below 700 px */}
-          <div className="overflow-x-auto">
+          <div className="hidden overflow-x-auto min-[700px]:block">
             <table className="w-full min-w-[600px] border-collapse text-(length:--text-sm)">
               <thead>
                 <tr className="border-b border-(--color-line) text-left text-(length:--text-xs) font-semibold uppercase tracking-[0.1em] text-(--color-muted)">
@@ -128,7 +128,7 @@ export default function MethodologyPage() {
           </div>
 
           {/* Stacked version visible only below 700 px */}
-          <dl className="mt-0 flex flex-col gap-6 [display:none] max-[700px]:[display:flex]">
+          <dl className="mt-0 flex flex-col gap-6 min-[700px]:hidden">
             {SOURCES.map((row) => (
               <div key={row.label} className="rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) p-4">
                 <dt className="font-semibold text-(--color-ink)">{row.label}</dt>
