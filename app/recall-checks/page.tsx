@@ -82,9 +82,9 @@ export default function RecallChecksPage() {
                   rel="noopener noreferrer"
                   className="group flex flex-col gap-2 rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) p-5 transition-colors hover:border-(--color-brand)"
                 >
-                  <div className="flex items-center justify-between gap-4">
+                  <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <span className="font-semibold text-(--color-ink) group-hover:text-(--color-brand)">{resource.name}</span>
-                    <span className="shrink-0 text-(length:--text-xs) text-(--color-muted)">{resource.note}</span>
+                    <span className="max-w-full text-(length:--text-xs) text-(--color-muted) sm:shrink-0">{resource.note}</span>
                   </div>
                   <p className="text-(length:--text-sm) leading-relaxed text-(--color-body)">{resource.description}</p>
                 </a>

@@ -10,18 +10,22 @@ export default defineConfig({
   testMatch: "**/*.visual.mjs",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // The pilot budgets one attempt; reruns require a fresh quota check.
+  retries: 0,
+  workers: process.env.CI ? 1 : undefined,
   reporter: [
     process.env.CI ? ["dot"] : ["list"],
     [
       "@argos-ci/playwright/reporter",
-      // Screenshots are uploaded to Argos only in CI. Local runs just take them.
-      createArgosReporterOptions({ uploadToArgos: !!process.env.CI }),
+      // CI alone never uploads: the workflow must opt in explicitly.
+      createArgosReporterOptions({ uploadToArgos: process.env.ARGOS_UPLOAD === "true" }),
     ],
   ],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "off",
+    locale: "en-US",
+    timezoneId: "America/Los_Angeles",
     // The site follows the system theme and auto-cycles the homepage example
     // unless reduced motion is on; pin both so every run renders the same frame.
     colorScheme: "light",

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* CI and capture scripts are not application style sources. */
+@source not "../.github";
+@source not "../visual-tests";
+
 /* ------------------------------------------------------------------ *
  * RepairOrReplace design tokens
  * Precision instrument meets financial report.
