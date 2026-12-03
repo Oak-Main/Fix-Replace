@@ -1,0 +1,101 @@
+name: Argos visual tests
+
+# This pilot is off unless the repository variable is explicitly enabled.
+# Only the selected internal PR and matching main pushes upload automatically.
+# A manual run captures locally unless its upload input is explicitly selected.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "package*.json"
+      - "next.config.*"
+      - "postcss.config.*"
+      - "tailwind.config.*"
+      - "tsconfig.json"
+      - ".gitignore"
+      - "visual-tests/**"
+      - ".github/workflows/argos.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "package*.json"
+      - "next.config.*"
+      - "postcss.config.*"
+      - "tailwind.config.*"
+      - "tsconfig.json"
+      - ".gitignore"
+      - "visual-tests/**"
+      - ".github/workflows/argos.yml"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload the 12 screenshots to Argos (uses the shared quota)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: argos-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  argos:
+    if: >-
+      ${{ vars.ARGOS_PILOT_ENABLED == 'true' &&
+          (github.event_name != 'pull_request' ||
+           (github.event.pull_request.head.repo.full_name == github.repository &&
+            format('{0}', github.event.pull_request.number) == vars.ARGOS_PILOT_PR)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARGOS_UPLOAD: ${{ github.event_name != 'workflow_dispatch' || inputs.upload }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the site (same steps as the CI workflow)
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install the visual tests
+        working-directory: visual-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run the visual tests
+        working-directory: visual-tests
+        run: npx playwright test
+
+      - name: Keep failure evidence
+        if: ${{ failure() || (!cancelled() && env.ARGOS_UPLOAD != 'true') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fix-replace-visual-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visual-tests/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -428,12 +428,8 @@ function CalculatorForm({
         </details>
       </div>
 
-      {/* Sticky commit bar — the primary action is always reachable */}
-      <div className="sticky bottom-0 z-10 mt-1">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-gradient-to-t from-(--color-surface) to-transparent"
-        />
+      {/* Keep the primary action in flow so it cannot cover focused fields. */}
+      <div className="relative z-10 mt-1">
         <div className="rounded-b-(--radius-lg) border-t border-(--color-line) bg-(--color-surface) px-6 pb-6 pt-4">
           <Button type="submit" size="lg" block disabled={submitting}>
             {submitting
