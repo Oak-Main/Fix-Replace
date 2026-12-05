@@ -5,6 +5,11 @@ import useSWR from "swr"
 import { fetchCatalog, type Catalog } from "@/lib/catalog"
 import type { CalculatePayload } from "@/lib/result"
 import { cn } from "@/lib/utils"
+import {
+  stripQuoteFormatting,
+  validateAge,
+  validateQuote,
+} from "@/lib/validate"
 import { Button } from "@/components/ui/button"
 import { Field, Label, FieldHint, Input, Select } from "@/components/ui/field"
 import { Segmented } from "@/components/ui/segmented"
@@ -25,14 +30,6 @@ interface FormState {
   warranty: boolean
   energyStar: boolean
   upc: string
-}
-
-function validateQuote(value: string): string | null {
-  if (value.trim() === "") return "Enter the repair quote to get a verdict."
-  const n = Number(value)
-  if (!Number.isFinite(n)) return "Enter a valid dollar amount."
-  if (n <= 0) return "The quote must be greater than $0."
-  return null
 }
 
 interface CalculatorCardProps {
@@ -121,6 +118,7 @@ function CalculatorForm({
     upc: "",
   }))
   const [quoteError, setQuoteError] = React.useState<string | null>(null)
+  const [ageError, setAgeError] = React.useState<string | null>(null)
 
   const activeCategory =
     catalog.categories.find((c) => c.id === form.category) ?? firstCategory
@@ -152,17 +150,29 @@ function CalculatorForm({
   }, [form.locationMode])
 
   function onQuoteChange(value: string) {
-    set("quote", value)
+    const stripped = stripQuoteFormatting(value)
+    set("quote", stripped)
     // Clear the error as soon as the user corrects it.
-    if (quoteError && !validateQuote(value)) setQuoteError(null)
+    if (quoteError && !validateQuote(stripped)) setQuoteError(null)
+  }
+
+  function onAgeChange(value: string) {
+    set("age", value)
+    if (ageError && !validateAge(value)) setAgeError(null)
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const err = validateQuote(form.quote)
-    setQuoteError(err)
-    if (err) {
+    const quoteErr = validateQuote(form.quote)
+    setQuoteError(quoteErr)
+    if (quoteErr) {
       document.getElementById("quote")?.focus()
+      return
+    }
+    const ageErr = validateAge(form.age)
+    setAgeError(ageErr)
+    if (ageErr) {
+      document.getElementById("age")?.focus()
       return
     }
 
@@ -239,8 +249,16 @@ function CalculatorForm({
               step={1}
               placeholder="e.g. 7"
               value={form.age}
-              onChange={(e) => set("age", e.target.value)}
+              onChange={(e) => onAgeChange(e.target.value)}
+              onBlur={() => setAgeError(validateAge(form.age))}
+              aria-invalid={ageError ? true : undefined}
+              aria-describedby={ageError ? "age-error" : undefined}
             />
+            {ageError ? (
+              <FieldHint id="age-error" className="text-(--color-danger-ink)">
+                {ageError}
+              </FieldHint>
+            ) : null}
           </Field>
           <Field>
             <Label htmlFor="quote">
@@ -258,10 +276,9 @@ function CalculatorForm({
               </span>
               <Input
                 id="quote"
-                type="number"
+                type="text"
                 inputMode="decimal"
-                min={0}
-                required
+                autoComplete="off"
                 placeholder="260"
                 className="pl-7"
                 value={form.quote}

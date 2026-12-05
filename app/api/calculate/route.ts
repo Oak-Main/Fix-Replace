@@ -39,6 +39,15 @@ const MAX_BODY_BYTES = 10_000
 const UPC_MIN_DIGITS = 12
 const UPC_MAX_DIGITS = 14
 
+/**
+ * Ceilings that keep the pricing math inside IEEE-754's safe range. A quote
+ * above QUOTE_MAX renders absurd dollar strings in the verdict copy; an age
+ * above AGE_MAX overflows the Weibull terms to Infinity and produces NaN in
+ * the result. Both are refused before the engine ever sees them.
+ */
+const QUOTE_MAX = 1_000_000
+const AGE_MAX = 150
+
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX_REQUESTS = 20
 /** Hard ceiling on tracked clients so a distributed flood cannot grow the map. */
@@ -181,13 +190,24 @@ export async function POST(request: Request) {
   if (!Number.isFinite(quote) || quote <= 0) {
     return NextResponse.json({ error: "A repair quote greater than $0 is required." }, { status: 400 })
   }
+  if (quote > QUOTE_MAX) {
+    return NextResponse.json(
+      { error: "The quote must be less than $1,000,000." },
+      { status: 400 },
+    )
+  }
 
-  // Location: metro OR zip.
+  // Location: metro OR zip. A zip is reduced to its digits (a pasted
+  // "60601-1234" or "60 601" still resolves) and capped at 5.
   let location: LocationInput | undefined
   if (isRecord(body.location)) {
     const loc = body.location
-    if (typeof loc.metro === "string" && loc.metro) location = { metro: loc.metro }
-    else if (typeof loc.zip === "string" && loc.zip) location = { zip: loc.zip }
+    if (typeof loc.metro === "string" && loc.metro) {
+      location = { metro: loc.metro }
+    } else if (typeof loc.zip === "string" && loc.zip) {
+      const zipDigits = loc.zip.replace(/\D/g, "").slice(0, 5)
+      if (zipDigits) location = { zip: zipDigits }
+    }
   }
 
   const input: CalculationInput = {
@@ -200,8 +220,9 @@ export async function POST(request: Request) {
   } as CalculationInput
   // A typed 0 is a real answer; a blank field is omitted upstream so we leave
   // ageYears unset (the engine clamps a missing age to 0 the same as a typed 0).
+  // Bounded to AGE_MAX — see the note on QUOTE_MAX above.
   if (typeof body.age === "number" && Number.isFinite(body.age)) {
-    input.ageYears = Math.max(0, Math.round(body.age))
+    input.ageYears = Math.min(AGE_MAX, Math.max(0, Math.round(body.age)))
   }
   if (typeof body.component === "string" && body.component) {
     input.faultComponent = body.component
