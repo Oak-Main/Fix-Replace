@@ -29,9 +29,13 @@ function badge(type: CardType): string {
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
-  const title = searchParams.get("title") ?? "Repair it or replace it? Get a straight answer."
-  const description = searchParams.get("description") ?? "Net-present-cost math on real data — no guesswork, no lead-capture wall."
+  const titleParam = searchParams.get("title") ?? "Repair it or replace it? Get a straight answer."
+  const descriptionParam = searchParams.get("description") ?? "Net-present-cost math on real data — no guesswork, no lead-capture wall."
   const type = (searchParams.get("type") ?? "home") as CardType
+  // Bound the text params so an over-long query string can't balloon the
+  // Satori render; JSX escaping already neutralizes markup in both fields.
+  const title = titleParam.length > 200 ? titleParam.slice(0, 200) + "…" : titleParam
+  const description = descriptionParam.length > 120 ? descriptionParam.slice(0, 120) + "…" : descriptionParam
 
   return new ImageResponse(
     (
@@ -109,7 +113,7 @@ export async function GET(req: NextRequest) {
             marginBottom: 40,
           }}
         >
-          {description.length > 120 ? description.slice(0, 120) + "…" : description}
+          {description}
         </div>
 
         {/* Footer */}

@@ -241,24 +241,27 @@ export async function postReport(
 /* -------------------------------------------------------------------------- */
 
 export const money = (n: number) =>
-  `$${Math.round(n).toLocaleString("en-US")}`
+  Number.isFinite(n) ? `$${Math.round(n).toLocaleString("en-US")}` : "$—"
 
 /** Alias used by the guide/metro templates. */
 export const fmtUSD = money
 
 export const moneyCents = (n: number) =>
-  `$${n.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`
+  Number.isFinite(n)
+    ? `$${n.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`
+    : "$—"
 
 export function years(n: number) {
+  if (!Number.isFinite(n)) return "—"
   const r = Math.round(n * 10) / 10
   return `${r} yr${Math.abs(r - 1) < 0.05 ? "" : "s"}`
 }
 
 export function pct(n: number) {
-  return `${Math.round(n * 100)}%`
+  return Number.isFinite(n) ? `${Math.round(n * 100)}%` : "—"
 }
 
 /** A repair is "past expected life" when almost no median life remains. */

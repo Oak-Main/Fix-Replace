@@ -28,8 +28,12 @@ export interface DecisionOptions {
 
 const DEFAULT_DISCOUNT_RATE = 0.05;
 
-const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
-const years = (n: number) => `${n.toFixed(1)} year${Math.abs(n - 1) < 0.05 ? '' : 's'}`;
+const money = (n: number) =>
+  Number.isFinite(n) ? `$${Math.round(n).toLocaleString('en-US')}` : '$—';
+const years = (n: number) =>
+  Number.isFinite(n)
+    ? `${n.toFixed(1)} year${Math.abs(n - 1) < 0.05 ? '' : 's'}`
+    : '—';
 
 function resolveInputs(input: CalculationInput, labor: ResolvedLabor): ResolvedInput {
   const meta = getApplianceMeta(input.category);
