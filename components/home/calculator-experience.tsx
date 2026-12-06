@@ -23,6 +23,12 @@ type Phase =
 export function CalculatorExperience() {
   const [phase, setPhase] = React.useState<Phase>({ name: "form" })
   const [announcement, setAnnouncement] = React.useState("")
+  // The last successfully computed result. Kept through failures so an error
+  // never wipes a valid verdict off the page.
+  const [lastResult, setLastResult] = React.useState<{
+    payload: CalculatePayload
+    result: CalculateResponse
+  } | null>(null)
 
   const headlineRef = React.useRef<HTMLHeadingElement>(null)
   const errorRef = React.useRef<HTMLHeadingElement>(null)
@@ -35,9 +41,13 @@ export function CalculatorExperience() {
   }, [])
 
   async function runCalculation(payload: CalculatePayload) {
+    // Ignore a re-submit while a request is in flight (Enter key can re-fire
+    // the form even while the button is disabled).
+    if (phase.name === "submitting") return
     setPhase({ name: "submitting", payload })
     try {
       const result = await postCalculate(payload)
+      setLastResult({ payload, result })
       setPhase({ name: "result", payload, result })
     } catch (error) {
       setPhase({ name: "error", payload, error })
@@ -97,7 +107,20 @@ export function CalculatorExperience() {
           />
         )}
         {phase.name === "error" && (
-          <ResultError ref={errorRef} error={phase.error} onRetry={handleRetry} />
+          <>
+            <ResultError ref={errorRef} error={phase.error} onRetry={handleRetry} />
+            {lastResult && (
+              <div className="mt-6">
+                <ResultDocument
+                  ref={headlineRef}
+                  result={lastResult.result}
+                  payload={lastResult.payload}
+                  announce={announce}
+                  onAddUpc={handleAddUpc}
+                />
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
