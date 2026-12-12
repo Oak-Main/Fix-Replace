@@ -80,12 +80,20 @@ function horizon(n: number) {
   return `${r} year${Math.abs(r - 1) < 0.05 ? "" : "s"}`
 }
 
-/** Turn one engine result into the card's verdict line, detail line and gauge. */
+/**
+ * Turn one engine result into the card's verdict line, detail line and gauge.
+ * Verdict and gauge come straight from the engine. A suppressed result has no
+ * verdict to show, so it fails the build instead of inventing a card.
+ */
 export function toCard(context: string, result: CalculationResult): WorkedExampleCard {
   const { npc } = result
-  const replaceWins = npc.advantageOfReplacing >= 0
+  if (result.verdict === "uncertain" || result.gaugePosition === null) {
+    throw new Error(`Worked example has no verdict: ${context}`)
+  }
+  const replaceWins = result.verdict === "replace"
   const gap = dollars(Math.abs(npc.advantageOfReplacing))
   const over = horizon(npc.horizonYears)
+  // The engine marks a close economic call only in its headline copy.
   const close = result.verdictHeadline.startsWith("Lean toward")
 
   const verdict = close
@@ -107,7 +115,7 @@ export function toCard(context: string, result: CalculationResult): WorkedExampl
     verdict,
     tone: replaceWins ? "replace" : "repair",
     detail,
-    value: result.gaugePosition ?? 50,
+    value: result.gaugePosition,
   }
 }
 
