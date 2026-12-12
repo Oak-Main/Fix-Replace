@@ -4,40 +4,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion"
 
-type Tone = "repair" | "replace"
-
-interface Example {
-  context: string
-  verdict: string
-  tone: Tone
-  detail: string
-  /** 0 = definitely repair (left), 100 = definitely replace (right). */
-  value: number
-}
-
-const EXAMPLES: Example[] = [
-  {
-    context: "$260 fan motor · 5-yr refrigerator · Chicago",
-    verdict: "Repair it",
-    tone: "repair",
-    detail: "Keeping it costs $367 less over 13 years.",
-    value: 26,
-  },
-  {
-    context: "$690 bearing job · 13-yr washer · Boston",
-    verdict: "Replace it",
-    tone: "replace",
-    detail: "Replacing saves $907 over 12 years.",
-    value: 96,
-  },
-  {
-    context: "$230 repair · 7-yr dryer · Atlanta",
-    verdict: "Lean toward repairing",
-    tone: "repair",
-    detail: "It's close — $68 apart over 13 years.",
-    value: 42,
-  },
-]
+// Type-only import: the engine itself stays on the server (see app/page.tsx).
+import type { WorkedExampleCard } from "@/lib/worked-examples"
 
 const CYCLE_MS = 4000
 
@@ -46,7 +14,12 @@ const CX = 120
 const CY = 120
 const R = 96
 
-export function WorkedExample() {
+/**
+ * Cards are computed on the server with the calculator's engine
+ * (lib/worked-examples.ts), so the figures always match what the calculator
+ * says for the same inputs.
+ */
+export function WorkedExample({ examples: EXAMPLES }: { examples: WorkedExampleCard[] }) {
   const reduced = usePrefersReducedMotion()
   const [index, setIndex] = React.useState(0)
   const [paused, setPaused] = React.useState(false)

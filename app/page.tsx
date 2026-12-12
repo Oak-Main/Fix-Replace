@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/container"
 import { Hero } from "@/components/home/hero"
 import { WorkedExample } from "@/components/home/worked-example"
+import { buildWorkedExamples } from "@/lib/worked-examples"
 import { CalculatorExperience } from "@/components/home/calculator-experience"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { TrustSection } from "@/components/home/trust-section"
@@ -23,7 +24,10 @@ import {
  */
 const ld = graphLd(organizationLd(), websiteLd(), faqLd(FAQS))
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Built with the calculator's own engine so the cards cannot drift from it.
+  const examples = await buildWorkedExamples()
+
   return (
     <>
       <script
@@ -37,7 +41,7 @@ export default function HomePage() {
           {/* Left column: pitch + worked example */}
           <div className="flex flex-col gap-8">
             <Hero />
-            <WorkedExample />
+            <WorkedExample examples={examples} />
           </div>
 
           {/* Right column: the calculator (and, after submit, the result) */}
