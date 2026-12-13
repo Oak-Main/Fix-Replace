@@ -21,14 +21,22 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="border-t border-(--color-line) bg-(--color-canvas) py-20">
+    <section
+      id="how-it-works"
+      className="border-t border-(--color-line) bg-(--color-canvas) py-20"
+    >
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-(length:--text-3xl) font-semibold text-(--color-ink)">
             How it works
           </h2>
-          <p className="mt-3 text-pretty text-(length:--text-lg) text-(--color-body)">
-            Three steps. No sign-up. Your verdict stays on this page.
+          <p className="mt-3 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body)">
+            RepairOrReplace evaluates appliance repair versus replacement in three
+            transparent steps using two-parameter Weibull survival curves, BLS OEWS
+            49-9031 metro labor rates, and U.S. EIA residential utility costs. Every
+            verdict compares discounted 10-year Net Present Cost streams directly in
+            your browser with zero sign-up walls, zero ads, and every assumption
+            shown alongside a confidence score.
           </p>
         </div>
 
@@ -51,12 +59,18 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
           <Link
             href="/how-it-works"
             className="text-(length:--text-sm) font-medium text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)"
           >
             Read the full methodology →
+          </Link>
+          <Link
+            href="/vs/50-percent-appliance-rule-vs-weibull-npc-math"
+            className="text-(length:--text-sm) font-medium text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)"
+          >
+            Compare 50% rule vs. Weibull NPC →
           </Link>
         </div>
       </Container>

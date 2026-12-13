@@ -35,12 +35,22 @@ export const FAQS = [
 
 export function FaqSection() {
   return (
-    <section className="border-t border-(--color-line) bg-(--color-canvas) py-20">
+    <section
+      id="frequently-asked-questions"
+      className="border-t border-(--color-line) bg-(--color-canvas) py-20"
+    >
       <Container>
         <div className="mx-auto max-w-3xl">
           <h2 className="text-balance text-center text-(length:--text-3xl) font-semibold text-(--color-ink)">
             Frequently asked questions
           </h2>
+          <p className="mt-3 text-center text-pretty text-(length:--text-sm) leading-relaxed text-(--color-body)">
+            These answers explain how RepairOrReplace computes ad-free,
+            lead-wall-free appliance verdicts from Weibull reliability curves,
+            BLS OEWS 49-9031 metro wages, U.S. EIA energy rates, and live CPSC
+            safety recall lookups without storing your personal inputs or gating
+            your financial result behind a signup form.
+          </p>
 
           <div className="mt-10 space-y-4">
             {FAQS.map((f) => (

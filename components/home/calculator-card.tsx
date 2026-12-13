@@ -3,7 +3,8 @@
 import * as React from "react"
 import useSWR from "swr"
 import { fetchCatalog, type Catalog } from "@/lib/catalog"
-import type { CalculatePayload } from "@/lib/result"
+import type { CalculatePayload, CalculateResponse } from "@/lib/result"
+import type { WebMcpSubmitEvent } from "@/types/webmcp"
 import { cn } from "@/lib/utils"
 import {
   stripQuoteFormatting,
@@ -33,21 +34,33 @@ interface FormState {
 }
 
 interface CalculatorCardProps {
-  onSubmit: (payload: CalculatePayload) => void
+  initialCatalog?: Catalog
+  onSubmit: (payload: CalculatePayload) => Promise<CalculateResponse | null>
   submitting: boolean
   /** True only after a successful verdict — drives the "Recalculate" relabel. */
   submitted: boolean
 }
 
-export function CalculatorCard({ onSubmit, submitting, submitted }: CalculatorCardProps) {
+export function CalculatorCard({
+  initialCatalog,
+  onSubmit,
+  submitting,
+  submitted,
+}: CalculatorCardProps) {
   const { data: catalog, isLoading } = useSWR<Catalog>(
     "/api/catalog",
     fetchCatalog,
-    { revalidateOnFocus: false },
+    {
+      fallbackData: initialCatalog,
+      revalidateOnFocus: false,
+      revalidateOnMount: !initialCatalog,
+    },
   )
 
   return (
     <section
+      id="appliance-calculator"
+      data-aeo-interactive="true"
       aria-labelledby="calculator-heading"
       className="relative flex scroll-mt-24 flex-col rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) shadow-(--shadow-md)"
     >
@@ -97,7 +110,7 @@ function CalculatorForm({
   submitted,
 }: {
   catalog: Catalog
-  onSubmit: (payload: CalculatePayload) => void
+  onSubmit: (payload: CalculatePayload) => Promise<CalculateResponse | null>
   submitting: boolean
   submitted: boolean
 }) {
@@ -161,53 +174,124 @@ function CalculatorForm({
     if (ageError && !validateAge(value)) setAgeError(null)
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const quoteErr = validateQuote(form.quote)
+    const nativeEvent = e.nativeEvent as WebMcpSubmitEvent
+    const isAgent =
+      Boolean(nativeEvent?.agentInvoked) &&
+      typeof nativeEvent?.respondWith === "function"
+
+    let effectiveCategory = form.category
+    let effectiveAge = form.age
+    let effectiveQuote = form.quote
+    let effectiveComponent = form.component
+    let effectiveMetro = form.metro
+    let effectiveZip = form.zip
+    let effectiveUpc = form.upc
+
+    if (isAgent) {
+      const fd = new FormData(e.currentTarget)
+      const fdCategory = fd.get("applianceType")
+      const fdAge = fd.get("ageYears")
+      const fdQuote = fd.get("repairQuote")
+      const fdComponent = fd.get("faultComponent")
+      const fdMetro = fd.get("metro")
+      const fdZip = fd.get("zip")
+      const fdUpc = fd.get("upc")
+      if (typeof fdCategory === "string" && fdCategory) effectiveCategory = fdCategory
+      if (typeof fdAge === "string" && fdAge.trim() !== "") effectiveAge = fdAge
+      if (typeof fdQuote === "string" && fdQuote.trim() !== "") {
+        effectiveQuote = stripQuoteFormatting(fdQuote)
+      }
+      if (typeof fdComponent === "string" && fdComponent) effectiveComponent = fdComponent
+      if (typeof fdMetro === "string" && fdMetro) effectiveMetro = fdMetro
+      if (typeof fdZip === "string" && fdZip) effectiveZip = fdZip
+      if (typeof fdUpc === "string" && fdUpc) effectiveUpc = fdUpc
+    }
+
+    const quoteErr = validateQuote(effectiveQuote)
     setQuoteError(quoteErr)
     if (quoteErr) {
-      document.getElementById("quote")?.focus()
+      if (isAgent) {
+        nativeEvent.respondWith?.(Promise.resolve({ error: quoteErr }))
+      } else {
+        document.getElementById("quote")?.focus()
+      }
       return
     }
-    const ageErr = validateAge(form.age)
+    const ageErr = validateAge(effectiveAge)
     setAgeError(ageErr)
     if (ageErr) {
-      document.getElementById("age")?.focus()
+      if (isAgent) {
+        nativeEvent.respondWith?.(Promise.resolve({ error: ageErr }))
+      } else {
+        document.getElementById("age")?.focus()
+      }
       return
     }
+
+    const resolvedCategory =
+      catalog.categories.find((c) => c.id === effectiveCategory) ?? activeCategory
 
     // Build the request payload for the verdict engine. A blank age is omitted
     // entirely; a typed 0 is sent as 0 — they are different answers.
     const payload: CalculatePayload = {
-      category: form.category,
+      category: effectiveCategory,
       tier: form.tier,
-      quote: Number(form.quote),
-      component: form.component === NOT_SURE ? null : form.component,
+      quote: Number(effectiveQuote),
+      component: effectiveComponent === NOT_SURE ? null : effectiveComponent,
       warranty: form.warranty,
       energyStar: form.energyStar,
       location:
         form.locationMode === "metro"
-          ? { metro: form.metro }
-          : { zip: form.zip },
+          ? { metro: effectiveMetro }
+          : { zip: effectiveZip },
     }
-    if (form.age.trim() !== "") payload.age = Number(form.age)
-    if (activeCategory.fuelDependent) payload.fuel = form.fuel
-    if (form.upc.trim() !== "") payload.upc = form.upc.trim()
+    if (effectiveAge.trim() !== "") payload.age = Number(effectiveAge)
+    if (resolvedCategory.fuelDependent) payload.fuel = form.fuel
+    if (effectiveUpc.trim() !== "") payload.upc = effectiveUpc.trim()
 
-    onSubmit(payload)
+    const calculationPromise = onSubmit(payload)
+    if (isAgent) {
+      nativeEvent.respondWith?.(
+        calculationPromise.then((result) => {
+          if (!result) {
+            return { error: "Calculation failed to produce a deterministic verdict." }
+          }
+          return {
+            verdict: result.verdict,
+            applianceType: payload.category,
+            ageYears: payload.age ?? 0,
+            repairQuote: payload.quote,
+            replacementCost: Math.round(result.npc.replaceBreakdown.upfront),
+            repairNpc: Math.round(result.npc.repair),
+            replaceNpc: Math.round(result.npc.replace),
+            netAdvantage: Math.round(result.npc.advantageOfReplacing),
+          }
+        }),
+      )
+    }
   }
 
   const locationLabelFor =
     form.locationMode === "metro" ? "metro-select" : "zip-input"
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      toolname="calculate_appliance_repair_vs_replace_npc"
+      tooldescription="Compute a deterministic appliance repair-vs-replace verdict using Weibull survival modeling, Net Present Cost (NPC) math, localized BLS OEWS 49-9031 labor rates, and U.S. EIA residential energy benchmarks."
+      className="flex flex-col"
+    >
       <div className="flex flex-col gap-5 px-6 pb-4">
         {/* Appliance */}
         <Field>
           <Label htmlFor="appliance">Appliance</Label>
           <Select
             id="appliance"
+            name="applianceType"
+            toolparamdescription="Appliance category slug (e.g., refrigerator_freestanding, dishwasher, washer_frontload, dryer, hvac_central, water_heater)."
             value={form.category}
             onChange={(e) => onCategoryChange(e.target.value)}
           >
@@ -243,6 +327,8 @@ function CalculatorForm({
             <Label htmlFor="age">Age in years</Label>
             <Input
               id="age"
+              name="ageYears"
+              toolparamdescription="Current age of the broken appliance in whole years (0 to 150)."
               type="number"
               inputMode="numeric"
               min={0}
@@ -276,6 +362,8 @@ function CalculatorForm({
               </span>
               <Input
                 id="quote"
+                name="repairQuote"
+                toolparamdescription="Technician out-the-door repair quote in US dollars (USD, strictly greater than 0)."
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
@@ -301,6 +389,8 @@ function CalculatorForm({
           <Label htmlFor="component">Failed part or symptom</Label>
           <Select
             id="component"
+            name="faultComponent"
+            toolparamdescription="Optional failed component identifier for repeat-failure and hazard modeling, or not_sure."
             value={form.component}
             onChange={(e) => set("component", e.target.value)}
           >
@@ -366,6 +456,8 @@ function CalculatorForm({
           {form.locationMode === "metro" ? (
             <Select
               id="metro-select"
+              name="metro"
+              toolparamdescription="Optional US metropolitan labor market slug for BLS OEWS 49-9031 regional repair wage adjustment."
               ref={metroRef}
               value={form.metro}
               onChange={(e) => set("metro", e.target.value)}
@@ -379,6 +471,8 @@ function CalculatorForm({
           ) : (
             <Input
               id="zip-input"
+              name="zip"
+              toolparamdescription="Optional 5-digit US ZIP code for regional labor and state residential energy rate adjustment."
               ref={zipRef}
               inputMode="numeric"
               autoComplete="postal-code"
@@ -432,6 +526,8 @@ function CalculatorForm({
               <Label htmlFor="upc">Model UPC (optional)</Label>
               <Input
                 id="upc"
+                name="upc"
+                toolparamdescription="Optional 12-to-14 digit appliance model UPC for live CPSC SaferProducts.gov recall lookup."
                 inputMode="numeric"
                 placeholder="12-digit code on the label"
                 value={form.upc}

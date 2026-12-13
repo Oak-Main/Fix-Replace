@@ -18,6 +18,7 @@ import { RecallPanel } from "@/components/result/recall-panel"
 import { ProvenancePanel } from "@/components/result/provenance-panel"
 import { PartnerLinks } from "@/components/result/partner-links"
 import { ResultActions } from "@/components/result/result-actions"
+import { AttributionPoll } from "@/components/result/attribution-poll"
 
 export const ResultDocument = React.forwardRef<
   HTMLHeadingElement,
@@ -43,6 +44,9 @@ export const ResultDocument = React.forwardRef<
   return (
     <div className="flex flex-col gap-6">
       <VerdictHero result={result} animate={animate} headlineRef={headlineRef} />
+
+      {/* Stateless 1-tap dark-funnel attribution poll directly beneath the verdict card. */}
+      <AttributionPoll />
 
       {/* One plain sentence — suppressed entirely on the withheld path. */}
       {!withheld && <DriverSentence result={result} />}

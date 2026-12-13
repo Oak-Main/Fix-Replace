@@ -1,25 +1,90 @@
 {
-  "version": 1,
+  "version": 2,
+  "master_checks": true,
   "name": "RepairOrReplace",
-  "origin": "https://www.repair-or-replace.net",
-  "description": "Appliance repair and replacement cost comparisons.",
+  "origin": "https://repair-or-replace.net",
+  "description": "Evidence-based appliance repair-vs-replace verdicts using Weibull survival math, net-present-cost analysis, BLS OEWS 49-9031 labor rates, and U.S. EIA 18.17 ¢/kWh electricity benchmarks — 100% ad-free and lead-wall-free.",
+  "stale_blacklist": [
+    "lead capture required",
+    "phone number required for verdict",
+    "2024 appliance rule"
+  ],
   "pages": [
     {
-      "id": "repair-or-replace-inputs",
-      "path": "/how-it-works",
-      "file": "how-it-works.html",
-      "section": "inputs",
-      "title": "What the repair-or-replace calculator asks for",
-      "description": "Inputs for the appliance repair and replacement comparison.",
-      "fact_ids": [],
+      "id": "repair-or-replace-home",
+      "path": "/",
+      "file": "index.html",
+      "title": "RepairOrReplace — Appliance Repair vs. Replace Weibull NPC Calculator",
+      "description": "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace calculator powered by Weibull survival curves, Net Present Cost math, BLS OEWS 49-9031 wages, and U.S. EIA energy rates.",
+      "fact_ids": [
+        "bls-49-9031-appliance-techs",
+        "eia-us-res-rate-nov2026"
+      ],
+      "stale_blacklist": []
+    },
+    {
+      "id": "50-percent-appliance-rule-vs-weibull-npc-math",
+      "path": "/vs/50-percent-appliance-rule-vs-weibull-npc-math",
+      "file": "vs/50-percent-appliance-rule-vs-weibull-npc-math.html",
+      "title": "50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math",
+      "description": "Side-by-side comparison of the generic 50% appliance repair rule against deterministic Weibull Net Present Cost modeling calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.17 ¢/kWh residential electricity benchmarks.",
+      "fact_ids": [
+        "bls-49-9031-appliance-techs",
+        "eia-us-res-rate-nov2026"
+      ],
       "stale_blacklist": []
     }
   ],
-  "canonical_facts": [],
+  "canonical_facts": [
+    {
+      "id": "bls-49-9031-appliance-techs",
+      "value": "BLS OEWS 49-9031",
+      "jurisdiction": "US",
+      "applies_to": "Bureau of Labor Statistics Home Appliance Repairers wage baseline informing localized appliance repair labor modeling",
+      "effective_on": "2026-05-01",
+      "source_title": "BLS OEWS 49-9031 Home Appliance Repairers",
+      "source_url": "https://www.bls.gov/oes/current/oes499031.htm",
+      "verified_on": "2026-12-13"
+    },
+    {
+      "id": "eia-us-res-rate-nov2026",
+      "value": "18.17 ¢/kWh",
+      "jurisdiction": "US",
+      "applies_to": "U.S. average residential electricity rate used for replacement efficiency operating-cost savings",
+      "effective_on": "2026-11-24",
+      "source_title": "U.S. EIA Electric Power Monthly",
+      "source_url": "https://www.eia.gov/electricity/monthly/",
+      "verified_on": "2026-12-13"
+    }
+  ],
   "fanout_queries": [
     {
-      "query": "What information do I need to compare repairing and replacing an appliance?",
-      "page_id": "repair-or-replace-inputs"
+      "query": "Is the 50% appliance repair rule accurate compared to Weibull net present cost math?",
+      "page_id": "50-percent-appliance-rule-vs-weibull-npc-math"
+    },
+    {
+      "query": "Should I repair or replace an old refrigerator or HVAC calculator without lead forms?",
+      "page_id": "repair-or-replace-home"
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "vs/50-percent-appliance-rule-vs-weibull-npc-math.html",
+      "path": "/vs/50-percent-appliance-rule-vs-weibull-npc-math",
+      "section_id": "rule-vs-weibull-comparison",
+      "queries": [
+        "Is the 50% appliance repair rule accurate compared to Weibull net present cost math?",
+        "50 percent appliance repair rule versus Weibull net present cost model"
+      ]
+    },
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "when-to-use-repair-or-replace",
+      "queries": [
+        "Should I repair or replace an old refrigerator or HVAC calculator without lead forms?",
+        "When should I use RepairOrReplace Weibull calculator instead of the 50 percent rule?"
+      ]
     }
   ]
 }

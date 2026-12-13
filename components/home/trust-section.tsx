@@ -22,14 +22,22 @@ const PRINCIPLES = [
 
 export function TrustSection() {
   return (
-    <section className="border-t border-(--color-line) bg-(--color-surface) py-20">
+    <section
+      id="neutral-by-design"
+      className="border-t border-(--color-line) bg-(--color-surface) py-20"
+    >
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-(length:--text-3xl) font-semibold text-(--color-ink)">
             Neutral by design
           </h2>
-          <p className="mt-3 text-pretty text-(length:--text-lg) text-(--color-body)">
-            We don't sell appliances, repairs, or your data. The math is the product.
+          <p className="mt-3 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body)">
+            RepairOrReplace keeps the repair-versus-replace verdict screen 100%
+            ad-free, phone-number-free, and lead-wall-free because financial math
+            should never be distorted by paid rankings or gated behind contact
+            forms. Every discount rate, Weibull lifespan curve, BLS wage baseline,
+            and EIA electricity input is published openly so homeowners can audit
+            the calculation independently.
           </p>
         </div>
 

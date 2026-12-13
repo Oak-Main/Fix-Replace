@@ -44,6 +44,8 @@ export function WorkedExample({ examples: EXAMPLES }: { examples: WorkedExampleC
 
   return (
     <section
+      id="worked-examples"
+      data-aeo-interactive="true"
       aria-labelledby="worked-example-heading"
       className="rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) p-5 shadow-(--shadow-sm)"
       onMouseEnter={() => setPaused(true)}

@@ -13,6 +13,7 @@ export const primaryLinks: NavLink[] = [
 
 /* Additional links surfaced only in the mobile drawer. */
 export const secondaryLinks: NavLink[] = [
+  { label: "50% rule vs. Weibull NPC", href: "/vs/50-percent-appliance-rule-vs-weibull-npc-math" },
   { label: "Methodology", href: "/methodology" },
   { label: "Recall checks", href: "/recall-checks" },
   { label: "For technicians", href: "/for-technicians" },
@@ -25,6 +26,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     heading: "Product",
     links: [
       { label: "Calculator", href: "/#calculator-heading" },
+      { label: "50% rule vs. Weibull NPC", href: "/vs/50-percent-appliance-rule-vs-weibull-npc-math" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Methodology", href: "/methodology" },
       { label: "Local repair costs", href: "/local-costs" },
