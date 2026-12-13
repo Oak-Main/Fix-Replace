@@ -73,6 +73,32 @@ export function websiteLd(): Record<string, unknown> {
   }
 }
 
+/** WebApplication JSON-LD for the interactive appliance decision calculator. */
+export function webApplicationLd(opts?: {
+  dateModified?: string
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/#calculator`,
+    name: `${SITE_NAME} Appliance Repair vs. Replace Calculator`,
+    url: SITE_URL,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    dateModified: opts?.dateModified ?? "2026-12-13",
+    description:
+      "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace decision calculator using Weibull survival probability, Net Present Cost (NPC) math, BLS OEWS 49-9031 labor rates, and U.S. EIA residential energy benchmarks (18.17 ¢/kWh).",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+  }
+}
+
 /** Article JSON-LD for guide and editorial pages. */
 export function articleLd(opts: {
   url: string

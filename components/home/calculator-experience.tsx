@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import type { Catalog } from "@/lib/catalog"
 import type { CalculatePayload, CalculateResponse } from "@/lib/result"
 import { postCalculate } from "@/lib/result"
 import { CalculatorCard } from "@/components/home/calculator-card"
@@ -20,7 +21,11 @@ type Phase =
  * single polite live region announces outcomes. The submit button relabels to
  * "Recalculate" only after a success — never after a failure.
  */
-export function CalculatorExperience() {
+export function CalculatorExperience({
+  initialCatalog,
+}: {
+  initialCatalog?: Catalog
+}) {
   const [phase, setPhase] = React.useState<Phase>({ name: "form" })
   const [announcement, setAnnouncement] = React.useState("")
   // The last successfully computed result. Kept through failures so an error
@@ -40,17 +45,21 @@ export function CalculatorExperience() {
     requestAnimationFrame(() => setAnnouncement(msg))
   }, [])
 
-  async function runCalculation(payload: CalculatePayload) {
+  async function runCalculation(
+    payload: CalculatePayload,
+  ): Promise<CalculateResponse | null> {
     // Ignore a re-submit while a request is in flight (Enter key can re-fire
     // the form even while the button is disabled).
-    if (phase.name === "submitting") return
+    if (phase.name === "submitting") return null
     setPhase({ name: "submitting", payload })
     try {
       const result = await postCalculate(payload)
       setLastResult({ payload, result })
       setPhase({ name: "result", payload, result })
+      return result
     } catch (error) {
       setPhase({ name: "error", payload, error })
+      return null
     }
   }
 
@@ -91,6 +100,7 @@ export function CalculatorExperience() {
       </p>
 
       <CalculatorCard
+        initialCatalog={initialCatalog}
         onSubmit={runCalculation}
         submitting={phase.name === "submitting"}
         submitted={hasResult}

@@ -16,6 +16,8 @@ export function PartnerLinks({
     // Deliberately flatter than the analysis panels: no elevation, muted surface,
     // so these read as optional and clearly separate from the verdict.
     <section
+      id="optional-next-steps"
+      data-aeo-interactive="true"
       aria-labelledby="partner-heading"
       className="rounded-(--radius-lg) bg-(--color-surface-2) p-5 print:hidden"
     >
