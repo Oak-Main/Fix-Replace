@@ -1,0 +1,3 @@
+public/llms.txt text eol=lf
+public/aeo/*.md text eol=lf
+public/_aeo_kv/** text eol=lf

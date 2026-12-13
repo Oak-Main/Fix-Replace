@@ -34,3 +34,6 @@ jobs:
       # that typecheck alone does not reach.
       - name: Build
         run: npm run build
+
+      - name: Verify public AEO mirrors
+        run: python3 scripts/check-aeo-next.py

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "RepairOrReplace",
+  "origin": "https://www.repair-or-replace.net",
+  "description": "Appliance repair and replacement cost comparisons.",
+  "pages": [
+    {
+      "id": "repair-or-replace-inputs",
+      "path": "/how-it-works",
+      "file": "how-it-works.html",
+      "section": "inputs",
+      "title": "What the repair-or-replace calculator asks for",
+      "description": "Inputs for the appliance repair and replacement comparison.",
+      "fact_ids": [],
+      "stale_blacklist": []
+    }
+  ],
+  "canonical_facts": [],
+  "fanout_queries": [
+    {
+      "query": "What information do I need to compare repairing and replacing an appliance?",
+      "page_id": "repair-or-replace-inputs"
+    }
+  ]
+}

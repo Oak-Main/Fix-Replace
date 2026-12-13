@@ -1,0 +1,7 @@
+# RepairOrReplace
+
+> Appliance repair and replacement cost comparisons.
+
+## Public guides
+
+- [What the repair-or-replace calculator asks for](<https://www.repair-or-replace.net/aeo/repair-or-replace-inputs.md>) – Inputs for the appliance repair and replacement comparison.
