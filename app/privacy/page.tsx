@@ -37,7 +37,7 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: "Analytics and advertising",
-    body: "We use analytics tools to learn which pages people read, and as the site grows we plan to show ads from advertising networks. These tools may set cookies or similar identifiers and collect usage data such as pages viewed, approximate location derived from IP address, device type and referring site. We name each tool on this page when we turn it on. In use today: Google Analytics 4 (Google LLC), which sets first-party cookies to count visits and pages viewed. No ads run yet. What you type into the calculator is never sent to analytics, and we do not sell your data.",
+    body: "We use analytics tools to learn which pages people read, and as the site grows we plan to show ads from advertising networks. These tools may set cookies or similar identifiers and collect usage data such as pages viewed, approximate location derived from IP address, device type and referring site. We name each tool on this page when we turn it on. In use today: Google Analytics 4 (Google LLC), which sets first-party cookies to count visits and pages viewed, and Cloudflare Web Analytics (Cloudflare, Inc.), which Cloudflare adds to each page as it leaves its network and which sets no cookies. No ads run yet. What you type into the calculator is never sent to analytics, and we do not sell your data.",
   },
   {
     heading: "Shareable result links",
