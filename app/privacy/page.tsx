@@ -8,18 +8,18 @@ import { ORG, ORG_ADDRESS_LINE, SITE_URL, ogImageUrl } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "RepairOrReplace does not sell your data or build profiles. Calculator inputs stay in your session, no tracking cookies are set, and the only measurement is aggregate Google Analytics — no ad cookies, no profiles.",
+    "What RepairOrReplace collects: calculator inputs stay in your session and are never sold. Google Analytics counts visits, and ads may follow as the site grows.",
   alternates: { canonical: `${SITE_URL}/privacy` },
   openGraph: {
     title: "Privacy Policy — RepairOrReplace",
-    description: "No ad cookies, no data sold, no profiling. Aggregate Google Analytics only; your inputs stay in your session.",
+    description: "Your calculator inputs stay in your session and are never sold. Google Analytics counts visits; ads may follow as the site grows.",
     url: `${SITE_URL}/privacy`,
     images: [
       {
         url: ogImageUrl({
           type: "editorial",
           title: "Privacy Policy",
-          description: "No ad cookies, no data sold, no profiling. Aggregate analytics only.",
+          description: "What we collect, what we use for analytics, and what we never sell.",
         }),
         width: 1200,
         height: 630,
@@ -36,8 +36,8 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
     body: "Nothing that identifies you. The calculator inputs you enter — appliance type, age, repair quote — are processed in your browser and on our servers to generate a result. They are not stored, logged, or associated with any identifier. There is one narrow exception, and it is not about your inputs: to stop automated abuse, the calculator API holds the IP address a request arrives from in server memory for up to one minute, purely as a request counter. That address is never written to disk, never linked to your inputs, and never used to build a profile of you.",
   },
   {
-    heading: "Cookies and tracking",
-    body: "We do not set cookies for advertising or individual tracking. We load Google Analytics in its privacy-respecting configuration to count aggregate page views — no advertising cookies, no cross-site profiles, and nothing is sold or shared. What you type into the calculator never leaves your session and is never sent to analytics. If this configuration ever changes, we will update this policy here first.",
+    heading: "Analytics and advertising",
+    body: "We use analytics tools to learn which pages people read, and as the site grows we plan to show ads from advertising networks. These tools may set cookies or similar identifiers and collect usage data such as pages viewed, approximate location derived from IP address, device type and referring site. We name each tool on this page when we turn it on. In use today: Google Analytics 4 (Google LLC), which sets first-party cookies to count visits and pages viewed. No ads run yet. What you type into the calculator is never sent to analytics, and we do not sell your data.",
   },
   {
     heading: "Shareable result links",
@@ -74,8 +74,8 @@ export default function PrivacyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
         eyebrow="Legal"
         heading="Privacy policy"
-        lede="No ad cookies, no data sold, no profiling. Aggregate analytics only; your inputs stay in your session."
-        provenanceLine="Effective November 13, 2026"
+        lede="Your calculator inputs stay in your session and are never sold. Google Analytics counts visits, and ads may follow as the site grows."
+        provenanceLine="Effective December 22, 2026"
       />
       <Container>
         <div className="mx-auto max-w-[68ch] py-12 pb-24">

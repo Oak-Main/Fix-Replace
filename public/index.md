@@ -90,7 +90,7 @@ We use Weibull lifespan curves fitted to NAHB and InterNACHI data, localized BLS
 
 We cover the 12 major household appliance types that account for most repair-or-replace decisions. If yours isn't listed, the math won't be accurate — we'd rather not guess.
 
-No. Your inputs stay in your browser. We don't track you, and we don't sell data. The only server call is the calculation itself, which is stateless.
+No. Your inputs stay in your browser, and we don't sell data. The only server call is the calculation itself, which is stateless. Google Analytics counts page visits; the privacy policy names every tool we use.
 
 They're based on real part costs and localized labor rates, but every repair is different. Use the verdict as a starting point, then get a second quote if the numbers are close. We show you exactly how we calculated everything.
 
