@@ -95,7 +95,7 @@ export default function RootLayout({
       className={`bg-background ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="font-sans antialiased">
-        {/* GA4 aggregate analytics (GSC Ops BATCH-1 native tag; disclosed in /privacy) */}
+        {/* GA4 analytics (GSC Ops BATCH-1 native tag; named in /privacy) */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-RSMKQ5ZTYN" strategy="afterInteractive" />
         <Script id="ga4-init" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RSMKQ5ZTYN');`}</Script>
         <ThemeProvider

@@ -52,7 +52,7 @@ export default function AboutPage() {
               RepairOrReplace runs net-present-cost math on your appliance situation and tells you which option costs less over the remaining useful life. It uses real data from the Bureau of Labor Statistics, the Energy Information Administration, and NAHB housing surveys — not invented averages or affiliate-padded estimates.
             </p>
             <p>
-              There are no ads, no email walls, no partner links above the analysis, and no data captured. Your inputs stay in your browser session and are discarded when you close the tab.
+              There are no email walls and no partner links above the analysis. Your inputs stay in your browser session and are discarded when you close the tab.
             </p>
             <p>
               Partner links appear after the verdict, clearly labelled, so you can act on the recommendation if you choose. They never influence the calculation. The model would recommend repair even if every partner link on the page were a retailer selling replacements.

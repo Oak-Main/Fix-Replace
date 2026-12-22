@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: "Do you store my information?",
-    a: "No. Your inputs stay in your browser. We don't track you, and we don't sell data. The only server call is the calculation itself, which is stateless.",
+    a: "No. Your inputs stay in your browser, and we don't sell data. The only server call is the calculation itself, which is stateless. Google Analytics counts page visits; the privacy policy names every tool we use.",
   },
   {
     q: "Can I trust the repair cost estimates?",
