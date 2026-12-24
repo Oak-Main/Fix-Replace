@@ -146,7 +146,7 @@ drift out of sync with the engine.
   "energy": { "annualOldCost": 59, "annualNewCost": 43, "annualSavings": 16, "localized": true },
   "confidence": { "score": 90, "level": "high", "suppressed": false, "factors": [], "warnings": [] },
   "safety": { "professionalRequired": true, "diySuppressed": true, "hazards": ["gas"], "messages": ["…"] },
-  "recall": { "status": "clear", "matches": [] },
+  "recall": { "status": "no_match", "matches": [] },
   "monetization": { "affiliateLinks": [], "showDisplayAds": false, "disclosure": "…" },
   "provenance": [{ "label": "…", "source": "…" }]
 }
