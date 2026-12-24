@@ -16,6 +16,13 @@ export function EnergyPanel({
   const savings = energy.annualSavings
   const hasGas = energy.gasRate != null && energy.gasRate > 0
 
+  const usage = [
+    energy.annualOldKwh > 0 ? `${Math.round(energy.annualOldKwh).toLocaleString("en-US")} kWh/yr` : null,
+    energy.annualOldTherms > 0 ? `${Math.round(energy.annualOldTherms)} therms/yr` : null,
+  ]
+    .filter(Boolean)
+    .join(" + ")
+
   return (
     <Panel
       title="Energy"
@@ -56,6 +63,12 @@ export function EnergyPanel({
             <span className="text-(length:--text-xs) text-(--color-muted)"> /kWh</span>
           </dd>
         </div>
+        <div className="flex flex-col gap-0.5">
+          <dt className="text-(length:--text-xs) text-(--color-muted)">Current unit uses</dt>
+          <dd className="readout text-(length:--text-base) font-medium text-(--color-ink)">
+            {usage}
+          </dd>
+        </div>
         {hasGas && (
           <div className="flex flex-col gap-0.5">
             <dt className="text-(length:--text-xs) text-(--color-muted)">Natural gas</dt>
@@ -66,6 +79,9 @@ export function EnergyPanel({
           </div>
         )}
       </dl>
+      <p className="mt-4 text-pretty text-(length:--text-xs) leading-relaxed text-(--color-muted)">
+        Based on the age you entered: {energy.oldUsageBasis}. Your model may use more or less.
+      </p>
     </Panel>
   )
 }

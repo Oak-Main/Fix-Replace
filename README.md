@@ -64,7 +64,7 @@ call with evidence rather than a guess.
 - **Federal recall lookup** — optional CPSC SaferProducts.gov lookup by UPC,
   fetched live per request with a 5-second timeout; never blocks the economic
   result.
-- **Neutral monetization** — affiliate and lead-gen placements are computed
+- **Neutral monetization** — affiliate placements are computed
   *after* and *separately from* the verdict, and always carry an FTC disclosure.
 - **Full provenance** — every user-facing figure is labeled with its source
   (NAHB, InterNACHI, BLS, EIA, CPSC).
@@ -166,7 +166,7 @@ Fix-Replace/
 │   │   ├── npc.ts            #   Net Present Cost comparison
 │   │   ├── safety.ts         #   hazard hard-stops / DIY suppression
 │   │   ├── confidence.ts     #   confidence scoring + predatory-quote suppression
-│   │   ├── monetization.ts   #   affiliate/lead-gen block (post-verdict)
+│   │   ├── monetization.ts   #   affiliate link block (post-verdict)
 │   │   ├── decision.ts       #   orchestrator: inputs -> CalculationResult
 │   │   ├── catalog.ts        #   UI catalog builder (categories, tiers, metros)
 │   │   └── index.ts          #   public surface of the core library
@@ -390,21 +390,20 @@ computes them):
     "warnings": []
   },
   "recall": {
-    "status": "clear",
+    "status": "no_match",
     "matches": [],
-    "note": "No open federal recall found for this UPC."
+    "note": "This does not mean the appliance is free of recalls. ..."
   },
   "monetization": {
     "affiliateLinks": [
       { "kind": "new_unit", "label": "Shop Dishwasher", "merchant": "The Home Depot", "url": "https://www.homedepot.com/s/budget%20Dishwasher" }
     ],
-    "leadGen": [],
     "showDisplayAds": false,
-    "disclosure": "Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links, and a referral fee if you request a quote from a local pro. These partnerships never influence your result above or which repair-vs-replace verdict we show."
+    "disclosure": "Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links. These links never influence your result above or which repair-vs-replace verdict we show."
   },
   "provenance": [
     { "label": "Appliance lifespans (by brand tier)", "source": "NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart" },
-    { "label": "Regional labor rates", "source": "BLS OEWS occupation 49-9031 (Home Appliance Repairers), May 2024" },
+    { "label": "Regional labor rates", "source": "BLS OEWS occupation 49-9031 (Home Appliance Repairers), May 2025; Los Angeles, CA area mean wage $29.51/hr" },
     { "label": "Energy rates", "source": "EIA residential electricity & natural gas rates (CA state rates)" },
     { "label": "Removal & disposal costs", "source": "National appliance-removal cost survey ($109–$244 typical)" },
     { "label": "Safety recalls", "source": "CPSC SaferProducts.gov Recall API" },
@@ -416,7 +415,9 @@ computes them):
 When the confidence logic suppresses the verdict (e.g. a predatory quote),
 `verdict` is `"uncertain"` and `gaugePosition` is `null`.
 
-`recall.status` is one of `active`, `clear`, `unavailable`, or `not_checked`.
+`recall.status` is one of `active`, `no_match`, `unavailable`, or `not_checked`.
+`no_match` is never an all-clear: many recall notices list only brand, model and
+serial numbers, so a recalled unit can return nothing for its barcode.
 The route distinguishes the last two deliberately: `not_checked` means the user
 supplied no UPC, so the UI can invite them to run a check instead of showing a
 false "recall check unavailable." An engine failure returns `500`.
@@ -425,8 +426,7 @@ false "recall check unavailable." An engine failure returns `500`.
 
 Report sharing is **not implemented**. The endpoint returns `503` with
 `{ "error": "Sharing is not available yet.", "disabled": true }`, and the client
-treats a `503` as "sharing is turned off" — it disables the button rather than
-offering a retry that could never succeed. The `/r` viewer page exists and is
+offers no Share button. The `/r` viewer page exists and is
 wired to `GET /api/report?id=`, so restoring the feature is a matter of
 implementing persistence behind this route.
 
@@ -583,7 +583,8 @@ at these seams:
 | Domain | File | Source | How to make it live |
 | --- | --- | --- | --- |
 | Appliance lifespans (by tier) | `src/data/lifespans.ts` | NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart | Refresh bands from the source charts; keep the `[low, high]` IQR convention. |
-| Labor rates | `src/data/laborRates.ts` | BLS OEWS occupation **49-9031** (Home Appliance Repairers), May 2024 | Expand the metro/ZIP/state tables from the full BLS crosswalk, or move `resolveLabor` behind a data store if the grid outgrows the bundle. |
+| Energy use by age | `src/data/applianceEnergy.ts` | Federal efficiency standards (10 CFR 430.32), ENERGY STAR criteria; estimates are marked in the file | Add a vintage when a new standard takes effect. |
+| Labor rates | `src/data/laborRates.ts` | BLS OEWS occupation **49-9031** (Home Appliance Repairers), May 2025 | Re-read every BLS series listed in the file for each new release. Expand the metro/ZIP tables from the full BLS crosswalk, or move `resolveLabor` behind a data store if the grid outgrows the bundle. |
 | Energy rates | `src/data/energyRates.ts` | EIA residential electricity & natural gas rates | Refresh the per-state series from EIA on a release cadence, or fetch and cache them if per-request freshness is ever needed. |
 | Component costs & hazards | `src/data/partCosts.ts` | Strategy-brief cost bands; industry norms | Calibrate bands against observed quotes once any usage logging exists. |
 | Removal / disposal | `src/data/ancillary.ts` | National appliance-removal cost survey ($109–$244 typical) | Regionalize disposal like labor. |
@@ -638,7 +639,7 @@ of the calculation core, and what is roadmap rather than built — see
   DIY guidance by design and routes the user to a licensed professional.
   Refrigerant work legally requires EPA Section 608 certification.
 - **Neutral by construction.** The verdict is computed before, and independently
-  of, any monetization. Affiliate and lead-gen placements are rendered in a
+  of, any monetization. Affiliate placements are rendered in a
   physically separate block and always carry an FTC-compliant disclosure; the
   result screen never runs display ads.
 - **No lead-capture wall.** The core calculator is usable anonymously — no

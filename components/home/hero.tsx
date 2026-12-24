@@ -12,7 +12,7 @@ const KEY_FACTS = [
     label: "BLS OEWS 49-9031 labor",
     detail: "Regional repair labor multipliers map 22 U.S. metro markets to Home Appliance Repairers wage data.",
     sourceLabel: "BLS OEWS 49-9031",
-    href: "https://www.bls.gov/oes/current/oes499031.htm",
+    href: "https://www.bls.gov/oes/tables.htm",
   },
   {
     label: "U.S. EIA 18.17 ¢/kWh",
@@ -28,7 +28,7 @@ const KEY_FACTS = [
   },
   {
     label: "Live CPSC recall check",
-    detail: "Optional 12–14 digit UPC lookups query open safety recalls so free remedies override paid repairs.",
+    detail: "Optional 12–14 digit UPC lookups look for a match in the federal recall database. Many recalls list only model numbers.",
     sourceLabel: "CPSC SaferProducts.gov",
     href: "https://www.saferproducts.gov/",
   },
@@ -42,7 +42,7 @@ export function Hero() {
           Free appliance decision tool
         </span>
         <span className="text-(--color-muted) tabular-nums">
-          Last updated: 2026-12-13 · Calibrated to BLS OEWS 49-9031 &amp; U.S. EIA (18.17 ¢/kWh)
+          Last updated: 2026-12-24 · Calibrated to BLS OEWS 49-9031 &amp; U.S. EIA (18.17 ¢/kWh)
         </span>
       </div>
 

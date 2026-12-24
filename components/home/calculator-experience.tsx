@@ -16,15 +16,18 @@ type Phase =
 
 /**
  * Owns the calculator's submit → result/error state machine. The form stays
- * mounted (so inputs are never lost); the result renders below it. Focus moves
+ * mounted (so inputs are never lost); the result renders below it at full width. Focus moves
  * to the verdict headline on success and to the error heading on failure, and a
  * single polite live region announces outcomes. The submit button relabels to
  * "Recalculate" only after a success — never after a failure.
  */
 export function CalculatorExperience({
   initialCatalog,
+  intro,
 }: {
   initialCatalog?: Catalog
+  /** Left column beside the form. The result spans both columns below it. */
+  intro?: React.ReactNode
 }) {
   const [phase, setPhase] = React.useState<Phase>({ name: "form" })
   const [announcement, setAnnouncement] = React.useState("")
@@ -99,12 +102,15 @@ export function CalculatorExperience({
         {announcement}
       </p>
 
-      <CalculatorCard
-        initialCatalog={initialCatalog}
-        onSubmit={runCalculation}
-        submitting={phase.name === "submitting"}
-        submitted={hasResult}
-      />
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+        {intro}
+        <CalculatorCard
+          initialCatalog={initialCatalog}
+          onSubmit={runCalculation}
+          submitting={phase.name === "submitting"}
+          submitted={hasResult}
+        />
+      </div>
 
       <div ref={resultRegionRef} className="scroll-mt-24">
         {phase.name === "result" && (
@@ -112,7 +118,6 @@ export function CalculatorExperience({
             ref={headlineRef}
             result={phase.result}
             payload={phase.payload}
-            announce={announce}
             onAddUpc={handleAddUpc}
           />
         )}
@@ -125,7 +130,6 @@ export function CalculatorExperience({
                   ref={headlineRef}
                   result={lastResult.result}
                   payload={lastResult.payload}
-                  announce={announce}
                   onAddUpc={handleAddUpc}
                 />
               </div>

@@ -3,8 +3,8 @@ title: "Repair it or replace it? Get a straight answer."
 canonical_url: "https://repair-or-replace.net/"
 route: "/"
 article_id: "repair-or-replace-calculator"
-last_updated: "2026-12-13"
-content_sha256: "80e7d920fd59de4772577d97dbe0494a92724870cc95e1994d6dd129e65c8ae6"
+last_updated: "2026-12-24"
+content_sha256: "07d67464c838b10e0c3f8b71fb2fdb681a24e14dd5ae33ece6cd3dad3d0f98b2"
 description: "A free, evidence-based decision utility that tells you whether to repair or replace a major household appliance — using net-present-cost math, Weibull lifespan modeling, and localized rate data. No signup, no paywall."
 ---
 # Repair it or replace it? Get a straight answer.
@@ -15,10 +15,10 @@ RepairOrReplace calculates whether repairing or replacing a broken household app
 
 Key facts & primary benchmarks
 
-- BLS OEWS 49-9031 labor : Regional repair labor multipliers map 22 U.S. metro markets to Home Appliance Repairers wage data. BLS OEWS 49-9031 . (https://www.bls.gov/oes/current/oes499031.htm)
+- BLS OEWS 49-9031 labor : Regional repair labor multipliers map 22 U.S. metro markets to Home Appliance Repairers wage data. BLS OEWS 49-9031 . (https://www.bls.gov/oes/tables.htm)
 - U.S. EIA 18.17 ¢/kWh : Replacement energy savings benchmark against the U.S. residential electricity average and state utility rates. U.S. EIA Electric Power Monthly . (https://www.eia.gov/electricity/monthly/)
 - Weibull survival curves : Remaining useful life models wear-out hazard from NAHB and InterNACHI lifespan medians. NAHB Lifespan Study . (https://www.nahb.org/advocacy/industry-news/2007/10/Study-Examines-How-Long-Building-Products-Last)
-- Live CPSC recall check : Optional 12–14 digit UPC lookups query open safety recalls so free remedies override paid repairs. CPSC SaferProducts.gov . (https://www.saferproducts.gov/)
+- Live CPSC recall check : Optional 12–14 digit UPC lookups look for a match in the federal recall database. Many recalls list only model numbers. CPSC SaferProducts.gov . (https://www.saferproducts.gov/)
 
 ## Real verdicts, live
 
@@ -26,7 +26,7 @@ $260 fan motor · 5-yr refrigerator · Chicago
 
 Repair it
 
-Keeping it costs $511 less over 13 years.
+Keeping it costs $876 less over 13 years.
 
 The calculator
 

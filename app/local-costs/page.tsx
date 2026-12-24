@@ -63,7 +63,7 @@ export default function LocalCostsHubPage() {
         eyebrow="Local labor costs"
         heading="Appliance repair labor rates by metro"
         lede="Repair bills are mostly labor, and technician wages vary widely by market. These are the mean hourly rates for major US metros, each with a multiplier applied to the national baseline cost."
-        provenanceLine="BLS OEWS 49-9031 · Mean hourly wage survey · Data reviewed July 19, 2026"
+        provenanceLine="BLS OEWS 49-9031 · May 2025 mean hourly wage · Data reviewed December 24, 2026"
       />
 
       <Container className="py-12 lg:py-16">
@@ -87,8 +87,8 @@ export default function LocalCostsHubPage() {
                     <span className="text-(length:--text-xs) text-(--color-muted)">/hr mean</span>
                   </span>
                   <span className="mt-1 text-(length:--text-xs) text-(--color-muted)">
-                    {m.multiplier.toFixed(2)}× national · {above ? "+" : ""}
-                    {pct}% {above ? "above" : "below"} mean
+                    {m.multiplier.toFixed(2)}× national ·{" "}
+                    {pct === 0 ? "about the national mean" : `${Math.abs(pct)}% ${above ? "above" : "below"} mean`}
                   </span>
                 </Link>
               </li>

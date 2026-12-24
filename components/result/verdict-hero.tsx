@@ -53,7 +53,9 @@ export function VerdictHero({
       <div className="flex min-w-0 flex-1 flex-col items-center gap-4 text-center md:items-start md:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
           <Badge variant={confidenceVariant(confidence.level)}>
-            {LEVEL_LABEL[confidence.level] ?? "Confidence"}
+            {confidence.level === "suppressed" && verdict !== "uncertain"
+              ? "Unusually high quote"
+              : (LEVEL_LABEL[confidence.level] ?? "Confidence")}
             {confidence.level !== "suppressed" ? (
               <span className="tabular-nums">
                 {" · "}
@@ -79,7 +81,7 @@ export function VerdictHero({
         <h2
           ref={headlineRef}
           tabIndex={-1}
-          className={`text-balance text-(length:--text-4xl) font-semibold tracking-[-0.01em] outline-none ${headlineTint}`}
+          className={`max-w-full text-balance break-words text-(length:--text-4xl) font-semibold tracking-[-0.01em] outline-none ${headlineTint}`}
         >
           {verdictHeadline}
         </h2>

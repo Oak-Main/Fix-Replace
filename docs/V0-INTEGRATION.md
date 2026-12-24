@@ -49,7 +49,7 @@ written:
    `monetization.affiliateLinks` in these cases; the failure mode is a front end
    that adds its own hardcoded parts links.
 3. **Partner links stay separated from the verdict.** Render
-   `monetization.disclosure` wherever `affiliateLinks` or `leadGen` appear (FTC),
+   `monetization.disclosure` wherever `affiliateLinks` appear (FTC),
    and keep that block visually distinct from and below the analysis.
 
 The response-shape sketch in §3 also remains broadly accurate as an overview of
@@ -147,7 +147,7 @@ drift out of sync with the engine.
   "confidence": { "score": 90, "level": "high", "suppressed": false, "factors": [], "warnings": [] },
   "safety": { "professionalRequired": true, "diySuppressed": true, "hazards": ["gas"], "messages": ["…"] },
   "recall": { "status": "clear", "matches": [] },
-  "monetization": { "affiliateLinks": [], "leadGen": [], "showDisplayAds": false, "disclosure": "…" },
+  "monetization": { "affiliateLinks": [], "showDisplayAds": false, "disclosure": "…" },
   "provenance": [{ "label": "…", "source": "…" }]
 }
 ```
@@ -175,7 +175,7 @@ DIY parts links. When `safety.professionalRequired` is true, show
 safe — the failure mode is a front end that adds its own hardcoded parts links.
 
 **Partner links stay separated from the verdict.** Render
-`monetization.disclosure` wherever `affiliateLinks` or `leadGen` appear (FTC),
+`monetization.disclosure` wherever `affiliateLinks` appear (FTC),
 and keep that block visually distinct from and below the analysis.
 
 ## 5. Minimal client

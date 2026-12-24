@@ -4,11 +4,12 @@ import type {
   FuelType,
   LocationInput,
 } from './types';
-import { resolveEnergyProfile } from '../data/appliances';
+import { resolveEnergyUse } from '../data/applianceEnergy';
 import { resolveEnergyRates } from '../data/energyRates';
 
 /**
- * Localized energy sub-model. Replacing an aging unit with a modern efficient
+ * Localized energy sub-model. The current unit's use follows the federal
+ * standard in force when it was made. Replacing an old unit with a more efficient
  * one yields operating savings that compound over the ownership horizon; in
  * high-utility-cost states (e.g. New York at 26.49 ¢/kWh) those savings can
  * flip the decision toward replacement.
@@ -19,31 +20,29 @@ export function computeEnergy(
   fuel: FuelType,
   location: LocationInput | undefined,
   energyStarReplacement: boolean,
+  /** Decimal year the current unit was made. */
+  manufactureYear: number,
 ): EnergyResult {
-  const profile = resolveEnergyProfile(category, fuel);
+  const { current, replacement, basis } = resolveEnergyUse(
+    category,
+    fuel,
+    manufactureYear,
+    energyStarReplacement,
+  );
   const rates = resolveEnergyRates(location);
 
-  const oldKwh = profile.electricOldKwh;
-  const oldTherms = profile.gasOldTherms;
-
-  // A non-ENERGY STAR replacement is still newer than a worn unit, but only
-  // captures roughly half of the efficiency gain of a top-tier model.
-  const newKwh = energyStarReplacement
-    ? profile.electricNewKwh
-    : oldKwh - 0.5 * (oldKwh - profile.electricNewKwh);
-  const newTherms = energyStarReplacement
-    ? profile.gasNewTherms
-    : oldTherms - 0.5 * (oldTherms - profile.gasNewTherms);
-
-  const annualOldCost = oldKwh * rates.electricRate + oldTherms * rates.gasRate;
-  const annualNewCost = newKwh * rates.electricRate + newTherms * rates.gasRate;
+  const annualOldCost = current.kwh * rates.electricRate + current.therms * rates.gasRate;
+  const annualNewCost = replacement.kwh * rates.electricRate + replacement.therms * rates.gasRate;
 
   return {
     annualOldCost,
     annualNewCost,
     annualSavings: annualOldCost - annualNewCost,
+    annualOldKwh: current.kwh,
+    annualOldTherms: current.therms,
+    oldUsageBasis: basis,
     electricityRate: rates.electricRate,
-    gasRate: oldTherms > 0 || newTherms > 0 ? rates.gasRate : 0,
+    gasRate: current.therms > 0 || replacement.therms > 0 ? rates.gasRate : 0,
     localized: rates.localized,
   };
 }

@@ -11,7 +11,7 @@ import {
   componentsForCategory,
   type Hazard,
 } from "@/src/data/partCosts"
-import { METROS, NATIONAL_MEAN_WAGE, type MetroLabor } from "@/src/data/laborRates"
+import { METROS, NATIONAL_MEAN_WAGE, WAGE_RELEASE, type MetroLabor } from "@/src/data/laborRates"
 export { NATIONAL_MEAN_WAGE }
 
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`
@@ -130,7 +130,7 @@ const GUIDE_META: Record<GuideSlug, GuideMeta> = {
     article: "an",
     lede: "A new central system runs $4,500–$11,000 for the system installed depending on tier, before delivery and old-unit removal — about $4,940–$11,440 all-in, which is what the calculator quotes. Either way the bar a repair has to clear sits far higher here than on any kitchen appliance. Here is what compressors, capacitors, and refrigerant work actually cost, how long each tier lasts, and the point where a whole-system swap wins.",
     repairRule:
-      "Run capacitors ($150–$400) and thermostats ($120–$260) are worth fixing at almost any age — small fractions of a replacement that starts near $4,900 all-in. A compressor at $1,200–$2,800 is the real decision: the top of that band is more than half a new budget system, and it buys none of the efficiency gain a modern unit delivers — roughly 30% less electricity on an ENERGY STAR electric system, but closer to 17% on the gas side, where therms dominate the bill, and about half of either if the replacement is not ENERGY STAR certified. Past 16 years — the midpoint of the 14–18-year mid-tier band in the table above, so a system already at its expected life — replacement usually wins. Refrigerant work ($250–$900) is EPA Section 608 certified-technician-only by law, and on pre-2010 R-22 systems the recharge cost climbs every year — chasing a leak on one rarely pays.",
+      "Run capacitors ($150–$400) and thermostats ($120–$260) are worth fixing at almost any age — small fractions of a replacement that starts near $4,900 all-in. A compressor at $1,200–$2,800 is the real decision: the top of that band is more than half a new budget system, and it buys none of the efficiency gain a modern unit delivers — about 19% less cooling electricity for an ENERGY STAR system than for one that met the 2006 to 2022 federal minimum, and about 16% less gas for a 95% furnace than for an 80% one. Past 16 years — the midpoint of the 14–18-year mid-tier band in the table above, so a system already at its expected life — replacement usually wins. Refrigerant work ($250–$900) is EPA Section 608 certified-technician-only by law, and on pre-2010 R-22 systems the recharge cost climbs every year — chasing a leak on one rarely pays.",
   },
 }
 
@@ -514,7 +514,7 @@ export function getMetroData(slug: string): MetroData | undefined {
       q: `Why are appliance repairs priced differently in ${shortName}?`,
       // Wages print to the cent, matching the hero lede. money() rounds, which
       // had the FAQ claiming "$29/hr" under a hero reading "$28.80/hr".
-      a: `Repair prices track local field-labor wages. ${shortName} technicians earn a mean $${metro.meanHourlyWage.toFixed(2)}/hr (BLS OEWS 49-9031), which is ${Math.abs(pct)}% ${aboveBelow} the $${NATIONAL_MEAN_WAGE.toFixed(2)}/hr national mean, so the labor share of every bill scales accordingly.`,
+      a: `Repair prices track local field-labor wages. ${shortName} technicians earn a mean $${metro.meanHourlyWage.toFixed(2)}/hr (BLS OEWS 49-9031, ${WAGE_RELEASE}), which is ${pct === 0 ? "about the same as" : `${Math.abs(pct)}% ${aboveBelow}`} the $${NATIONAL_MEAN_WAGE.toFixed(2)}/hr national mean, so the labor share of every bill scales accordingly.`,
     },
     {
       q: `How much is a typical repair in ${shortName}?`,

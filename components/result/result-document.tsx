@@ -25,10 +25,9 @@ export const ResultDocument = React.forwardRef<
   {
     result: CalculateResponse
     payload: CalculatePayload
-    announce: (msg: string) => void
     onAddUpc: () => void
   }
->(function ResultDocument({ result, payload, announce, onAddUpc }, headlineRef) {
+>(function ResultDocument({ result, payload, onAddUpc }, headlineRef) {
   const reduced = useReducedMotion()
   // Gate count-up / sweep until after mount so numbers reserve width first.
   const [animate, setAnimate] = React.useState(false)
@@ -38,6 +37,8 @@ export const ResultDocument = React.forwardRef<
   }, [reduced])
 
   const withheld = isWithheld(result)
+  const coveredByMaker = result.recall.status === "active" || payload.warranty
+  const nearlyNew = payload.age !== undefined && payload.age < 2
   const hasHazard =
     result.safety.professionalRequired || result.safety.hazards.length > 0
 
@@ -45,11 +46,24 @@ export const ResultDocument = React.forwardRef<
     <div className="flex flex-col gap-6">
       <VerdictHero result={result} animate={animate} headlineRef={headlineRef} />
 
-      {/* Stateless 1-tap dark-funnel attribution poll directly beneath the verdict card. */}
-      <AttributionPoll />
+      {/* One plain sentence. A recall or warranty verdict is not about the money,
+          so it explains itself instead of quoting the cost comparison. */}
+      {coveredByMaker ? (
+        <p className="text-pretty text-(length:--text-lg) leading-relaxed text-(--color-body)">
+          {result.verdictExplanation}
+        </p>
+      ) : (
+        !withheld && <DriverSentence result={result} />
+      )}
 
-      {/* One plain sentence — suppressed entirely on the withheld path. */}
-      {!withheld && <DriverSentence result={result} />}
+      {nearlyNew && !coveredByMaker && (
+        <div className="rounded-(--radius-md) border border-(--color-warn) bg-(--color-warn-tint) px-4 py-3">
+          <p className="text-pretty text-(length:--text-sm) leading-relaxed text-(--color-warn-ink)">
+            This unit is less than two years old. Check whether the manufacturer&apos;s warranty
+            still covers it before you pay for a repair or a replacement.
+          </p>
+        </div>
+      )}
 
       {/* Withheld banner — sets the honest frame before any figures. */}
       {withheld && (
@@ -61,7 +75,7 @@ export const ResultDocument = React.forwardRef<
         </div>
       )}
 
-      <ResultActions result={result} payload={payload} announce={announce} />
+      <ResultActions />
 
       {/* Analysis — dimmed on the withheld path so it never reads as confident. */}
       <div
@@ -122,8 +136,10 @@ export const ResultDocument = React.forwardRef<
         />
       </div>
 
-      {/* Partner links LAST, on a flatter surface. */}
+      {/* Partner links after the analysis, on a flatter surface. */}
       <PartnerLinks monetization={result.monetization} />
+
+      <AttributionPoll />
     </div>
   )
 })

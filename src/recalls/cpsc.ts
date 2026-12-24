@@ -112,6 +112,10 @@ async function fetchJson(url: string): Promise<unknown> {
   return JSON.parse(await readCapped(res));
 }
 
+/** Shown when the barcode is not listed. Must never read as "no recall". */
+export const NO_MATCH_NOTE =
+  'This does not mean the appliance is free of recalls. Many recall notices list only brand, model and serial numbers, not barcodes. Search your brand and model on the CPSC site before you use or repair it.';
+
 /** Direct UPC lookup against the live API (no cache). */
 /**
  * A single UPC identifies one product, so a genuine filtered response is a
@@ -138,7 +142,10 @@ export async function fetchRecallsByUpc(apiBase: string, upc: string): Promise<R
     if (matches.length > 0) {
       return { status: 'active', matches };
     }
-    return { status: 'clear', matches: [], note: 'No open federal recall found for this UPC.' };
+    // An empty answer is NOT an all-clear. Many CPSC records leave ProductUPCs
+    // blank and identify units by brand, model and serial number, so a recalled
+    // appliance usually returns nothing here.
+    return { status: 'no_match', matches: [], note: NO_MATCH_NOTE };
   } catch {
     return {
       status: 'unavailable',

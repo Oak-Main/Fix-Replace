@@ -48,9 +48,9 @@ export const metadata: Metadata = {
 const KEY_FACTS = [
   {
     label: "BLS OEWS 49-9031 Labor Benchmark",
-    text: "Home Appliance Repairers wages vary widely across U.S. metros ($22.68/hr national median; $24.10/hr mean across modeled markets), shifting fair repair quotes significantly by ZIP code.",
+    text: "Home Appliance Repairers wages vary widely across U.S. metros ($26.94/hr national mean, May 2025), shifting fair repair quotes significantly by ZIP code.",
     sourceLabel: "BLS OEWS 49-9031",
-    href: "https://www.bls.gov/oes/current/oes499031.htm",
+    href: "https://www.bls.gov/oes/tables.htm",
   },
   {
     label: "U.S. EIA Electricity Baseline (18.17 ¢/kWh)",
@@ -90,7 +90,7 @@ const COMPARISON_ROWS = [
   },
   {
     dimension: "Electricity & gas delta",
-    fiftyPct: "Omitted; treats an inefficient 12-year unit like a new ENERGY STAR model",
+    fiftyPct: "Omitted; treats an old, inefficient unit like a new ENERGY STAR model",
     weibullNpc: "Priced using U.S. EIA Electric Power Monthly (18.17 ¢/kWh) & state tariffs",
   },
   {
@@ -132,7 +132,7 @@ const ld = graphLd(
     url: PAGE_PATH,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    dateModified: "2026-12-13",
+    dateModified: "2026-12-24",
   }),
   breadcrumbLd([
     { name: "Home", href: "/" },
@@ -177,7 +177,7 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
               {PAGE_TITLE}
             </h1>
             <p className="mt-3 text-(length:--text-xs) text-(--color-muted) tabular-nums">
-              Last updated: 2026-12-13 · Verified against BLS OEWS 49-9031 Home
+              Last updated: 2026-12-24 · Verified against BLS OEWS 49-9031 Home
               Appliance Repairers wages and U.S. EIA Electric Power Monthly (18.17 ¢/kWh).
             </p>
 
@@ -235,7 +235,7 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
               Weibull survival probability and discounted Net Present Cost over a
               shared horizon. Anchoring labor to{" "}
               <a
-                href="https://www.bls.gov/oes/current/oes499031.htm"
+                href="https://www.bls.gov/oes/tables.htm"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-(--color-brand-ink) underline underline-offset-2"
@@ -292,9 +292,9 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
             <p className="mt-3 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body)">
               Flat percentage heuristics systematically misfire whenever operating
               energy costs, metro repair wages, or brand-tier survival curves
-              diverge from national averages. Because a 12-year-old refrigerator in
-              a high-rate state burns far more electricity than a new ENERGY STAR
-              unit—and because premium built-in units follow flatter Weibull
+              diverge from national averages. Because a refrigerator made before
+              July 2001 was allowed to use far more electricity than a new ENERGY
+              STAR unit—and because premium built-in units follow flatter Weibull
               wear-out curves than budget machines—a single 50% line pushes
               homeowners toward costly mistakes in both directions.
             </p>
@@ -313,8 +313,8 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
                 <strong className="font-semibold text-(--color-ink)">
                   Metro wage dispersion (BLS OEWS 49-9031):
                 </strong>{" "}
-                Technician mean wages span from roughly $22.40/hr in Nashville to
-                over $30.90/hr in San Francisco, meaning an identical $380 repair
+                Technician mean wages span from $23.67/hr in Austin to
+                $34.88/hr in Boston (May 2025), meaning an identical $380 repair
                 invoice signals a fair market quote in one city and an outlier
                 markup in another.
               </li>

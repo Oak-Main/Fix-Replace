@@ -11,7 +11,7 @@ export type ConfidenceLevel = "high" | "moderate" | "low" | "suppressed"
 
 /** Recall status. `not_checked` is a CLIENT-ONLY state meaning the user never
  *  opted in with a UPC — distinct from a genuine lookup failure (`unavailable`). */
-export type RecallStatus = "active" | "clear" | "unavailable" | "not_checked"
+export type RecallStatus = "active" | "no_match" | "unavailable" | "not_checked"
 
 export interface ConfidenceBlock {
   score: number
@@ -58,6 +58,10 @@ export interface EnergyBlock {
   annualSavings: number
   annualOldCost: number
   annualNewCost: number
+  /** What the current unit is assumed to use, and why. */
+  annualOldKwh: number
+  annualOldTherms: number
+  oldUsageBasis: string
   electricityRate: number
   gasRate: number
   localized: boolean
@@ -97,15 +101,8 @@ export interface AffiliateLink {
   url: string
 }
 
-export interface LeadGenOption {
-  label: string
-  estimatedInvoiceLow: number
-  estimatedInvoiceHigh: number
-}
-
 export interface MonetizationBlock {
   affiliateLinks: AffiliateLink[]
-  leadGen: LeadGenOption[]
   disclosure: string
 }
 
@@ -214,28 +211,6 @@ export async function postCalculate(
   }
 }
 
-export type ShareState = "idle" | "saving" | "saved" | "disabled" | "error"
-
-/** POST /api/report. Returns 503 when sharing is disabled server-side. */
-export async function postReport(
-  result: CalculationResult,
-): Promise<{ ok: true; url: string } | { ok: false; disabled: boolean }> {
-  let res: Response
-  try {
-    res = await fetch("/api/report", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ verdict: result.verdict }),
-    })
-  } catch {
-    return { ok: false, disabled: false }
-  }
-  if (res.status === 503) return { ok: false, disabled: true }
-  if (!res.ok) return { ok: false, disabled: false }
-  const data = (await res.json()) as { url: string }
-  return { ok: true, url: data.url }
-}
-
 /* -------------------------------------------------------------------------- */
 /* Formatting                                                                 */
 /* -------------------------------------------------------------------------- */
@@ -271,7 +246,8 @@ export function isPastLife(rul: RulBlock) {
 
 /** Withheld = we can't stand behind the figures (suppressed / uncertain). */
 export function isWithheld(result: CalculationResult) {
-  return result.verdict === "uncertain" || result.confidence.level === "suppressed"
+  // A recall or warranty verdict stands even when the quote itself is implausible.
+  return result.verdict === "uncertain"
 }
 
 export function confidenceVariant(

@@ -48,12 +48,6 @@ const RECALL_RESOURCES = [
     href: "https://www.cpsc.gov/Recalls",
     note: "Free · Filterable by hazard type",
   },
-  {
-    name: "CPSC email alerts",
-    description: "Subscribe to receive recall notices by product category. Useful if you want to be notified when a recall is issued for your appliance type.",
-    href: "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Recall-Guidance/Recall-Firm-Responsibilities",
-    note: "Free subscription available",
-  },
 ]
 
 export default function RecallChecksPage() {
@@ -69,7 +63,7 @@ export default function RecallChecksPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Recall check" }]}
         eyebrow="Safety"
         heading="Check your appliance for an open recall"
-        lede="Before you repair or keep a failing appliance, check whether a federal recall is open. These are the official resources — no account required."
+        lede="Before you repair or keep a failing appliance, check whether a federal recall is open. Search by brand, model and serial number: many recalls list no barcode. These are the official resources, no account required."
       />
       <Container>
         <div className="py-12 pb-24">

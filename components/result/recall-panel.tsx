@@ -4,7 +4,7 @@ import { Panel } from "@/components/result/panel"
 import { Button } from "@/components/ui/button"
 import type { CalculateResponse } from "@/lib/result"
 import { cn } from "@/lib/utils"
-import { AlertOctagonIcon, ShieldCheckIcon, SearchIcon, HelpCircleIcon } from "lucide-react"
+import { AlertOctagonIcon, SearchIcon, HelpCircleIcon } from "lucide-react"
 
 export function RecallPanel({
   recall,
@@ -23,12 +23,13 @@ export function RecallPanel({
           <SearchIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-(--color-muted)" />
           <div className="flex flex-col items-start gap-3">
             <p className="text-pretty text-(length:--text-sm) leading-relaxed text-(--color-body)">
-              Check this unit for open safety recalls. Enter its UPC and we&apos;ll match it
-              against the CPSC database.
+              Enter the UPC to look for a match in the federal recall database. Many recalls
+              list only model numbers, so search your brand and model there too.
             </p>
             <Button variant="outline" size="sm" onClick={onAddUpc}>
               Add a UPC
             </Button>
+            <CpscSearchLink />
           </div>
         </div>
       </Panel>
@@ -45,11 +46,11 @@ export function RecallPanel({
           ? "1 open recall found"
           : `${recall.matches.length} open recalls found`,
     },
-    clear: {
-      Icon: ShieldCheckIcon,
-      tone: "text-(--color-repair-ink)",
+    no_match: {
+      Icon: SearchIcon,
+      tone: "text-(--color-ink)",
       wrap: "",
-      title: "No open recalls",
+      title: "This barcode isn’t listed",
     },
     unavailable: {
       Icon: HelpCircleIcon,
@@ -99,8 +100,23 @@ export function RecallPanel({
               {recall.note}
             </p>
           )}
+
+          {recall.status !== "active" && <CpscSearchLink />}
         </div>
       </div>
     </Panel>
+  )
+}
+
+function CpscSearchLink() {
+  return (
+    <a
+      href="https://www.cpsc.gov/Recalls"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-fit text-(length:--text-sm) font-medium text-(--color-brand) underline underline-offset-2"
+    >
+      Search recalls by brand and model
+    </a>
   )
 }

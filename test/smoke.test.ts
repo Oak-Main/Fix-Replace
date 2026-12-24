@@ -58,7 +58,7 @@ describe('decision engine smoke', () => {
       location: { state: 'IL', metro: 'chicago' },
     });
     console.log('GAS:', r.verdict, 'proReq', r.safety.professionalRequired, 'diySupp', r.safety.diySuppressed,
-      'hazards', r.safety.hazards, 'leadGen', r.monetization.leadGen.length,
+      'hazards', r.safety.hazards,
       'parts', r.monetization.affiliateLinks.filter((l) => l.kind === 'part').length);
     expect(r.safety.professionalRequired).toBe(true);
     expect(r.safety.diySuppressed).toBe(true);

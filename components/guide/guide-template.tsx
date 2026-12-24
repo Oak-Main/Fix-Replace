@@ -2,6 +2,7 @@
  * GuideTemplate — shared layout for every appliance cost-guide page.
  * Pure server component; no client interactivity needed.
  */
+import { NATIONAL_MEAN_WAGE, WAGE_RELEASE } from "@/src/data/laborRates"
 import * as React from "react"
 import Link from "next/link"
 import { Container } from "@/components/ui/container"
@@ -31,7 +32,7 @@ const HAZARD_VARIANT: Record<string, "danger" | "neutral"> = {
  * Featured markets for the guide-page metro rail.
  *
  * Hand-picked by market size, not by wage. Ranking the 22 published markets by
- * mean wage promotes Seattle and Washington DC over Los Angeles, Chicago and
+ * mean wage promotes Boston and Washington DC over Los Angeles, Chicago and
  * Miami — which optimises for where labor moves the bill most, but these chips
  * exist to pass internal link equity, and that follows search volume. The six
  * below are the largest US appliance markets we publish.
@@ -148,7 +149,7 @@ export function GuideTemplate({ data }: GuideTemplateProps) {
               Common {noun} repairs and typical costs
             </h2>
             <p className="mb-5 text-(length:--text-sm) text-(--color-muted)">
-              Cost ranges include parts and labor at the national mean rate ($24.10/hr, BLS OEWS 49-9031).
+              Cost ranges include parts and labor at the national mean rate (${NATIONAL_MEAN_WAGE.toFixed(2)}/hr, BLS OEWS 49-9031, {WAGE_RELEASE}).
               Your local rate may differ — see{" "}
               <Link href="/local-costs" className="text-(--color-brand) underline underline-offset-2">
                 local repair costs

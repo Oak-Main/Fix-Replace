@@ -115,6 +115,12 @@ export interface EnergyResult {
   annualNewCost: number;
   /** annualOldCost - annualNewCost (>0 means replacement saves money). */
   annualSavings: number;
+  /** Electricity the current unit is assumed to use, kWh a year. */
+  annualOldKwh: number;
+  /** Natural gas the current unit is assumed to use, therms a year. */
+  annualOldTherms: number;
+  /** Plain-language basis for that assumption. */
+  oldUsageBasis: string;
   /** Electricity rate used, in $/kWh. */
   electricityRate: number;
   /** Natural gas rate used, in $/therm (0 for all-electric units). */
@@ -178,7 +184,8 @@ export interface ConfidenceResult {
 
 /** Result of a CPSC recall lookup. */
 export interface RecallResult {
-  status: 'clear' | 'active' | 'unavailable';
+  /** `no_match` means the barcode is not listed. It is never an all-clear. */
+  status: 'no_match' | 'active' | 'unavailable';
   matches: RecallMatch[];
   /** Explains the status, e.g. why data was unavailable. */
   note?: string;
@@ -202,13 +209,6 @@ export interface AffiliateLink {
   url: string;
 }
 
-export interface LeadGenOption {
-  label: string;
-  /** Estimated local invoice range for context, in USD. */
-  estimatedInvoiceLow: number;
-  estimatedInvoiceHigh: number;
-}
-
 /**
  * The monetization block. Physically separated from the verdict per the
  * product's neutrality contract: paid ranking must never masquerade as the
@@ -216,9 +216,8 @@ export interface LeadGenOption {
  */
 export interface MonetizationResult {
   affiliateLinks: AffiliateLink[];
-  leadGen: LeadGenOption[];
   showDisplayAds: boolean;
-  /** FTC-mandated disclosure text for any affiliate/lead placement shown. */
+  /** FTC-mandated disclosure text for any affiliate placement shown. */
   disclosure: string;
 }
 

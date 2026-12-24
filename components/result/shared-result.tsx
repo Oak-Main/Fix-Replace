@@ -108,7 +108,6 @@ export function SharedResult() {
       <ResultDocument
         result={result}
         payload={payload}
-        announce={() => {}}
         onAddUpc={() => {}}
       />
     )

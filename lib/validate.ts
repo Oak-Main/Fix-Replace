@@ -13,8 +13,7 @@ export const QUOTE_MAX = 1_000_000
  */
 export const AGE_MAX = 150
 
-/** Age error copy placeholder — the site has no established message for it. */
-export const AGE_ERROR_COPY = "[[COPY: error message for age]]"
+export const AGE_ERROR_COPY = `Enter an age from 0 to ${AGE_MAX} years, or leave it blank.`
 
 /**
  * Strip currency formatting from a pasted quote: everything that is not a
