@@ -20,8 +20,13 @@ import { getComponent } from '../data/partCosts';
  * on a repair verdict, and are hard-suppressed for any hazardous work.
  */
 
+/**
+ * True today: no link carries a tracking code and no partner account is open.
+ * The day one opens, say that we may earn a commission here, in /terms and in
+ * /privacy, and put rel="sponsored" back on the links that pay.
+ */
 const FTC_DISCLOSURE =
-  'Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links. These links never influence your result above or which repair-vs-replace verdict we show.';
+  'Disclosure: these are plain links to shops. None of them pays us today, and they never influence the verdict above.';
 
 /**
  * RepairClinic affiliate program — the specialist repair-parts complement to the

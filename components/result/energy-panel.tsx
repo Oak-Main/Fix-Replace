@@ -28,8 +28,8 @@ export function EnergyPanel({
       title="Energy"
       subtitle={
         energy.localized
-          ? "Using local utility rates for your metro."
-          : "Using national average utility rates."
+          ? `Using average home energy prices in ${energy.state}.`
+          : "Using U.S. average home energy prices."
       }
       className={className}
     >

@@ -3,6 +3,7 @@
 import * as React from "react"
 import type { Catalog } from "@/lib/catalog"
 import type { CalculatePayload, CalculateResponse } from "@/lib/result"
+import { track } from "@/lib/analytics"
 import { postCalculate } from "@/lib/result"
 import { CalculatorCard } from "@/components/home/calculator-card"
 import { ResultDocument } from "@/components/result/result-document"
@@ -24,10 +25,13 @@ type Phase =
 export function CalculatorExperience({
   initialCatalog,
   intro,
+  background,
 }: {
   initialCatalog?: Catalog
-  /** Left column beside the form. The result spans both columns below it. */
+  /** Headline shown before the form. The result spans both columns below. */
   intro?: React.ReactNode
+  /** Sources and examples: after the form on phones, under the headline on desktop. */
+  background?: React.ReactNode
 }) {
   const [phase, setPhase] = React.useState<Phase>({ name: "form" })
   const [announcement, setAnnouncement] = React.useState("")
@@ -59,6 +63,7 @@ export function CalculatorExperience({
       const result = await postCalculate(payload)
       setLastResult({ payload, result })
       setPhase({ name: "result", payload, result })
+      track("verdict_completed", { verdict: result.verdict })
       return result
     } catch (error) {
       setPhase({ name: "error", payload, error })
@@ -86,11 +91,11 @@ export function CalculatorExperience({
     if (phase.name === "error") runCalculation(phase.payload)
   }
 
-  function handleAddUpc() {
-    // Open the advanced disclosure and focus the UPC field.
+  function handleAddModel() {
+    // Open the recall section and focus its first field.
     const details = document.getElementById("advanced-recall")
     if (details instanceof HTMLDetailsElement) details.open = true
-    document.getElementById("upc")?.focus()
+    document.getElementById("brand")?.focus()
   }
 
   const hasResult = phase.name === "result"
@@ -102,14 +107,19 @@ export function CalculatorExperience({
         {announcement}
       </p>
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+      {/* On a phone: headline, calculator, then the background. On a wide
+          screen the background sits under the headline, beside the form. */}
+      <div className="grid grid-cols-1 items-start gap-x-12 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-8">
         {intro}
-        <CalculatorCard
-          initialCatalog={initialCatalog}
-          onSubmit={runCalculation}
-          submitting={phase.name === "submitting"}
-          submitted={hasResult}
-        />
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <CalculatorCard
+            initialCatalog={initialCatalog}
+            onSubmit={runCalculation}
+            submitting={phase.name === "submitting"}
+            submitted={hasResult}
+          />
+        </div>
+        {background}
       </div>
 
       <div ref={resultRegionRef} className="scroll-mt-24">
@@ -118,7 +128,7 @@ export function CalculatorExperience({
             ref={headlineRef}
             result={phase.result}
             payload={phase.payload}
-            onAddUpc={handleAddUpc}
+            onAddModel={handleAddModel}
           />
         )}
         {phase.name === "error" && (
@@ -130,7 +140,7 @@ export function CalculatorExperience({
                   ref={headlineRef}
                   result={lastResult.result}
                   payload={lastResult.payload}
-                  onAddUpc={handleAddUpc}
+                  onAddModel={handleAddModel}
                 />
               </div>
             )}

@@ -10,8 +10,8 @@ export type Verdict = "repair" | "replace" | "uncertain"
 export type ConfidenceLevel = "high" | "moderate" | "low" | "suppressed"
 
 /** Recall status. `not_checked` is a CLIENT-ONLY state meaning the user never
- *  opted in with a UPC — distinct from a genuine lookup failure (`unavailable`). */
-export type RecallStatus = "active" | "no_match" | "unavailable" | "not_checked"
+ *  asked for a recall check — distinct from a genuine lookup failure (`unavailable`). */
+export type RecallStatus = "active" | "possible" | "no_match" | "unavailable" | "not_checked"
 
 export interface ConfidenceBlock {
   score: number
@@ -65,6 +65,7 @@ export interface EnergyBlock {
   electricityRate: number
   gasRate: number
   localized: boolean
+  state: string | null
 }
 
 export interface RecallMatch {
@@ -74,6 +75,8 @@ export interface RecallMatch {
   productType: string
   hazard: string
   url?: string
+  title?: string
+  namesModel?: boolean
 }
 
 export interface SafetyBlock {
@@ -120,6 +123,8 @@ export interface CalculationResult {
   recall: RecallBlock
   provenance: ProvenanceNote[]
   monetization: MonetizationBlock
+  /** Set when the fault cannot be repaired, so there is no cost comparison to show. */
+  terminalFault: "tank_leak" | null
 }
 
 /** Alias used across the result components — the response body of POST /api/calculate. */
@@ -132,14 +137,18 @@ export type CalculateResponse = CalculationResult
 export interface CalculatePayload {
   category: string
   tier: string
-  quote: number
+  /** Omitted only for a fault that cannot be repaired. */
+  quote?: number
   component: string | null
   warranty: boolean
   energyStar: boolean
-  location: { metro: string } | { zip: string }
+  /** Omitted when no area was chosen; the engine then uses national figures. */
+  location?: { metro: string } | { zip: string }
   age?: number
   fuel?: string
   upc?: string
+  brand?: string
+  model?: string
 }
 
 /* -------------------------------------------------------------------------- */

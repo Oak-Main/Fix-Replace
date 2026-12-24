@@ -19,6 +19,8 @@ export interface ConfidenceInput {
   laborMultiplier: number;
   /** True only when the location RESOLVED to a metro or state, not merely typed. */
   hasLocation: boolean;
+  /** False when only the state is known, so labor uses the national wage. */
+  wageLocalized?: boolean;
   /** True when a location was supplied but could not be resolved. */
   locationUnresolved?: boolean;
   componentKnown: boolean;
@@ -53,9 +55,14 @@ export function evaluateConfidence(input: ConfidenceInput): ConfidenceResult {
     score -= 10;
     factors.push(
       locationUnresolved
-        ? "We couldn't match the location you entered to a metro we have wage data for — national-average labor and energy rates were used."
+        ? "We couldn't match the location you entered to a U.S. state — national-average labor and energy rates were used."
         : 'No location provided — national-average labor and energy rates were used.',
     );
+  }
+
+  if (hasLocation && input.wageLocalized === false) {
+    score -= 5;
+    factors.push('We hold no wage figure for your area, so labor uses the national average. Energy prices are for your state.');
   }
 
   const band = getRepairCostBand(category, faultComponent, laborMultiplier);

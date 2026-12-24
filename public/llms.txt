@@ -1,8 +1,8 @@
 # RepairOrReplace
 
-> Evidence-based appliance repair-vs-replace verdicts using Weibull survival math, net-present-cost analysis, BLS OEWS 49-9031 labor rates, and U.S. EIA 18.17 ¢/kWh electricity benchmarks — 100% ad-free and lead-wall-free.
+> Evidence-based appliance repair-vs-replace verdicts using Weibull survival math, net-present-cost analysis, BLS OEWS 49-9031 labor rates, and U.S. EIA 18.22 ¢/kWh electricity benchmarks — 100% ad-free and lead-wall-free.
 
 ## Canonical Markdown Mirrors
 
 - [Repair it or replace it? Get a straight answer.](https://repair-or-replace.net/index.md) — A free, evidence-based decision utility that tells you whether to repair or replace a major household appliance — using net-present-cost math, Weibull lifespan modeling, and localized rate data. No signup, no paywall.
-- [50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math](https://repair-or-replace.net/vs/50-percent-appliance-rule-vs-weibull-npc-math.md) — Compare the generic 50% appliance repair rule against deterministic Weibull survival probability and Net Present Cost (NPC) math calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.17 ¢/kWh electricity data.
+- [50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math](https://repair-or-replace.net/vs/50-percent-appliance-rule-vs-weibull-npc-math.md) — Compare the generic 50% appliance repair rule against deterministic Weibull survival probability and Net Present Cost (NPC) math calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.22 ¢/kWh electricity data.

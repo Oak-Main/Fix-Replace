@@ -1,6 +1,7 @@
 "use client"
 
 import type { CalculateResponse } from "@/lib/result"
+import { track } from "@/lib/analytics"
 import { ExternalLinkIcon } from "lucide-react"
 
 export function PartnerLinks({
@@ -37,7 +38,8 @@ export function PartnerLinks({
               <a
                 href={l.url}
                 target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+                rel="nofollow noopener noreferrer"
+                onClick={() => track("partner_click", { merchant: l.merchant, link_kind: l.kind })}
                 className="flex items-center justify-between gap-3 rounded-(--radius-sm) border border-(--color-line) bg-(--color-surface) px-4 py-3 text-(length:--text-sm) text-(--color-ink) transition-colors hover:bg-(--color-surface-2)"
               >
                 <span>

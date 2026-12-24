@@ -8,7 +8,7 @@ import { ORG, SITE_URL, ogImageUrl } from "@/lib/site"
 export const metadata: Metadata = {
   title: "About RepairOrReplace — Why This Tool Exists",
   description:
-    "RepairOrReplace is a free, ad-free, independent decision tool built to answer one question honestly. No affiliate links above the analysis. No data captured.",
+    "RepairOrReplace is a free, ad-free, independent decision tool built to answer one question honestly. No shop links above the analysis. Your entries are not saved.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     title: "About RepairOrReplace",
@@ -49,16 +49,16 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[68ch] py-12 pb-24">
           <div className="flex flex-col gap-8 text-(length:--text-base) leading-relaxed text-(--color-body)">
             <p>
-              RepairOrReplace runs net-present-cost math on your appliance situation and tells you which option costs less over the remaining useful life. It uses real data from the Bureau of Labor Statistics, the Energy Information Administration, and NAHB housing surveys — not invented averages or affiliate-padded estimates.
+              RepairOrReplace runs net-present-cost math on your appliance situation and tells you which option costs less over the life of a new unit. Repair wages come from the Bureau of Labor Statistics and energy prices from the Energy Information Administration. Lifespans, part costs and appliance prices are our own estimates, and the methodology page says which is which.
             </p>
             <p>
-              There are no email walls and no partner links above the analysis. Your inputs stay in your browser session and are discarded when you close the tab.
+              There are no email walls and no partner links above the analysis. Your entries are sent to our server to work out the answer and are not saved.
             </p>
             <p>
-              Partner links appear after the verdict, clearly labelled, so you can act on the recommendation if you choose. They never influence the calculation. The model would recommend repair even if every partner link on the page were a retailer selling replacements.
+              Shop links appear after the verdict, clearly labelled, so you can act on the recommendation if you choose. They never influence the calculation. None of them pays us today.
             </p>
             <p>
-              The methodology is fully open. Every formula, data source, and assumption is documented at{" "}
+              The methodology is fully open. Every data source and assumption is documented at{" "}
               <Link href="/methodology" className="text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)">/methodology</Link>
               . If you find an error, the contact information is in the footer.
             </p>

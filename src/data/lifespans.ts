@@ -3,12 +3,13 @@ import type { ApplianceCategory, BrandTier } from '../core/types';
 /**
  * Tier-based actuarial lifespans, in years, expressed as a [low, high] band.
  *
- * The refrigerator, washer, gas range, dishwasher, and microwave rows are the
- * exact figures from the strategy brief's lifespan matrix (Section 5), which
- * refines the NAHB Study of Life Expectancy of Home Components and the
- * InterNACHI Estimated Life Expectancy Chart by brand tier. The remaining
- * categories (electric range, wall oven, dryer, water heater, HVAC) are filled
- * from the same NAHB/InterNACHI norms.
+ * These bands are our own estimates by brand tier. No survey publishes tiers, so
+ * never call them survey figures. They are checked against the InterNACHI chart
+ * (https://www.nachi.org/life-expectancy.htm), read 2026-12-24: refrigerator 9–13,
+ * washer 5–15, dryer 13, dishwasher 9, gas range 15–17, electric range 13–15,
+ * gas oven 10–18, microwave 9, water heater 6–12, central air 7–15, furnace 15–25.
+ * Our mid-range bands run longer than it for refrigerators, dishwashers and
+ * central air, which leans those verdicts toward repair.
  *
  * `null` means the tier does not meaningfully exist for that category (e.g.
  * there is no true "budget" built-in refrigerator); accessors fall back to the

@@ -43,8 +43,8 @@ const SECTIONS = [
     body: "We maintain the underlying data and update it when sources publish new figures, but we cannot guarantee that cost ranges, lifespans, or labor rates are accurate for your specific situation. Always obtain real quotes before making a financial decision.",
   },
   {
-    heading: "Affiliate links",
-    body: "Some links on the site — specifically in the block that appears after the verdict on the result page — are referral links. We receive a commission if you make a purchase. These links are labelled and do not influence the calculator output or any editorial content. The cost guides and the other editorial pages carry no referral links.",
+    heading: "Shop links",
+    body: "Some links on the site — specifically in the block that appears after the verdict on the result page — point to shops. They are plain links today: we have no paid arrangement with those shops and earn nothing if you buy. If that changes, we will say so beside the links and here. The links do not influence the calculator output or any editorial content. The cost guides and the other editorial pages carry no shop links.",
   },
   {
     heading: "Limitation of liability",
@@ -74,7 +74,7 @@ export default function TermsPage() {
         eyebrow="Legal"
         heading="Terms of use"
         lede="Results are estimates for informational purposes — not professional advice."
-        provenanceLine="Effective November 13, 2026"
+        provenanceLine="Effective December 24, 2026"
       />
       <Container>
         <div className="mx-auto max-w-[68ch] py-12 pb-24">

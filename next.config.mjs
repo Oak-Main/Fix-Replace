@@ -24,11 +24,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",

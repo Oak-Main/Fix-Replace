@@ -1,4 +1,4 @@
-import type { ApplianceCategory, SafetyResult } from './types';
+import type { ApplianceCategory, FuelType, SafetyResult } from './types';
 import { getComponent, type Hazard } from '../data/partCosts';
 
 /**
@@ -16,6 +16,23 @@ const HAZARD_MESSAGES: Record<Hazard, string> = {
     'Handling refrigerant requires EPA Section 608 certification by law. A certified HVAC/appliance technician must perform this repair.',
   water: 'This repair involves water lines — shut off the supply first and watch for leaks that can cause hidden water damage.',
 };
+
+/** Steps for a water heater whose tank itself is leaking, most urgent first. */
+export function tankLeakSafety(fuel: FuelType): SafetyResult {
+  return {
+    professionalRequired: true,
+    diySuppressed: true,
+    hazards: fuel === 'gas' ? ['gas', 'water'] : ['water'],
+    messages: [
+      fuel === 'gas'
+        ? 'Turn the gas control on the heater to Off. If you smell gas, leave the house and call your gas utility from outside.'
+        : 'Switch off the water heater’s breaker. Do not walk through standing water to reach it.',
+      'Close the cold-water valve on the pipe above the tank to stop it refilling.',
+      'Check where the water comes from. A leaking pipe fitting, drain valve or relief valve can often be repaired; water from the tank’s own wall cannot.',
+      'Have a licensed plumber or heating technician replace the heater soon. A small tank leak can become a large one without warning.',
+    ],
+  };
+}
 
 export function evaluateSafety(
   category: ApplianceCategory,

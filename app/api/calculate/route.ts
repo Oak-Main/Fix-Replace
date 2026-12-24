@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
-import { calculateDecision } from "@/src/core/decision"
-import { fetchRecallsByUpc } from "@/src/recalls/cpsc"
+import { calculateDecision, type RecallQuery } from "@/src/core/decision"
+import { getTerminalFault } from "@/src/data/partCosts"
+import { lookupRecalls } from "@/src/recalls/cpsc"
 import type {
   ApplianceCategory,
   BrandTier,
@@ -74,8 +75,17 @@ const TIERS: BrandTier[] = ["budget", "mid", "premium"]
  * 5s timeout and degrades to status "unavailable" on any network/parse failure,
  * so a recall check can never block or fail the economic verdict.
  */
-function recallLookup(upc: string): Promise<RecallResult> {
-  return fetchRecallsByUpc(CPSC_API_BASE, upc)
+function recallLookup(query: RecallQuery): Promise<RecallResult> {
+  return lookupRecalls(CPSC_API_BASE, query)
+}
+
+const NAME_MAX_CHARS = 40
+
+/** A typed brand or model, or undefined when there is nothing usable in it. */
+function cleanName(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined
+  const name = value.replace(/\s+/g, " ").trim().slice(0, NAME_MAX_CHARS)
+  return name.replace(/[^a-z0-9]/gi, "").length >= 2 ? name : undefined
 }
 
 /**
@@ -186,8 +196,11 @@ export async function POST(request: Request) {
     ? (body.tier as BrandTier)
     : "mid"
 
-  const quote = Number(body.quote)
-  if (!Number.isFinite(quote) || quote <= 0) {
+  // A leaking tank has no repair to price, so that one answer needs no quote.
+  const component = typeof body.component === "string" ? body.component : undefined
+  const needsQuote = !getTerminalFault(category, component)
+  const quote = needsQuote ? Number(body.quote) : 0
+  if (!Number.isFinite(quote) || (needsQuote && quote <= 0)) {
     return NextResponse.json({ error: "A repair quote greater than $0 is required." }, { status: 400 })
   }
   if (quote > QUOTE_MAX) {
@@ -224,9 +237,7 @@ export async function POST(request: Request) {
   if (typeof body.age === "number" && Number.isFinite(body.age)) {
     input.ageYears = Math.min(AGE_MAX, Math.max(0, Math.round(body.age)))
   }
-  if (typeof body.component === "string" && body.component) {
-    input.faultComponent = body.component
-  }
+  if (component) input.faultComponent = component
   if (body.fuel === "gas" || body.fuel === "electric") {
     input.fuelType = body.fuel as FuelType
   }
@@ -238,6 +249,9 @@ export async function POST(request: Request) {
   const upcDigits = typeof body.upc === "string" ? body.upc.replace(/\D/g, "") : ""
   const hasUpc = upcDigits.length >= UPC_MIN_DIGITS && upcDigits.length <= UPC_MAX_DIGITS
   if (hasUpc) input.upc = upcDigits
+  input.brand = cleanName(body.brand)
+  input.model = cleanName(body.model)
+  const checkedRecalls = hasUpc || !!input.brand || !!input.model
 
   let result
   try {
@@ -250,10 +264,10 @@ export async function POST(request: Request) {
     )
   }
 
-  // The engine reports `unavailable` both when no UPC was supplied and when a
+  // The engine reports `unavailable` both when nothing was supplied to look up and when a
   // lookup fails. Distinguish the "never opted in" case for the UI so it can
   // show an invitation instead of a false "recall check unavailable".
-  const recall = hasUpc
+  const recall = checkedRecalls
     ? result.recall
     : { status: "not_checked" as const, matches: [], note: undefined }
 

@@ -25,7 +25,7 @@ export type ApplianceCategory =
 
 /**
  * Brand/build tier. Collapsing three manufacturing populations into a single
- * category-level lifespan (the NAHB "13 years for a refrigerator" trap) is
+ * category-level lifespan ("13 years for a refrigerator") is
  * exactly the misleading precision this utility avoids — lifespans are keyed
  * by (category, tier).
  */
@@ -69,6 +69,9 @@ export interface CalculationInput {
   energyStarReplacement?: boolean;
   /** Optional UPC for a federal recall lookup. */
   upc?: string;
+  /** Optional brand and model, for a text search of recall notices. */
+  brand?: string;
+  model?: string;
 }
 
 export interface LocationInput {
@@ -127,6 +130,8 @@ export interface EnergyResult {
   gasRate: number;
   /** Whether state-specific rates were found, or national fallbacks used. */
   localized: boolean;
+  /** Two-letter state whose prices were used, or null for national averages. */
+  state: string | null;
 }
 
 /** Net Present Cost comparison over the shared analysis horizon. */
@@ -184,8 +189,11 @@ export interface ConfidenceResult {
 
 /** Result of a CPSC recall lookup. */
 export interface RecallResult {
-  /** `no_match` means the barcode is not listed. It is never an all-clear. */
-  status: 'no_match' | 'active' | 'unavailable';
+  /**
+   * `active` is a barcode match. `possible` means a notice mentions this brand or
+   * model, which the reader must check. `no_match` is never an all-clear.
+   */
+  status: 'no_match' | 'active' | 'possible' | 'unavailable';
   matches: RecallMatch[];
   /** Explains the status, e.g. why data was unavailable. */
   note?: string;
@@ -198,6 +206,10 @@ export interface RecallMatch {
   productType: string;
   hazard: string;
   url?: string;
+  /** Notice title. */
+  title?: string;
+  /** True when the notice text contains the model the reader typed. */
+  namesModel?: boolean;
 }
 
 /** A single monetization placement. Kept isolated from the verdict block. */
@@ -246,6 +258,11 @@ export interface CalculationResult {
   recall: RecallResult;
   monetization: MonetizationResult;
   provenance: ProvenanceNote[];
+  /**
+   * Set when the fault cannot be repaired (a leaking water heater tank). The
+   * verdict then rests on that alone, so the cost comparison should not be shown.
+   */
+  terminalFault: 'tank_leak' | null;
   /** Echo of the resolved inputs (defaults applied) for transparency. */
   resolvedInput: ResolvedInput;
 }

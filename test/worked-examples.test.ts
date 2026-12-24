@@ -35,9 +35,9 @@ describe('homepage worked-example cards', () => {
     expect(card.value).toBe(15);
   });
 
-  it('the fridge card reads Repair it, $876 less over 13 years (Mid-range, age 5, $260, Chicago)', async () => {
+  it('the fridge card reads Repair it, $863 less over 13 years (Mid-range, age 5, $260, Chicago)', async () => {
     const [fridge] = await buildWorkedExamples();
     expect(fridge.verdict).toBe('Repair it');
-    expect(fridge.detail).toBe('Keeping it costs $876 less over 13 years.');
+    expect(fridge.detail).toBe('Keeping it costs $863 less over 13 years.');
   });
 });

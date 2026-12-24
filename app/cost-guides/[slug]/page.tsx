@@ -1,3 +1,4 @@
+import { LAST_UPDATED } from "@/src/data/published"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { GuideTemplate } from "@/components/guide/guide-template"
@@ -42,7 +43,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const ld = graphLd(
     organizationLd(),
     websiteLd(),
-    articleLd({ url: `/cost-guides/${slug}`, title: `${data.label} repair cost guide`, description: data.lede, dateModified: "2026-07-19" }),
+    articleLd({ url: `/cost-guides/${slug}`, title: `${data.label} repair cost guide`, description: data.lede, dateModified: LAST_UPDATED }),
     faqLd(data.faqs),
     breadcrumbLd([{ name: "Home", href: "/" }, { name: "Cost guides", href: "/cost-guides" }, { name: data.label, href: `/cost-guides/${slug}` }]),
   )

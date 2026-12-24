@@ -15,7 +15,7 @@ Every indexable AEO page and guide MUST follow this exact HTML landmark structur
 2. **Freshness Header & BLUF (`<header>` inside `<article>`):**
    - Include a visible `Last updated: YYYY-MM-DD` freshness stamp and concise changelog note inside `<header>`.
    - Include a **BLUF (Bottom Line Up Front)** summary paragraph (`class="aeo-bluf"` or first `<p>` in `<header>` / opening summary) written in clear **Subject–Predicate–Object (SPO)** syntax, strictly **<= 100 words** (hard linter ceiling: 110 words).
-   - Include a 4-bullet source-linked **Key Facts `<aside>`** (`aria-label="Key facts"` or `class="aeo-key-facts"`) where each bullet states a verifiable fact and links directly to its authoritative primary source URL.
+   - Include a 4-bullet source-linked **Key Facts `<aside>`** (`aria-label="Key facts"` or `class="aeo-key-facts"`) where each bullet states a verifiable fact and links directly to its authoritative primary source URL. On the homepage the aside follows the calculator on phones, so the first field stays on the first screen; keep the homepage BLUF to one plain sentence.
 3. **Chunked Topical Sections (`<section id="permanent-slug">`):**
    - Slice the body into self-contained `<section id="permanent-slug">` blocks with stable, lowercase kebab-case `id` attributes.
    - Each `<section>` MUST be **<= 400 words**.

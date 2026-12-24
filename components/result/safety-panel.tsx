@@ -63,7 +63,7 @@ export function SafetyPanel({
 
           {safety.diySuppressed && (
             <p className="text-(length:--text-sm) leading-relaxed text-(--color-body)">
-              We&apos;ve withheld any DIY suggestion for this repair — the risk isn&apos;t
+              We&apos;ve withheld any DIY suggestion for this job — the risk isn&apos;t
               worth it.
             </p>
           )}

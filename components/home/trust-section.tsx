@@ -8,7 +8,7 @@ const PRINCIPLES = [
   },
   {
     title: "No ads on your result",
-    body: "The verdict screen is clean. Partner links live at the bottom, plainly labelled, and never influence the math.",
+    body: "The verdict screen is clean. Shop links sit at the bottom, plainly labelled, and never influence the math.",
   },
   {
     title: "Every assumption shown",
@@ -35,9 +35,9 @@ export function TrustSection() {
             RepairOrReplace keeps the repair-versus-replace verdict screen 100%
             ad-free, phone-number-free, and lead-wall-free because financial math
             should never be distorted by paid rankings or gated behind contact
-            forms. Every discount rate, Weibull lifespan curve, BLS wage baseline,
-            and EIA electricity input is published openly so homeowners can audit
-            the calculation independently.
+            forms. The discount rate, lifespan estimates, BLS wages and EIA energy
+            prices behind each answer are listed under it, and the sources are on
+            the methodology page.
           </p>
         </div>
 

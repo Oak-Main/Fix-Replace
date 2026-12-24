@@ -2,6 +2,7 @@ import * as React from "react"
 import Link from "next/link"
 import { Container } from "@/components/ui/container"
 import { LogoMark } from "@/components/site/logo"
+import { AnalyticsChoicesButton } from "@/components/site/analytics"
 import { footerNav } from "@/lib/navigation"
 import { ORG, ORG_ADDRESS_LINE } from "@/lib/site"
 
@@ -76,6 +77,7 @@ export function SiteFooter() {
             >
               {ORG.email}
             </a>
+            <AnalyticsChoicesButton />
           </address>
 
           <div className="flex flex-col gap-1 text-(length:--text-xs) text-(--color-muted) sm:items-end sm:text-right">

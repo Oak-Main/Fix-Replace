@@ -32,7 +32,7 @@ export function ProvenancePanel({
           <strong className="font-semibold text-(--color-ink)">
             {Math.round(npc.discountRate * 100)}%
           </strong>{" "}
-          discount rate. Figures are estimates, not quotes.
+          discount rate. Lifespans, part costs and new-unit prices are our estimates, not quotes.
         </p>
 
         <dl className="flex flex-col divide-y divide-(--color-line)">

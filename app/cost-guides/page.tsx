@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { LAST_UPDATED_LONG } from "@/src/data/published"
 import { Container } from "@/components/ui/container"
 import { PageHero } from "@/components/site/page-hero"
 import { ApplianceGlyph } from "@/components/ui/appliance-glyph"
@@ -70,7 +71,7 @@ const APPLIANCE_LIST = humanList(
 
 export const metadata: Metadata = {
   title: "Appliance Repair Cost Guides — RepairOrReplace",
-  description: `Typical repair costs for ${GUIDE_COUNT} major appliances — ${APPLIANCE_LIST}. Real data from BLS, EIA, and NAHB.`,
+  description: `Typical repair costs for ${GUIDE_COUNT} major appliances — ${APPLIANCE_LIST}. Our estimates, with sources.`,
   alternates: { canonical: `${SITE_URL}/cost-guides` },
   openGraph: {
     title: "Appliance Repair Cost Guides — RepairOrReplace",
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
         url: ogImageUrl({
           type: "guide",
           title: "Appliance Repair Cost Guides",
-          description: `${GUIDE_COUNT} appliances · BLS & EIA data`,
+          description: `${GUIDE_COUNT} appliances · repair prices & lifespans`,
         }),
         width: 1200,
         height: 630,
@@ -137,8 +138,8 @@ export default function CostGuidesHubPage() {
         ]}
         eyebrow="Cost guides"
         heading="Appliance repair cost guides"
-        lede={`Typical part-and-labor costs, brand-tier lifespans, and the repair-vs-replace rule for the ${numberWord(GUIDE_COUNT)} major home appliances — built from BLS, EIA, and NAHB data.`}
-        provenanceLine="Data reviewed July 19, 2026 · BLS OEWS 49-9031 · NAHB life-expectancy tables"
+        lede={`Typical part-and-labor costs, brand-tier lifespans, and the repair-vs-replace rule for the ${numberWord(GUIDE_COUNT)} major home appliances — our own estimates, adjusted locally with BLS wages.`}
+        provenanceLine={`Data reviewed ${LAST_UPDATED_LONG}`}
       />
 
       <Container className="py-12 lg:py-16">

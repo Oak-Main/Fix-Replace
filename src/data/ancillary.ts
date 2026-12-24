@@ -5,7 +5,7 @@ import { getApplianceMeta } from './appliances';
  * Ancillary costs of replacement. Ignoring these artificially biases the
  * decision toward replacement, which violates the utility's neutral mandate.
  *
- * Disposal/removal is anchored to the brief: national average $109–$244, with
+ * Every figure here is our estimate, taken from the product brief: national average $109–$244, with
  * complex extractions (built-ins, HVAC) reaching up to ~$570; the handoff notes
  * an average removal cost near $150.
  */

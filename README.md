@@ -67,7 +67,7 @@ call with evidence rather than a guess.
 - **Neutral monetization** — affiliate placements are computed
   *after* and *separately from* the verdict, and always carry an FTC disclosure.
 - **Full provenance** — every user-facing figure is labeled with its source
-  (NAHB, InterNACHI, BLS, EIA, CPSC).
+  (InterNACHI, BLS, EIA, CPSC).
 - **Statically generated editorial surface** — appliance cost guides and metro
   cost pages are prerendered from the same engine data the calculator uses, so
   the published numbers cannot drift from the model.
@@ -172,7 +172,7 @@ Fix-Replace/
 │   │   └── index.ts          #   public surface of the core library
 │   ├── data/                 # seeded reference data (representative figures)
 │   │   ├── appliances.ts     #   categories, prices, energy profiles
-│   │   ├── lifespans.ts      #   tier lifespan bands (NAHB / InterNACHI)
+│   │   ├── lifespans.ts      #   tier lifespan bands (our estimates)
 │   │   ├── laborRates.ts     #   BLS 49-9031 metro/state wage multipliers
 │   │   ├── energyRates.ts    #   EIA electricity / gas rates by state
 │   │   ├── partCosts.ts      #   component cost bands, hazards, DIY flags
@@ -402,12 +402,12 @@ computes them):
     "disclosure": "Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links. These links never influence your result above or which repair-vs-replace verdict we show."
   },
   "provenance": [
-    { "label": "Appliance lifespans (by brand tier)", "source": "NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart" },
+    { "label": "Appliance lifespans (by brand tier)", "source": "Our estimates, checked against the InterNACHI Estimated Life Expectancy Chart" },
     { "label": "Regional labor rates", "source": "BLS OEWS occupation 49-9031 (Home Appliance Repairers), May 2025; Los Angeles, CA area mean wage $29.51/hr" },
-    { "label": "Energy rates", "source": "EIA residential electricity & natural gas rates (CA state rates)" },
-    { "label": "Removal & disposal costs", "source": "National appliance-removal cost survey ($109–$244 typical)" },
+    { "label": "Energy rates", "source": "EIA residential averages for CA: electricity January to October 2026, natural gas 2025" },
+    { "label": "Removal & disposal costs", "source": "Our estimates" },
     { "label": "Safety recalls", "source": "CPSC SaferProducts.gov Recall API" },
-    { "label": "Discount rate", "source": "5.0% macro opportunity cost of capital" }
+    { "label": "Discount rate", "source": "5.0% a year, our assumption" }
   ]
 }
 ```
@@ -582,13 +582,13 @@ at these seams:
 
 | Domain | File | Source | How to make it live |
 | --- | --- | --- | --- |
-| Appliance lifespans (by tier) | `src/data/lifespans.ts` | NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart | Refresh bands from the source charts; keep the `[low, high]` IQR convention. |
+| Appliance lifespans (by tier) | `src/data/lifespans.ts` | Our estimates, checked against the InterNACHI Estimated Life Expectancy Chart | Refresh bands from the source charts; keep the `[low, high]` IQR convention. |
 | Energy use by age | `src/data/applianceEnergy.ts` | Federal efficiency standards (10 CFR 430.32), ENERGY STAR criteria; estimates are marked in the file | Add a vintage when a new standard takes effect. |
 | Labor rates | `src/data/laborRates.ts` | BLS OEWS occupation **49-9031** (Home Appliance Repairers), May 2025 | Re-read every BLS series listed in the file for each new release. Expand the metro/ZIP tables from the full BLS crosswalk, or move `resolveLabor` behind a data store if the grid outgrows the bundle. |
-| Energy rates | `src/data/energyRates.ts` | EIA residential electricity & natural gas rates | Refresh the per-state series from EIA on a release cadence, or fetch and cache them if per-request freshness is ever needed. |
+| Energy rates | `src/data/energyRates.ts` | EIA Electric Power Monthly table 5.6.B and annual residential gas prices | Replace a whole EIA table with its release constants; page copy follows. |
 | Component costs & hazards | `src/data/partCosts.ts` | Strategy-brief cost bands; industry norms | Calibrate bands against observed quotes once any usage logging exists. |
-| Removal / disposal | `src/data/ancillary.ts` | National appliance-removal cost survey ($109–$244 typical) | Regionalize disposal like labor. |
-| Safety recalls | `src/recalls/cpsc.ts` | **CPSC** SaferProducts.gov Recall API | Live: `POST /api/calculate` calls the CPSC API per request when a UPC is supplied, with a 5s timeout, a 2 MB response cap, and graceful degradation. Not cached — the file's `checkRecall` sketches a cached path but needs a `RecallCache` binding nothing currently supplies. |
+| Removal / disposal | `src/data/ancillary.ts` | Our estimates | Regionalize disposal like labor. |
+| Safety recalls | `src/recalls/cpsc.ts` | **CPSC** SaferProducts.gov Recall API | Live: `POST /api/calculate` calls the CPSC API per request when a barcode, brand or model is supplied, with a 5s timeout, a 2 MB response cap, and graceful degradation. Brand and model searches read CPSC's notices for that appliance type, cached for a day. The barcode lookup is not cached: the file's `checkRecall` sketches a cached path but needs a `RecallCache` binding nothing currently supplies. |
 
 The same modules feed the editorial pages: `lib/page-data.ts` builds the cost
 guides and metro pages from `lifespans.ts`, `partCosts.ts`, and `laborRates.ts`

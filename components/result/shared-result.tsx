@@ -108,7 +108,7 @@ export function SharedResult() {
       <ResultDocument
         result={result}
         payload={payload}
-        onAddUpc={() => {}}
+        onAddModel={() => {}}
       />
     )
   }

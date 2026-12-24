@@ -17,6 +17,8 @@ import { Segmented } from "@/components/ui/segmented"
 import { Switch } from "@/components/ui/switch"
 
 const NOT_SURE = "not_sure"
+/** Not repairable, so the quote is not asked for. */
+const TANK_LEAK = "tank_leak"
 
 interface FormState {
   category: string
@@ -31,6 +33,8 @@ interface FormState {
   warranty: boolean
   energyStar: boolean
   upc: string
+  brand: string
+  model: string
 }
 
 interface CalculatorCardProps {
@@ -64,8 +68,8 @@ export function CalculatorCard({
       aria-labelledby="calculator-heading"
       className="relative flex scroll-mt-24 flex-col rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) shadow-(--shadow-md)"
     >
-      <div className="flex flex-col gap-1 p-6 pb-4">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-1 p-6 pb-4 max-sm:pt-4">
+        <div className="hidden items-center gap-2 sm:flex">
           <span className="inline-flex size-2 rounded-full bg-(--color-repair)" aria-hidden />
           <span
             className="inline-flex size-2 rounded-full bg-(--color-replace)"
@@ -124,17 +128,22 @@ function CalculatorForm({
     component: NOT_SURE,
     fuel: firstCategory.defaultFuel,
     locationMode: "metro",
-    metro: catalog.metros[0]?.slug ?? "",
+    // Blank until the reader picks: national figures, never someone else's city.
+    metro: "",
     zip: "",
     warranty: false,
     energyStar: true,
     upc: "",
+    brand: "",
+    model: "",
   }))
   const [quoteError, setQuoteError] = React.useState<string | null>(null)
   const [ageError, setAgeError] = React.useState<string | null>(null)
 
   const activeCategory =
     catalog.categories.find((c) => c.id === form.category) ?? firstCategory
+
+  const tankLeak = form.component === TANK_LEAK
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }))
@@ -188,6 +197,8 @@ function CalculatorForm({
     let effectiveMetro = form.metro
     let effectiveZip = form.zip
     let effectiveUpc = form.upc
+    let effectiveBrand = form.brand
+    let effectiveModel = form.model
 
     if (isAgent) {
       const fd = new FormData(e.currentTarget)
@@ -198,6 +209,8 @@ function CalculatorForm({
       const fdMetro = fd.get("metro")
       const fdZip = fd.get("zip")
       const fdUpc = fd.get("upc")
+      const fdBrand = fd.get("brand")
+      const fdModel = fd.get("model")
       if (typeof fdCategory === "string" && fdCategory) effectiveCategory = fdCategory
       if (typeof fdAge === "string" && fdAge.trim() !== "") effectiveAge = fdAge
       if (typeof fdQuote === "string" && fdQuote.trim() !== "") {
@@ -207,9 +220,12 @@ function CalculatorForm({
       if (typeof fdMetro === "string" && fdMetro) effectiveMetro = fdMetro
       if (typeof fdZip === "string" && fdZip) effectiveZip = fdZip
       if (typeof fdUpc === "string" && fdUpc) effectiveUpc = fdUpc
+      if (typeof fdBrand === "string" && fdBrand) effectiveBrand = fdBrand
+      if (typeof fdModel === "string" && fdModel) effectiveModel = fdModel
     }
 
-    const quoteErr = validateQuote(effectiveQuote)
+    const needsQuote = effectiveComponent !== TANK_LEAK
+    const quoteErr = needsQuote ? validateQuote(effectiveQuote) : null
     setQuoteError(quoteErr)
     if (quoteErr) {
       if (isAgent) {
@@ -238,18 +254,21 @@ function CalculatorForm({
     const payload: CalculatePayload = {
       category: effectiveCategory,
       tier: form.tier,
-      quote: Number(effectiveQuote),
       component: effectiveComponent === NOT_SURE ? null : effectiveComponent,
       warranty: form.warranty,
       energyStar: form.energyStar,
-      location:
-        form.locationMode === "metro"
-          ? { metro: effectiveMetro }
-          : { zip: effectiveZip },
+    }
+    if (needsQuote) payload.quote = Number(effectiveQuote)
+    if (form.locationMode === "metro" && effectiveMetro) {
+      payload.location = { metro: effectiveMetro }
+    } else if (effectiveZip) {
+      payload.location = { zip: effectiveZip }
     }
     if (effectiveAge.trim() !== "") payload.age = Number(effectiveAge)
     if (resolvedCategory.fuelDependent) payload.fuel = form.fuel
     if (effectiveUpc.trim() !== "") payload.upc = effectiveUpc.trim()
+    if (effectiveBrand.trim() !== "") payload.brand = effectiveBrand.trim()
+    if (effectiveModel.trim() !== "") payload.model = effectiveModel.trim()
 
     const calculationPromise = onSubmit(payload)
     if (isAgent) {
@@ -257,6 +276,10 @@ function CalculatorForm({
         calculationPromise.then((result) => {
           if (!result) {
             return { error: "Calculation failed to produce a deterministic verdict." }
+          }
+          if (result.terminalFault) {
+            // No cost comparison exists for a fault that cannot be repaired.
+            return { verdict: result.verdict, summary: result.verdictExplanation }
           }
           return {
             verdict: result.verdict,
@@ -349,9 +372,13 @@ function CalculatorForm({
           <Field>
             <Label htmlFor="quote">
               Repair quote{" "}
-              <span className="text-(--color-danger-ink)" aria-hidden>
-                *
-              </span>
+              {tankLeak ? (
+                <span className="text-(--color-muted)">(not needed)</span>
+              ) : (
+                <span className="text-(--color-danger-ink)" aria-hidden>
+                  *
+                </span>
+              )}
             </Label>
             <div className="relative">
               <span
@@ -371,7 +398,7 @@ function CalculatorForm({
                 className="pl-7"
                 value={form.quote}
                 onChange={(e) => onQuoteChange(e.target.value)}
-                onBlur={() => setQuoteError(validateQuote(form.quote))}
+                onBlur={() => setQuoteError(tankLeak ? null : validateQuote(form.quote))}
                 aria-invalid={quoteError ? true : undefined}
                 aria-describedby={quoteError ? "quote-error" : undefined}
               />
@@ -392,7 +419,10 @@ function CalculatorForm({
             name="faultComponent"
             toolparamdescription="Optional failed component identifier for repeat-failure and hazard modeling, or not_sure."
             value={form.component}
-            onChange={(e) => set("component", e.target.value)}
+            onChange={(e) => {
+              set("component", e.target.value)
+              if (e.target.value === TANK_LEAK) setQuoteError(null)
+            }}
           >
             <option value={NOT_SURE}>I&apos;m not sure</option>
             {activeCategory.components.map((c) => (
@@ -401,6 +431,12 @@ function CalculatorForm({
               </option>
             ))}
           </Select>
+          {tankLeak ? (
+            <FieldHint>
+              Pick this only if water comes from the tank itself. A leaking fitting, drain valve or
+              relief valve can often be repaired.
+            </FieldHint>
+          ) : null}
         </Field>
 
         {/* Fuel type — only for fuel-dependent categories */}
@@ -440,7 +476,7 @@ function CalculatorForm({
                     set("locationMode", mode)
                   }}
                   className={cn(
-                    "rounded-[calc(var(--radius-sm)-3px)] px-2.5 py-1 text-(length:--text-xs) font-medium transition-colors [transition-duration:var(--duration-fast)]",
+                    "rounded-[calc(var(--radius-sm)-3px)] min-h-11 px-3.5 text-(length:--text-xs) font-medium transition-colors [transition-duration:var(--duration-fast)]",
                     "has-[:focus-visible]:outline-2",
                     form.locationMode === mode
                       ? "bg-(--color-surface) text-(--color-ink) shadow-(--shadow-xs)"
@@ -462,6 +498,7 @@ function CalculatorForm({
               value={form.metro}
               onChange={(e) => set("metro", e.target.value)}
             >
+              <option value="">Choose your area</option>
               {catalog.metros.map((m) => (
                 <option key={m.slug} value={m.slug}>
                   {m.name}
@@ -484,7 +521,13 @@ function CalculatorForm({
               }
             />
           )}
-          <FieldHint>Sets your local labor market.</FieldHint>
+          <FieldHint>
+            {form.locationMode === "metro"
+              ? form.metro
+                ? "Sets local repair wages and your state's energy prices."
+                : "Using U.S. averages until you choose. Not listed? Enter your ZIP code."
+              : "Sets your state's energy prices, and local wages in the metros we cover."}
+          </FieldHint>
         </Field>
 
         {/* Switches */}
@@ -503,13 +546,13 @@ function CalculatorForm({
           />
         </div>
 
-        {/* Advanced — recall check */}
+        {/* Recall check */}
         <details
           id="advanced-recall"
           className="group rounded-(--radius-md) border border-(--color-line) bg-(--color-surface) [&_summary::-webkit-details-marker]:hidden"
         >
           <summary className="flex cursor-pointer items-center justify-between gap-2 rounded-(--radius-md) px-4 py-3 text-(length:--text-sm) font-medium text-(--color-ink) focus-visible:outline-2 focus-visible:outline-(--color-ring)">
-            <span>Advanced — recall check</span>
+            <span>Check for safety recalls (optional)</span>
             <svg
               viewBox="0 0 20 20"
               className="size-4 shrink-0 text-(--color-muted) transition-transform [transition-duration:var(--duration-fast)] group-open:rotate-180"
@@ -521,20 +564,50 @@ function CalculatorForm({
               <path d="M5 7.5 10 12.5 15 7.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </summary>
-          <div className="border-t border-(--color-line) px-4 py-4">
+          <div className="flex flex-col gap-4 border-t border-(--color-line) px-4 py-4">
+            <div className="grid grid-cols-2 gap-4">
+              <Field>
+                <Label htmlFor="brand">Brand</Label>
+                <Input
+                  id="brand"
+                  name="brand"
+                  toolparamdescription="Optional appliance brand, used to search CPSC recall notices."
+                  autoComplete="off"
+                  maxLength={40}
+                  placeholder="e.g. Whirlpool"
+                  value={form.brand}
+                  onChange={(e) => set("brand", e.target.value)}
+                />
+              </Field>
+              <Field>
+                <Label htmlFor="model">Model number</Label>
+                <Input
+                  id="model"
+                  name="model"
+                  toolparamdescription="Optional model number from the appliance label, used to search CPSC recall notices."
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  maxLength={40}
+                  placeholder="On the label"
+                  value={form.model}
+                  onChange={(e) => set("model", e.target.value)}
+                />
+              </Field>
+            </div>
             <Field>
-              <Label htmlFor="upc">Model UPC (optional)</Label>
+              <Label htmlFor="upc">Barcode number (UPC)</Label>
               <Input
                 id="upc"
                 name="upc"
                 toolparamdescription="Optional 12-to-14 digit appliance model UPC for live CPSC SaferProducts.gov recall lookup."
                 inputMode="numeric"
-                placeholder="12-digit code on the label"
+                placeholder="12 to 14 digits"
                 value={form.upc}
                 onChange={(e) => set("upc", e.target.value)}
               />
               <FieldHint>
-                We&apos;ll cross-check open CPSC safety recalls for this model.
+                Brand and model work best. Many recall notices list no barcode.
               </FieldHint>
             </Field>
           </div>
@@ -595,7 +668,7 @@ function FormSkeleton() {
     <div aria-hidden className="flex flex-col">
       <div className="flex flex-col gap-5 px-6 pb-4">
         <SkelField />
-        <SkelField control="h-11" />
+        <SkelField control="h-[62px]" />
         <div className="grid grid-cols-2 gap-4">
           <SkelField />
           <SkelField />

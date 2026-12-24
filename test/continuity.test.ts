@@ -157,14 +157,14 @@ describe('confidence reflects resolution, not mere input', () => {
 
   it('an unmapped ZIP does not score higher than no location at all', async () => {
     const none = await calculateDecision(base);
-    const unmapped = await calculateDecision({ ...base, location: { zip: '44114' } });
+    const unmapped = await calculateDecision({ ...base, location: { zip: '00901' } });
     expect(unmapped.confidence.score).toBeLessThanOrEqual(none.confidence.score);
     // ...and it must say so rather than silently implying localized data.
     expect(unmapped.confidence.factors.join(' ')).toMatch(/couldn't match|national-average/i);
   });
 
   it('a resolved metro does score higher than an unmapped ZIP', async () => {
-    const unmapped = await calculateDecision({ ...base, location: { zip: '44114' } });
+    const unmapped = await calculateDecision({ ...base, location: { zip: '00901' } });
     const resolved = await calculateDecision({ ...base, location: { metro: 'miami', state: 'FL' } });
     expect(resolved.confidence.score).toBeGreaterThan(unmapped.confidence.score);
   });

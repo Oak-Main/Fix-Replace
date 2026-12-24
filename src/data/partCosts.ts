@@ -35,6 +35,29 @@ export interface Component {
   hazards: Hazard[];
 }
 
+/**
+ * Faults that end the appliance's life. They have no repair price, so they skip
+ * the cost comparison and are kept out of COMPONENTS, which every cost table reads.
+ */
+export type TerminalFaultId = 'tank_leak';
+
+export interface TerminalFault {
+  id: TerminalFaultId;
+  label: string;
+  category: ApplianceCategory;
+}
+
+export const TERMINAL_FAULTS: TerminalFault[] = [
+  { id: 'tank_leak', label: 'Tank is leaking', category: 'water_heater' },
+];
+
+export function getTerminalFault(
+  category: string,
+  id: string | undefined | null,
+): TerminalFault | null {
+  return TERMINAL_FAULTS.find((f) => f.id === id && f.category === category) ?? null;
+}
+
 export const COMPONENTS: Record<string, Component> = {
   thermal_fuse: {
     id: 'thermal_fuse',

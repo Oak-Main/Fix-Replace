@@ -3,7 +3,7 @@
   "master_checks": true,
   "name": "RepairOrReplace",
   "origin": "https://repair-or-replace.net",
-  "description": "Evidence-based appliance repair-vs-replace verdicts using Weibull survival math, net-present-cost analysis, BLS OEWS 49-9031 labor rates, and U.S. EIA 18.17 ¢/kWh electricity benchmarks — 100% ad-free and lead-wall-free.",
+  "description": "Evidence-based appliance repair-vs-replace verdicts using Weibull survival math, net-present-cost analysis, BLS OEWS 49-9031 labor rates, and U.S. EIA 18.22 ¢/kWh electricity benchmarks — 100% ad-free and lead-wall-free.",
   "stale_blacklist": [
     "lead capture required",
     "phone number required for verdict",
@@ -18,7 +18,7 @@
       "description": "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace calculator powered by Weibull survival curves, Net Present Cost math, BLS OEWS 49-9031 wages, and U.S. EIA energy rates.",
       "fact_ids": [
         "bls-49-9031-appliance-techs",
-        "eia-us-res-rate-nov2026"
+        "eia-us-res-rate-dec2026"
       ],
       "stale_blacklist": []
     },
@@ -27,10 +27,10 @@
       "path": "/vs/50-percent-appliance-rule-vs-weibull-npc-math",
       "file": "vs/50-percent-appliance-rule-vs-weibull-npc-math.html",
       "title": "50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math",
-      "description": "Side-by-side comparison of the generic 50% appliance repair rule against deterministic Weibull Net Present Cost modeling calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.17 ¢/kWh residential electricity benchmarks.",
+      "description": "Side-by-side comparison of the generic 50% appliance repair rule against deterministic Weibull Net Present Cost modeling calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.22 ¢/kWh residential electricity benchmarks.",
       "fact_ids": [
         "bls-49-9031-appliance-techs",
-        "eia-us-res-rate-nov2026"
+        "eia-us-res-rate-dec2026"
       ],
       "stale_blacklist": []
     }
@@ -47,14 +47,14 @@
       "verified_on": "2026-12-24"
     },
     {
-      "id": "eia-us-res-rate-nov2026",
-      "value": "18.17 ¢/kWh",
+      "id": "eia-us-res-rate-dec2026",
+      "value": "18.22 ¢/kWh",
       "jurisdiction": "US",
       "applies_to": "U.S. average residential electricity rate used for replacement efficiency operating-cost savings",
-      "effective_on": "2026-11-24",
+      "effective_on": "2026-12-22",
       "source_title": "U.S. EIA Electric Power Monthly",
-      "source_url": "https://www.eia.gov/electricity/monthly/",
-      "verified_on": "2026-12-13"
+      "source_url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+      "verified_on": "2026-12-24"
     }
   ],
   "fanout_queries": [

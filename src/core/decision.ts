@@ -8,14 +8,18 @@ import type {
   Verdict,
 } from './types';
 import { getApplianceMeta } from '../data/appliances';
-import { getComponent } from '../data/partCosts';
+import { getComponent, getTerminalFault } from '../data/partCosts';
+import {
+  ELECTRIC_RATE_PERIOD,
+  GAS_RATE_PERIOD,
+} from '../data/energyRates';
 import { getReplacementAncillary } from '../data/ancillary';
 import { resolveLabor, WAGE_RELEASE, type ResolvedLabor } from '../data/laborRates';
 import { computeRul } from './weibull';
 import { computeRepairCost } from './repairCost';
 import { computeEnergy } from './energy';
 import { computeNpc } from './npc';
-import { evaluateSafety } from './safety';
+import { evaluateSafety, tankLeakSafety } from './safety';
 import { evaluateConfidence } from './confidence';
 import { buildMonetization } from './monetization';
 
@@ -23,12 +27,19 @@ export interface DecisionOptions {
   /** Macro discount rate (opportunity cost of capital). Defaults to 5%. */
   discountRate?: number;
   /** Async recall lookup, injected by the Worker (KV + CPSC API). */
-  recallLookup?: (upc: string) => Promise<RecallResult>;
+  recallLookup?: (query: RecallQuery) => Promise<RecallResult>;
   /** Date the unit's age is counted back from. Defaults to today. */
   asOf?: Date;
 }
 
-const DEFAULT_DISCOUNT_RATE = 0.05;
+export interface RecallQuery {
+  category: CalculationInput['category'];
+  upc?: string;
+  brand?: string;
+  model?: string;
+}
+
+export const DEFAULT_DISCOUNT_RATE = 0.05;
 
 const decimalYear = (d: Date) => {
   const start = Date.UTC(d.getUTCFullYear(), 0, 1);
@@ -110,8 +121,19 @@ export async function calculateDecision(
     oldRemainingYears: rul.medianRemainingYears,
   });
 
-  const safety = evaluateSafety(resolved.category, resolved.faultComponent);
-  const confidence = evaluateConfidence({
+  const terminalFault = getTerminalFault(resolved.category, input.faultComponent);
+  const safety = terminalFault
+    ? tankLeakSafety(resolved.fuelType)
+    : evaluateSafety(resolved.category, resolved.faultComponent);
+  const confidence = terminalFault
+    ? {
+        score: 100,
+        level: 'high' as const,
+        suppressed: false,
+        factors: ['A tank that leaks through its own wall cannot be repaired, so the quote does not change the answer.'],
+        warnings: [],
+      }
+    : evaluateConfidence({
     category: resolved.category,
     faultComponent: resolved.faultComponent,
     ageYears: resolved.ageYears,
@@ -122,6 +144,7 @@ export async function calculateDecision(
     // crosswalk and silently fall back to national rates; scoring those as
     // "located" awarded a higher confidence than leaving the field blank.
     hasLocation: !!(labor.metro || labor.state),
+    wageLocalized: !!labor.metro,
     locationUnresolved: !!(input.location?.metro || input.location?.zip || input.location?.state) &&
       !(labor.metro || labor.state),
     componentKnown: resolved.faultComponent !== null,
@@ -131,11 +154,16 @@ export async function calculateDecision(
   let recall: RecallResult = {
     status: 'unavailable',
     matches: [],
-    note: 'Provide a UPC to check for open federal recalls.',
+    note: 'Provide a barcode, or a brand and model, to check federal recalls.',
   };
-  if (input.upc && options.recallLookup) {
+  if ((input.upc || input.brand || input.model) && options.recallLookup) {
     try {
-      recall = await options.recallLookup(input.upc);
+      recall = await options.recallLookup({
+        category: resolved.category,
+        upc: input.upc,
+        brand: input.brand,
+        model: input.model,
+      });
     } catch {
       recall = {
         status: 'unavailable',
@@ -157,7 +185,29 @@ export async function calculateDecision(
 
   // Order matters. A recall or a warranty changes who pays, so either one leads
   // even when the quote is implausible enough to withhold an economic verdict.
-  if (recallActive || resolved.underWarranty || !confidence.suppressed) {
+  //
+  // A tank that leaks cannot be repaired, so no price can make "Repair it" right.
+  // A recall or a warranty only changes who should pay for the new heater.
+  if (terminalFault) {
+    verdict = 'replace';
+    gaugePosition = 100;
+    if (recallActive) {
+      headline = 'Open recall. Claim the free remedy before you buy a new heater.';
+      explanation =
+        'A leaking tank cannot be repaired, and this heater matches an active federal recall. ' +
+        'Contact the manufacturer first: the recall remedy may cover a replacement or a refund.';
+    } else if (resolved.underWarranty) {
+      headline = 'Replace it, and claim the tank warranty first.';
+      explanation =
+        'A leaking tank cannot be repaired. Tank warranties usually cover this fault, so ask the maker for a replacement heater before you buy one. ' +
+        'You may still have to pay for installation.';
+    } else {
+      headline = 'Replace it. A leaking tank can’t be repaired.';
+      explanation =
+        'Once the tank itself leaks, no repair will hold, so there is no repair price worth comparing. ' +
+        `A comparable new ${getApplianceMeta(resolved.category).label.toLowerCase()} costs about ${money(npc.replaceBreakdown.upfront)} installed, by our estimate.`;
+    }
+  } else if (recallActive || resolved.underWarranty || !confidence.suppressed) {
     // Base economic gauge, then apply warranty / recall pulls toward "repair".
     let g = 50 + 50 * Math.tanh(advantage / (0.5 * resolved.newUnitPrice));
     if (recallActive || resolved.underWarranty) g = Math.min(g, 15);
@@ -215,13 +265,14 @@ export async function calculateDecision(
   });
 
   const provenance: ProvenanceNote[] = [
-    { label: 'Appliance lifespans (by brand tier)', source: 'NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart' },
+    { label: 'Appliance lifespans (by brand tier)', source: 'Our estimates, checked against the InterNACHI Estimated Life Expectancy Chart' },
+    { label: 'Repair and new-unit prices', source: 'Our estimates; repair labor is adjusted by the local wage' },
     { label: 'Regional labor rates', source: `BLS OEWS occupation 49-9031 (Home Appliance Repairers), ${WAGE_RELEASE}; ${labor.basis}` },
     { label: 'Energy use of your current unit', source: energy.oldUsageBasis.startsWith('federal') ? `10 CFR 430.32, ${energy.oldUsageBasis}` : energy.oldUsageBasis },
-    { label: 'Energy rates', source: `EIA residential electricity & natural gas rates${energy.localized ? ` (${resolved.state} state rates)` : ' (national averages)'}` },
-    { label: 'Removal & disposal costs', source: 'National appliance-removal cost survey ($109–$244 typical)' },
+    { label: 'Energy rates', source: `EIA residential averages for ${energy.localized ? resolved.state : 'the U.S.'}: electricity ${ELECTRIC_RATE_PERIOD}, natural gas ${GAS_RATE_PERIOD}` },
+    { label: 'Removal & disposal costs', source: 'Our estimates' },
     { label: 'Safety recalls', source: 'CPSC SaferProducts.gov Recall API' },
-    { label: 'Discount rate', source: `${(discountRate * 100).toFixed(1)}% macro opportunity cost of capital` },
+    { label: 'Discount rate', source: `${(discountRate * 100).toFixed(1)}% a year, our assumption` },
   ];
 
   return {
@@ -238,6 +289,7 @@ export async function calculateDecision(
     recall,
     monetization,
     provenance,
+    terminalFault: terminalFault?.id ?? null,
     resolvedInput: resolved,
   };
 }

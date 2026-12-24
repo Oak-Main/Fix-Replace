@@ -1,4 +1,4 @@
-import type { RecallMatch, RecallResult } from '../core/types';
+import type { ApplianceCategory, RecallMatch, RecallResult } from '../core/types';
 
 /**
  * CPSC SaferProducts.gov Recall API client.
@@ -45,6 +45,7 @@ interface RawRecall {
   RecallNumber?: string;
   RecallDate?: string;
   Title?: string;
+  Description?: string;
   URL?: string;
   Manufacturers?: Array<{ Name?: string }>;
   Products?: Array<{ Name?: string; Type?: string }>;
@@ -103,8 +104,10 @@ async function readCapped(res: Response): Promise<string> {
   return new TextDecoder().decode(joined);
 }
 
-async function fetchJson(url: string): Promise<unknown> {
+async function fetchJson(url: string, revalidateSeconds?: number): Promise<unknown> {
   const res = await fetch(url, {
+    // Next.js data cache; ignored outside Next.
+    ...(revalidateSeconds ? { next: { revalidate: revalidateSeconds } } : {}),
     headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
@@ -115,6 +118,10 @@ async function fetchJson(url: string): Promise<unknown> {
 /** Shown when the barcode is not listed. Must never read as "no recall". */
 export const NO_MATCH_NOTE =
   'This does not mean the appliance is free of recalls. Many recall notices list only brand, model and serial numbers, not barcodes. Search your brand and model on the CPSC site before you use or repair it.';
+
+/** Shown when no notice names the brand and model. Must never read as "no recall". */
+export const NO_NOTICE_NOTE =
+  'This does not mean the appliance is free of recalls. Notices can use another brand name, or list serial numbers only. Search the CPSC site as well before you use or repair it.';
 
 /** Direct UPC lookup against the live API (no cache). */
 /**
@@ -153,6 +160,137 @@ export async function fetchRecallsByUpc(apiBase: string, upc: string): Promise<R
       note: 'Safety-recall data is temporarily unavailable; the economic verdict is unaffected.',
     };
   }
+}
+
+/**
+ * Which notices to read for each appliance, and which of those are really about
+ * it. CPSC matches titles by substring, so "Range" also returns Ranger off-road
+ * vehicles and "Dryer" returns hair dryers. The queries never contain what the
+ * reader typed: brand and model are compared here, on our side.
+ */
+const REFRIGERATOR = { titles: ['Refrigerator'], is: /\brefrigerators?\b/i, not: /magnet|toy/i };
+const WASHER = { titles: ['Wash'], is: /\bwash(ers?|ing machines?)\b/i, not: /pressure wash|power wash/i };
+const RANGE = { titles: ['Range', 'Cooktop'], is: /\b(ranges?|cooktops?|stoves?)\b/i, not: /over-the-range|range hood/i };
+const RECALL_TOPICS: Record<ApplianceCategory, { titles: string[]; is: RegExp; not?: RegExp }> = {
+  refrigerator_freestanding: REFRIGERATOR,
+  refrigerator_builtin: REFRIGERATOR,
+  washer_frontload: WASHER,
+  washer_topload: WASHER,
+  dryer: { titles: ['Dryer'], is: /\bdryers?\b/i, not: /hair ?dryer|hand ?dryer/i },
+  dishwasher: { titles: ['Dishwasher'], is: /\bdishwashers?\b/i },
+  range_gas: RANGE,
+  range_electric: RANGE,
+  oven: { titles: ['Oven'], is: /\bovens?\b/i, not: /toaster|air fryer|pizza|dutch oven|microwave oven/i },
+  water_heater: { titles: ['Water Heater'], is: /\bwater heaters?\b/i },
+  microwave_otr: { titles: ['Microwave'], is: /\bmicrowaves?\b/i },
+  hvac_central: {
+    titles: ['Conditioner', 'Heat Pump', 'Furnace'],
+    is: /\b(air conditioners?|conditioning|heat pumps?|furnaces?)\b/i,
+    not: /portable|window|packaged terminal/i,
+  },
+};
+
+const MAX_POSSIBLE_MATCHES = 5;
+const alnum = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+/** True when the notice prints this model, or a shorter form of it. */
+function namesModel(text: string, model: string): boolean {
+  const wanted = alnum(model);
+  if (wanted.length < 5 || !/\d/.test(wanted)) return false;
+  return text.split(/[\s,;()]+/).some((word) => {
+    const printed = alnum(word);
+    if (printed.length < 5 || !/\d/.test(printed) || !/[A-Z]/.test(printed)) return printed === wanted;
+    return printed.startsWith(wanted) || wanted.startsWith(printed);
+  });
+}
+
+function namesBrand(text: string, brand: string): boolean {
+  const escaped = brand.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text);
+}
+
+/**
+ * Pick the notices worth reading for this brand and model. These are leads, not
+ * findings: notices often print only the start of a model number or a serial
+ * range, so a hit never changes the verdict and a miss is never an all-clear.
+ */
+export function matchNotices(
+  raw: unknown[],
+  category: ApplianceCategory,
+  brand?: string,
+  model?: string,
+): RecallMatch[] {
+  const topic = RECALL_TOPICS[category];
+  const seen = new Set<string>();
+  const found: RecallMatch[] = [];
+  for (const r of raw as RawRecall[]) {
+    const title = r.Title ?? '';
+    if (!topic.is.test(title) || topic.not?.test(title)) continue;
+    if (seen.has(r.RecallNumber ?? title)) continue;
+    seen.add(r.RecallNumber ?? title);
+    const text = [
+      title,
+      r.Description,
+      ...(r.Manufacturers ?? []).map((m) => m.Name),
+      ...(r.Products ?? []).map((p) => p.Name),
+    ].join(' ');
+    const modelHit = !!model && namesModel(text, model);
+    const brandHit = !!brand && namesBrand(text, brand);
+    if (brand ? !brandHit : !modelHit) continue;
+    found.push({ ...parseRecalls([r])[0], title, namesModel: modelHit });
+  }
+  return found.sort(
+    (a, b) =>
+      Number(b.namesModel) - Number(a.namesModel) || b.recallDate.localeCompare(a.recallDate),
+  );
+}
+
+const UNAVAILABLE: RecallResult = {
+  status: 'unavailable',
+  matches: [],
+  note: 'Safety-recall data is temporarily unavailable; the economic verdict is unaffected.',
+};
+
+export async function searchRecalls(
+  apiBase: string,
+  query: { category: ApplianceCategory; brand?: string; model?: string },
+): Promise<RecallResult> {
+  const { category, brand, model } = query;
+  const answers = await Promise.allSettled(
+    RECALL_TOPICS[category].titles.map((title) =>
+      fetchJson(
+        `${apiBase}?format=json&RecallTitle=${encodeURIComponent(title)}`,
+        CACHE_TTL_SECONDS,
+      ),
+    ),
+  );
+  const raw = answers.flatMap((a) =>
+    a.status === 'fulfilled' && Array.isArray(a.value) ? a.value : [],
+  );
+  const matches = matchNotices(raw, category, brand, model);
+  if (matches.length === 0) {
+    // One failed request could be hiding the notice, so do not report a miss.
+    if (answers.some((a) => a.status === 'rejected')) return UNAVAILABLE;
+    return { status: 'no_match', matches: [], note: NO_NOTICE_NOTE };
+  }
+  const more = matches.length - MAX_POSSIBLE_MATCHES;
+  return {
+    status: 'possible',
+    matches: matches.slice(0, MAX_POSSIBLE_MATCHES),
+    note:
+      (more > 0 ? `${more} older ${more === 1 ? 'notice is' : 'notices are'} not shown. ` : '') +
+      'Open each notice and compare the model and serial numbers with the label on your appliance. If yours is listed, stop using it as the notice says and claim the free remedy before paying for a repair.',
+  };
+}
+
+/** Barcode first, because only that is an exact match, then brand and model. */
+export async function lookupRecalls(
+  apiBase: string,
+  query: { category: ApplianceCategory; upc?: string; brand?: string; model?: string },
+): Promise<RecallResult> {
+  const byUpc = query.upc ? await fetchRecallsByUpc(apiBase, query.upc) : null;
+  if (byUpc?.status === 'active' || !(query.brand || query.model)) return byUpc ?? UNAVAILABLE;
+  return searchRecalls(apiBase, query);
 }
 
 /** KV-cached UPC lookup used by the calculate endpoint. */

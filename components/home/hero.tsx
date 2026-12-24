@@ -1,72 +1,85 @@
 import Link from "next/link"
 import { Pill } from "@/components/ui/pill"
+import {
+  ELECTRIC_RATE_PERIOD,
+  ELECTRIC_RATE_URL,
+  NATIONAL_ELECTRIC_LABEL,
+} from "@/src/data/energyRates"
+import { WAGE_RELEASE, WAGE_SOURCE_URL } from "@/src/data/laborRates"
+import {
+  HORIZON_LABEL,
+  LAST_UPDATED,
+  LIFESPAN_SOURCE,
+  LIFESPAN_SOURCE_URL,
+  METRO_COUNT,
+  NATIONAL_WAGE_LABEL,
+} from "@/src/data/published"
 
 const STATS = [
   { value: "12", unit: "major appliance types" },
-  { value: "22", unit: "metro labor markets" },
-  { value: "<60s", unit: "to a verdict" },
+  { value: String(METRO_COUNT), unit: "metro labor markets" },
+  { value: "51", unit: "state and D.C. energy prices" },
 ]
 
 const KEY_FACTS = [
   {
-    label: "BLS OEWS 49-9031 labor",
-    detail: "Regional repair labor multipliers map 22 U.S. metro markets to Home Appliance Repairers wage data.",
+    label: "Repair wages",
+    detail: `Repair costs are adjusted by home appliance repairers' pay (BLS OEWS 49-9031) in ${METRO_COUNT} U.S. metros. The national mean is ${NATIONAL_WAGE_LABEL} (${WAGE_RELEASE}).`,
     sourceLabel: "BLS OEWS 49-9031",
-    href: "https://www.bls.gov/oes/tables.htm",
+    href: WAGE_SOURCE_URL,
   },
   {
-    label: "U.S. EIA 18.17 ¢/kWh",
-    detail: "Replacement energy savings benchmark against the U.S. residential electricity average and state utility rates.",
+    label: "Energy prices",
+    detail: `The U.S. residential average is ${NATIONAL_ELECTRIC_LABEL} (${ELECTRIC_RATE_PERIOD}). Pick an area and your state's average is used instead.`,
     sourceLabel: "U.S. EIA Electric Power Monthly",
-    href: "https://www.eia.gov/electricity/monthly/",
+    href: ELECTRIC_RATE_URL,
   },
   {
-    label: "Weibull survival curves",
-    detail: "Remaining useful life models wear-out hazard from NAHB and InterNACHI lifespan medians.",
-    sourceLabel: "NAHB Lifespan Study",
-    href: "https://www.nahb.org/advocacy/industry-news/2007/10/Study-Examines-How-Long-Building-Products-Last",
+    label: "Lifespans",
+    detail: `Costs are compared over the expected life of the new unit, ${HORIZON_LABEL} depending on type and brand tier. Lifespans are our estimates; compare them with the`,
+    sourceLabel: LIFESPAN_SOURCE,
+    href: LIFESPAN_SOURCE_URL,
   },
   {
-    label: "Live CPSC recall check",
-    detail: "Optional 12–14 digit UPC lookups look for a match in the federal recall database. Many recalls list only model numbers.",
+    label: "Recalls",
+    detail: "Add a brand and model, or a barcode, and we search federal recall notices. No match is never an all-clear.",
     sourceLabel: "CPSC SaferProducts.gov",
     href: "https://www.saferproducts.gov/",
   },
 ]
 
+/** Above the form on every screen, so it stays short: one heading, one sentence. */
 export function Hero() {
   return (
     <header className="flex max-w-[54ch] flex-col">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-(length:--text-xs)">
-        <span className="font-semibold uppercase tracking-[0.14em] text-(--color-brand-ink)">
-          Free appliance decision tool
-        </span>
-        <span className="text-(--color-muted) tabular-nums">
-          Last updated: 2026-12-24 · Calibrated to BLS OEWS 49-9031 &amp; U.S. EIA (18.17 ¢/kWh)
-        </span>
-      </div>
-
-      <h1 className="mt-3 text-balance">
+      <h1 className="text-balance">
         <span className="block text-(length:--text-xl) font-semibold tracking-[-0.01em]">
           <span className="text-(--color-repair-ink)">Repair it</span>
           <span className="text-(--color-muted)"> or </span>
           <span className="text-(--color-replace-ink)">replace it?</span>
         </span>
-        <span className="mt-1 block text-(length:--text-4xl) text-(--color-ink)">
+        <span className="mt-1 block text-(length:--text-2xl) text-(--color-ink) sm:text-(length:--text-4xl)">
           Get a straight answer.
         </span>
       </h1>
 
-      <p className="aeo-bluf mt-5 text-pretty text-(length:--text-lg) leading-relaxed text-(--color-body)">
-        RepairOrReplace calculates whether repairing or replacing a broken household
-        appliance costs less over a 10-year horizon using Weibull survival
-        probability, Net Present Cost (NPC) math, localized BLS OEWS 49-9031 labor
-        benchmarks, and U.S. EIA residential electricity data (18.17 ¢/kWh national
-        average). Enter your appliance, age, and quote for an instant verdict — no
-        guesswork, no ads, and no lead-capture wall.
+      <p className="aeo-bluf mt-2 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body) lg:mt-5 lg:text-(length:--text-lg)">
+        RepairOrReplace compares what fixing your broken appliance and buying a new one would each
+        cost you over the new unit&apos;s expected life.
       </p>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+      <p className="mt-1 text-(length:--text-xs) text-(--color-muted) tabular-nums lg:mt-3">
+        {`Last updated: ${LAST_UPDATED}`}
+      </p>
+    </header>
+  )
+}
+
+/** The sources behind the answer. After the form on phones. */
+export function KeyFacts() {
+  return (
+    <div className="flex max-w-[54ch] flex-col">
+      <div className="flex flex-wrap items-center gap-2.5">
         <Pill variant="repair" className="whitespace-nowrap">
           No sign-up
         </Pill>
@@ -119,6 +132,6 @@ export function Hero() {
           </div>
         ))}
       </dl>
-    </header>
+    </div>
   )
 }

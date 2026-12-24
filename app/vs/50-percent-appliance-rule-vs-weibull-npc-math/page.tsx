@@ -13,11 +13,27 @@ import {
   websiteLd,
 } from "@/lib/json-ld"
 import { SITE_URL, ogImageUrl } from "@/lib/site"
+import {
+  ELECTRIC_RATE_PERIOD,
+  ELECTRIC_RATE_URL,
+  NATIONAL_ELECTRIC_LABEL,
+  stateElectricLabel,
+} from "@/src/data/energyRates"
+import {
+  HIGHEST_WAGE_LABEL,
+  HORIZON_LABEL,
+  LAST_UPDATED,
+  LIFESPAN_SOURCE,
+  LIFESPAN_SOURCE_URL,
+  LOWEST_WAGE_LABEL,
+  METRO_COUNT,
+  NATIONAL_WAGE_LABEL,
+} from "@/src/data/published"
 
 const PAGE_PATH = "/vs/50-percent-appliance-rule-vs-weibull-npc-math"
 const PAGE_TITLE = "50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math"
 const PAGE_DESCRIPTION =
-  "Compare the generic 50% appliance repair rule against deterministic Weibull survival probability and Net Present Cost (NPC) math calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA 18.17 ¢/kWh electricity data."
+  `Compare the generic 50% appliance repair rule against deterministic Weibull survival probability and Net Present Cost (NPC) math calibrated to BLS OEWS 49-9031 labor wages and U.S. EIA ${NATIONAL_ELECTRIC_LABEL} electricity data.`
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -34,7 +50,7 @@ export const metadata: Metadata = {
           type: "editorial",
           title: "50% Rule vs. Weibull NPC Math",
           description:
-            "Why Weibull survival curves, BLS OEWS 49-9031 wages, and U.S. EIA 18.17 ¢/kWh rates outperform flat repair heuristics.",
+            `Why Weibull survival curves, BLS OEWS 49-9031 wages, and U.S. EIA ${NATIONAL_ELECTRIC_LABEL} rates outperform flat repair heuristics.`,
         }),
         width: 1200,
         height: 630,
@@ -48,21 +64,21 @@ export const metadata: Metadata = {
 const KEY_FACTS = [
   {
     label: "BLS OEWS 49-9031 Labor Benchmark",
-    text: "Home Appliance Repairers wages vary widely across U.S. metros ($26.94/hr national mean, May 2025), shifting fair repair quotes significantly by ZIP code.",
+    text: `Home Appliance Repairers wages vary widely across U.S. metros (${NATIONAL_WAGE_LABEL} national mean, May 2025), shifting fair repair quotes significantly by ZIP code.`,
     sourceLabel: "BLS OEWS 49-9031",
     href: "https://www.bls.gov/oes/tables.htm",
   },
   {
-    label: "U.S. EIA Electricity Baseline (18.17 ¢/kWh)",
-    text: "The U.S. average residential electricity rate of 18.17 ¢/kWh—and state tariffs exceeding 26–31 ¢/kWh—accelerates payback when replacing inefficient older appliances.",
+    label: `U.S. EIA Electricity Baseline (${NATIONAL_ELECTRIC_LABEL})`,
+    text: `The U.S. average residential electricity rate of ${NATIONAL_ELECTRIC_LABEL} (${ELECTRIC_RATE_PERIOD}) hides a wide spread between states, which changes how fast an efficient replacement pays back.`,
     sourceLabel: "U.S. EIA Electric Power Monthly",
-    href: "https://www.eia.gov/electricity/monthly/",
+    href: ELECTRIC_RATE_URL,
   },
   {
     label: "Weibull Wear-Out Curves",
-    text: "Two-parameter Weibull survival functions S(t) calibrated to NAHB lifespan surveys model accelerating wear-out risk instead of assuming a flat 50% age cliff.",
-    sourceLabel: "NAHB Lifespan Study",
-    href: "https://www.nahb.org/advocacy/industry-news/2007/10/Study-Examines-How-Long-Building-Products-Last",
+    text: "Survival curves built from our lifespan estimates for each brand tier model rising wear-out risk instead of assuming a flat 50% age cliff.",
+    sourceLabel: LIFESPAN_SOURCE,
+    href: LIFESPAN_SOURCE_URL,
   },
   {
     label: "Safety Recall Override",
@@ -76,7 +92,7 @@ const COMPARISON_ROWS = [
   {
     dimension: "Decision rule",
     fiftyPct: "Replace if age ≥ 50% of average life and quote ≥ 50% of new price",
-    weibullNpc: "Compare discounted 10-year Net Present Cost of repair vs. replacement",
+    weibullNpc: `Compare the discounted cost of repair vs. replacement over the new unit's expected life (${HORIZON_LABEL})`,
   },
   {
     dimension: "Failure probability",
@@ -86,12 +102,12 @@ const COMPARISON_ROWS = [
   {
     dimension: "Local technician labor",
     fiftyPct: "Ignored; applies the same dollar threshold nationwide",
-    weibullNpc: "Calibrated to BLS OEWS 49-9031 Home Appliance Repairers across 22 metros",
+    weibullNpc: `Calibrated to BLS OEWS 49-9031 Home Appliance Repairers across ${METRO_COUNT} metros`,
   },
   {
     dimension: "Electricity & gas delta",
     fiftyPct: "Omitted; treats an old, inefficient unit like a new ENERGY STAR model",
-    weibullNpc: "Priced using U.S. EIA Electric Power Monthly (18.17 ¢/kWh) & state tariffs",
+    weibullNpc: `Priced using U.S. EIA Electric Power Monthly (${NATIONAL_ELECTRIC_LABEL}) & each state's average`,
   },
   {
     dimension: "Brand build tier",
@@ -106,18 +122,18 @@ const COMPARISON_ROWS = [
   {
     dimension: "Warranty & CPSC recalls",
     fiftyPct: "Manual homeowner check outside the heuristic",
-    weibullNpc: "Built-in warranty toggle and live CPSC SaferProducts.gov UPC recall lookup",
+    weibullNpc: "Built-in warranty toggle and CPSC recall search by barcode, or by brand and model",
   },
 ]
 
 const VS_FAQS = [
   {
     q: "Is the 50% appliance repair rule accurate compared to Weibull net present cost math?",
-    a: "The 50% rule works only as a rough mental filter for extreme cases. Weibull Net Present Cost (NPC) math is substantially more accurate for mid-life appliances because it accounts for accelerating wear-out probability, brand build tier, localized BLS OEWS 49-9031 labor rates, and ongoing electricity savings benchmarked to the U.S. EIA 18.17 ¢/kWh residential average.",
+    a: `The 50% rule works only as a rough mental filter for extreme cases. Weibull Net Present Cost (NPC) math takes more into account for mid-life appliances: accelerating wear-out probability, brand build tier, localized BLS OEWS 49-9031 labor rates, and ongoing electricity savings benchmarked to the U.S. EIA ${NATIONAL_ELECTRIC_LABEL} residential average.`,
   },
   {
     q: "Why do BLS OEWS 49-9031 wages and U.S. EIA electricity rates change a repair verdict?",
-    a: "Appliance repair quotes reflect regional technician wages tracked under BLS OEWS 49-9031, while keeping an aging refrigerator or HVAC unit incurs higher utility bills priced against U.S. EIA residential rates (18.17 ¢/kWh national mean, and over 26 ¢/kWh in New York or California). High local energy costs pull break-even forward in favor of replacement.",
+    a: `Appliance repair quotes reflect regional technician wages tracked under BLS OEWS 49-9031, while keeping an aging refrigerator or HVAC unit incurs higher utility bills priced against U.S. EIA residential rates (${NATIONAL_ELECTRIC_LABEL} nationally, ${stateElectricLabel("CA")} in California). High local energy costs pull break-even forward in favor of replacement.`,
   },
   {
     q: "When should warranty coverage or a CPSC recall override Weibull NPC math?",
@@ -132,7 +148,7 @@ const ld = graphLd(
     url: PAGE_PATH,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    dateModified: "2026-12-24",
+    dateModified: LAST_UPDATED,
   }),
   breadcrumbLd([
     { name: "Home", href: "/" },
@@ -177,18 +193,17 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
               {PAGE_TITLE}
             </h1>
             <p className="mt-3 text-(length:--text-xs) text-(--color-muted) tabular-nums">
-              Last updated: 2026-12-24 · Verified against BLS OEWS 49-9031 Home
-              Appliance Repairers wages and U.S. EIA Electric Power Monthly (18.17 ¢/kWh).
+              Last updated: {LAST_UPDATED} · Verified against BLS OEWS 49-9031 Home
+              Appliance Repairers wages and U.S. EIA Electric Power Monthly ({NATIONAL_ELECTRIC_LABEL}).
             </p>
 
             <p className="aeo-bluf mt-5 text-pretty text-(length:--text-lg) leading-relaxed text-(--color-body)">
               The generic 50% appliance repair rule frequently misclassifies mid-life
               repairs because it ignores non-linear wear-out risk, brand tier
               longevity, regional technician wages, and utility efficiency losses.
-              Weibull Net Present Cost (NPC) math evaluates discounted 10-year
-              repair versus replacement cash flows using BLS OEWS 49-9031 metro
-              labor benchmarks and U.S. EIA residential electricity rates (18.17
-              ¢/kWh national average) for a transparent, ad-free verdict.
+              Weibull Net Present Cost (NPC) math compares the discounted cost of
+              repairing and replacing over the new unit&apos;s expected life, using BLS OEWS 49-9031 metro
+              labor benchmarks and U.S. EIA residential electricity rates ({NATIONAL_ELECTRIC_LABEL} national average) for a transparent, ad-free verdict.
             </p>
 
             <aside
@@ -244,14 +259,14 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
               </a>{" "}
               and electricity to the{" "}
               <a
-                href="https://www.eia.gov/electricity/monthly/"
+                href={ELECTRIC_RATE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-(--color-brand-ink) underline underline-offset-2"
               >
                 U.S. EIA Electric Power Monthly
               </a>{" "}
-              (18.17 ¢/kWh average) resolves edge cases the 50% rule misses.
+              ({NATIONAL_ELECTRIC_LABEL} average) resolves edge cases the 50% rule misses.
             </p>
 
             <TableWrapper
@@ -303,8 +318,9 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
                 <strong className="font-semibold text-(--color-ink)">
                   High-electricity states:
                 </strong>{" "}
-                While the U.S. EIA residential average sits at 18.17 ¢/kWh, states
-                such as New York (26.49 ¢/kWh) and California (31 ¢/kWh) make
+                While the U.S. EIA residential average sits at {NATIONAL_ELECTRIC_LABEL}, states
+                such as New York ({stateElectricLabel("NY")}) and California
+                ({stateElectricLabel("CA")}) make
                 keeping an aging compressor or HVAC unit substantially more
                 expensive even when the repair quote sits below 40% of replacement
                 price.
@@ -313,8 +329,8 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
                 <strong className="font-semibold text-(--color-ink)">
                   Metro wage dispersion (BLS OEWS 49-9031):
                 </strong>{" "}
-                Technician mean wages span from $23.67/hr in Austin to
-                $34.88/hr in Boston (May 2025), meaning an identical $380 repair
+                Technician mean wages span from {LOWEST_WAGE_LABEL} to{" "}
+                {HIGHEST_WAGE_LABEL} (May 2025), meaning an identical $380 repair
                 invoice signals a fair market quote in one city and an outlier
                 markup in another.
               </li>
@@ -351,7 +367,7 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
                 <ul className="mt-3 flex flex-col gap-2 text-(length:--text-sm) leading-relaxed text-(--color-body)">
                   <li>Your unit is out of warranty and you hold a real repair quote.</li>
                   <li>Repair cost lands between 20% and 65% of a replacement unit.</li>
-                  <li>Your local utility tariff differs from the 18.17 ¢/kWh U.S. mean.</li>
+                  <li>Your local utility tariff differs from the {NATIONAL_ELECTRIC_LABEL} U.S. mean.</li>
                   <li>You want a 100% ad-free, lead-wall-free financial verdict.</li>
                 </ul>
               </div>
@@ -361,7 +377,7 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
                 </h3>
                 <ul className="mt-3 flex flex-col gap-2 text-(length:--text-sm) leading-relaxed text-(--color-body)">
                   <li>Manufacturer or extended warranty still covers parts and labor.</li>
-                  <li>Your 12–14 digit UPC matches an open CPSC safety recall.</li>
+                  <li>An open CPSC safety recall covers your model.</li>
                   <li>The unit has a gas leak, sealed refrigerant fault, or burn damage.</li>
                   <li>The quote looks predatory—get a second local estimate first.</li>
                 </ul>
@@ -391,7 +407,7 @@ export default function FiftyPercentRuleVsWeibullNpcPage() {
             <p className="mt-3 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body)">
               These direct answers clarify how Weibull Net Present Cost modeling
               differs from the 50% appliance repair rule, why BLS OEWS 49-9031
-              wages and U.S. EIA 18.17 ¢/kWh electricity rates alter break-even
+              wages and U.S. EIA electricity rates alter break-even
               math, and when warranty or CPSC recall coverage supersedes cost
               modeling.
             </p>
