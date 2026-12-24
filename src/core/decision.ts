@@ -8,9 +8,9 @@ import type {
   Verdict,
 } from './types';
 import { getApplianceMeta } from '../data/appliances';
-import { getComponent, getRepairCostBand } from '../data/partCosts';
+import { getComponent } from '../data/partCosts';
 import { getReplacementAncillary } from '../data/ancillary';
-import { resolveLabor, type ResolvedLabor } from '../data/laborRates';
+import { resolveLabor, WAGE_RELEASE, type ResolvedLabor } from '../data/laborRates';
 import { computeRul } from './weibull';
 import { computeRepairCost } from './repairCost';
 import { computeEnergy } from './energy';
@@ -24,9 +24,17 @@ export interface DecisionOptions {
   discountRate?: number;
   /** Async recall lookup, injected by the Worker (KV + CPSC API). */
   recallLookup?: (upc: string) => Promise<RecallResult>;
+  /** Date the unit's age is counted back from. Defaults to today. */
+  asOf?: Date;
 }
 
 const DEFAULT_DISCOUNT_RATE = 0.05;
+
+const decimalYear = (d: Date) => {
+  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
+  const end = Date.UTC(d.getUTCFullYear() + 1, 0, 1);
+  return d.getUTCFullYear() + (d.getTime() - start) / (end - start);
+};
 
 const money = (n: number) =>
   Number.isFinite(n) ? `$${Math.round(n).toLocaleString('en-US')}` : '$—';
@@ -87,6 +95,7 @@ export async function calculateDecision(
     resolved.fuelType,
     effectiveLocation,
     resolved.energyStarReplacement,
+    decimalYear(options.asOf ?? new Date()) - resolved.ageYears,
   );
   const ancillary = getReplacementAncillary(resolved.category, resolved.fuelType);
   const npc = computeNpc({
@@ -146,14 +155,9 @@ export async function calculateDecision(
   let headline: string;
   let explanation: string;
 
-  if (confidence.suppressed) {
-    verdict = 'uncertain';
-    gaugePosition = null;
-    headline = 'Hold off — get a second opinion.';
-    explanation =
-      `The quote you entered is well outside the normal range for this repair, so we're withholding a definitive verdict. ` +
-      `A trustworthy second quote will tell you whether the first was fair. Once you have a realistic number, run it again.`;
-  } else {
+  // Order matters. A recall or a warranty changes who pays, so either one leads
+  // even when the quote is implausible enough to withhold an economic verdict.
+  if (recallActive || resolved.underWarranty || !confidence.suppressed) {
     // Base economic gauge, then apply warranty / recall pulls toward "repair".
     let g = 50 + 50 * Math.tanh(advantage / (0.5 * resolved.newUnitPrice));
     if (recallActive || resolved.underWarranty) g = Math.min(g, 15);
@@ -193,22 +197,27 @@ export async function calculateDecision(
           repairCost.repeatFailureProbability * 100,
         )}% chance of another failure within two years.`;
     }
+  } else {
+    verdict = 'uncertain';
+    gaugePosition = null;
+    headline = 'Hold off — get a second opinion.';
+    explanation =
+      `The quote you entered is well outside the normal range for this repair, so we're withholding a definitive verdict. ` +
+      `A trustworthy second quote will tell you whether the first was fair. Once you have a realistic number, run it again.`;
   }
 
-  const band = getRepairCostBand(resolved.category, resolved.faultComponent, labor.multiplier);
   const monetization = buildMonetization({
     verdict,
     category: resolved.category,
     tier: resolved.brandTier,
     faultComponent: resolved.faultComponent,
     safety,
-    invoiceLow: band.low,
-    invoiceHigh: band.high,
   });
 
   const provenance: ProvenanceNote[] = [
     { label: 'Appliance lifespans (by brand tier)', source: 'NAHB Study of Life Expectancy of Home Components; InterNACHI Estimated Life Expectancy Chart' },
-    { label: 'Regional labor rates', source: 'BLS OEWS occupation 49-9031 (Home Appliance Repairers), May 2024' },
+    { label: 'Regional labor rates', source: `BLS OEWS occupation 49-9031 (Home Appliance Repairers), ${WAGE_RELEASE}; ${labor.basis}` },
+    { label: 'Energy use of your current unit', source: energy.oldUsageBasis.startsWith('federal') ? `10 CFR 430.32, ${energy.oldUsageBasis}` : energy.oldUsageBasis },
     { label: 'Energy rates', source: `EIA residential electricity & natural gas rates${energy.localized ? ` (${resolved.state} state rates)` : ' (national averages)'}` },
     { label: 'Removal & disposal costs', source: 'National appliance-removal cost survey ($109–$244 typical)' },
     { label: 'Safety recalls', source: 'CPSC SaferProducts.gov Recall API' },

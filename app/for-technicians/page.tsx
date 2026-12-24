@@ -1,3 +1,4 @@
+import { NATIONAL_MEAN_WAGE, WAGE_RELEASE } from "@/src/data/laborRates"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { PageHero } from "@/components/site/page-hero"
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
         url: ogImageUrl({
           type: "editorial",
           title: "For appliance repair professionals",
-          description: "Share a result link, cite the cost guides, compare local labor rates.",
+          description: "Cite the cost guides, compare local labor rates.",
         }),
         width: 1200,
         height: 630,
@@ -43,20 +44,11 @@ export default function ForTechniciansPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "For professionals" }]}
         eyebrow="Professionals"
         heading="For appliance repair professionals"
-        lede="Hand customers a direct link to their result, reference the cost guides in your estimates, or use the labor-rate pages to show how local markets compare."
+        lede="Reference the cost guides in your estimates, or use the labor-rate pages to show how local markets compare."
       />
       <Container>
         <div className="mx-auto max-w-[72ch] py-12 pb-24">
           <div className="flex flex-col gap-10">
-            <section>
-              <h2 className="text-(length:--text-xl) font-semibold text-(--color-ink)">Share a customer link</h2>
-              <p className="mt-3 text-(length:--text-base) leading-relaxed text-(--color-body)">
-                After you submit an estimate, the{" "}
-                <Link href="/r" className="text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)">shareable result page</Link>
-                {" "}generates a URL you can send to the customer. They see the repair-vs-replace verdict, the math behind it, and the context for your quote — without any signup or app install.
-              </p>
-            </section>
-
             <section>
               <h2 className="text-(length:--text-xl) font-semibold text-(--color-ink)">Reference the cost guides in estimates</h2>
               <p className="mt-3 text-(length:--text-base) leading-relaxed text-(--color-body)">
@@ -71,7 +63,7 @@ export default function ForTechniciansPage() {
               <p className="mt-3 text-(length:--text-base) leading-relaxed text-(--color-body)">
                 The{" "}
                 <Link href="/local-costs" className="text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)">local cost pages</Link>
-                {" "}benchmark each metro against the $24.10/hr BLS national mean. If you operate across multiple markets, the multiplier table shows how pricing varies so you can set consistent margins.
+                {" "}benchmark each metro against the ${NATIONAL_MEAN_WAGE.toFixed(2)}/hr BLS national mean ({WAGE_RELEASE}). If you operate across multiple markets, the multiplier table shows how pricing varies so you can set consistent margins.
               </p>
             </section>
 

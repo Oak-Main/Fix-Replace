@@ -18,6 +18,7 @@ import { MultiplierDial } from "@/components/metro/multiplier-dial"
 import { TableWrapper, Th, Td } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
 import { fmtUSD } from "@/lib/result"
+import { WAGE_RELEASE, WAGE_SOURCE_URL } from "@/src/data/laborRates"
 import type { MetroData } from "@/lib/page-data"
 
 interface MetroTemplateProps {
@@ -40,7 +41,11 @@ export function MetroTemplate({ data }: MetroTemplateProps) {
   const aboveBelow = multiplier >= 1 ? "above" : "below"
   const shortName = name.split(",")[0]
 
-  const lede = `Appliance repair technicians in ${shortName} earn a mean $${rate.toFixed(2)}/hr (BLS OEWS 49-9031) — ${Math.abs(parseFloat(pctDiff))}% ${aboveBelow} the national average of $${nationalMean.toFixed(2)}/hr. Every cost estimate on this page uses that verified rate.`
+  const comparison =
+    Number(pctDiff) === 0
+      ? "about the same as"
+      : `${Math.abs(Number(pctDiff))}% ${aboveBelow}`
+  const lede = `Appliance repair technicians in the ${shortName} metro area earn a mean $${rate.toFixed(2)}/hr (BLS OEWS 49-9031, ${WAGE_RELEASE}), ${comparison} the national mean of $${nationalMean.toFixed(2)}/hr. The repair costs on this page are our estimates, adjusted by that wage.`
 
   return (
     <>
@@ -54,7 +59,7 @@ export function MetroTemplate({ data }: MetroTemplateProps) {
         eyebrow="Local labor costs"
         heading={`Appliance repair costs in ${shortName}`}
         lede={lede}
-        provenanceLine={`BLS OEWS 49-9031 · Mean hourly wage survey · Data reviewed July 19, 2026`}
+        provenanceLine={`BLS OEWS 49-9031 · ${WAGE_RELEASE} mean hourly wage · Data reviewed December 24, 2026`}
         illustration={
           <MultiplierDial multiplier={multiplier} metroName={name} />
         }
@@ -64,23 +69,35 @@ export function MetroTemplate({ data }: MetroTemplateProps) {
         <div className="mx-auto flex max-w-[72ch] flex-col gap-16">
 
           {/* 2. Rate stat banner */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4">
             {[
               { label: "Mean hourly wage", value: `$${rate.toFixed(2)}` },
-              { label: "vs. national mean", value: `${multiplier >= 1 ? "+" : ""}${pctDiff}%` },
+              { label: "vs. national mean", value: `${Number(pctDiff) > 0 ? "+" : ""}${Number(pctDiff)}%` },
               { label: "National mean", value: `$${nationalMean.toFixed(2)}` },
             ].map(({ label, value }) => (
               <div
                 key={label}
-                className="rounded-(--radius-md) border border-(--color-line) bg-(--color-surface) p-4 text-center"
+                className="rounded-(--radius-md) border border-(--color-line) bg-(--color-surface) px-1 py-4 sm:px-4 text-center"
               >
-                <div className="readout text-(length:--text-2xl) font-semibold text-(--color-ink)">
+                <div className="readout text-(length:--text-lg) sm:text-(length:--text-2xl) font-semibold text-(--color-ink)">
                   {value}
                 </div>
                 <div className="mt-1 text-(length:--text-xs) text-(--color-muted)">{label}</div>
               </div>
             ))}
           </div>
+
+          <p className="-mt-12 text-(length:--text-xs) text-(--color-muted)">
+            Source:{" "}
+            <a
+              href={WAGE_SOURCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-(--color-brand) underline underline-offset-2"
+            >
+              U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, {WAGE_RELEASE}
+            </a>
+          </p>
 
           {/* 3. Localized cost table */}
           <section aria-labelledby={`${slug}-costs-heading`}>

@@ -97,7 +97,7 @@ function checkInvariants(r: CalculationResult, label: string): void {
   // DIY part links never survive a safety suppression.
   const partLinks = r.monetization.affiliateLinks.filter((l) => l.kind === 'part');
   if (r.safety.diySuppressed) expect(partLinks, label).toHaveLength(0);
-  if (r.monetization.affiliateLinks.length || r.monetization.leadGen.length) {
+  if (r.monetization.affiliateLinks.length) {
     expect(r.monetization.disclosure.length, label).toBeGreaterThan(0);
   }
   expect(r.monetization.showDisplayAds, label).toBe(false);

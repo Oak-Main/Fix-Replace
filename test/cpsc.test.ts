@@ -152,10 +152,10 @@ describe('fetchRecallsByUpc', () => {
     expect(String(fetchMock.mock.calls[0][0])).toContain('012345678905');
   });
 
-  it("returns 'clear' when the API returns an empty array", async () => {
+  it("returns 'no_match', never an all-clear, when the API returns an empty array", async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse([])));
     const r = await fetchRecallsByUpc('https://api.test/Recall', '000');
-    expect(r.status).toBe('clear');
+    expect(r.status).toBe('no_match');
     expect(r.matches).toEqual([]);
     expect(r.note).toBeTruthy();
   });
@@ -197,7 +197,7 @@ describe('checkRecall — KV caching', () => {
 
   it('on a cache hit it returns the cached value without fetching', async () => {
     const kv = makeKV();
-    const cached = { status: 'clear', matches: [], note: 'cached' };
+    const cached = { status: 'no_match', matches: [], note: 'cached' };
     kv.store.set('recall:upc:UPC123', JSON.stringify(cached));
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
@@ -226,7 +226,7 @@ describe('checkRecall — KV caching', () => {
     const kv = makeKV();
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse([])));
     const r = await checkRecall(envWith(kv), 'UPCclear');
-    expect(r.status).toBe('clear');
+    expect(r.status).toBe('no_match');
     expect(kv.put).toHaveBeenCalledTimes(1);
     expect(kv.store.has('recall:upc:UPCclear')).toBe(true);
   });

@@ -189,7 +189,7 @@ describe('POST /api/calculate — upc handling', () => {
   it('UPC with separators is digit-normalized', async () => {
     const r = await call({ ...base, upc: '036000-24145-7' });
     expect(r.status).toBe(200);
-    expect(['clear', 'active', 'unavailable']).toContain(r.json.recall?.status);
+    expect(['no_match', 'active', 'unavailable']).toContain(r.json.recall?.status);
   });
 });
 

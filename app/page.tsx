@@ -28,7 +28,7 @@ import {
 const ld = graphLd(
   organizationLd(),
   websiteLd(),
-  webApplicationLd({ dateModified: "2026-12-13" }),
+  webApplicationLd({ dateModified: "2026-12-24" }),
   faqLd(FAQS),
 )
 
@@ -64,16 +64,17 @@ export default async function HomePage() {
 
       {/* Above the fold: the 3-second test. Hero left, calculator right. */}
       <Container className="py-10 lg:py-16">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
-          {/* Left column: freshness header, BLUF, key facts + worked example */}
-          <div className="flex flex-col gap-8">
-            <Hero />
-            <WorkedExample examples={examples} />
-          </div>
-
-          {/* Right column: the WebMCP-annotated calculator (and verdict) */}
-          <CalculatorExperience initialCatalog={initialCatalog} />
-        </div>
+        {/* Left: freshness header, BLUF, key facts + worked example. Right: the
+            WebMCP-annotated calculator. The verdict spans both columns below. */}
+        <CalculatorExperience
+          initialCatalog={initialCatalog}
+          intro={
+            <div className="flex flex-col gap-8">
+              <Hero />
+              <WorkedExample examples={examples} />
+            </div>
+          }
+        />
       </Container>
 
       {/* Below the fold: conditional hooks, method, neutrality, FAQ, CTA. */}

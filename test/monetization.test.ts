@@ -12,8 +12,6 @@ function input(overrides: Partial<MonetizationInput> = {}): MonetizationInput {
     category: 'dryer',
     tier: 'mid',
     faultComponent: 'thermal_fuse',
-    invoiceLow: 100,
-    invoiceHigh: 200,
     ...rest,
     safety,
   };
@@ -38,42 +36,32 @@ describe('buildMonetization', () => {
     expect(r.affiliateLinks.some((l) => l.kind === 'part')).toBe(false);
   });
 
-  it('a gas/hazard repair shows zero part links and offers lead-gen', () => {
+  it('a gas/hazard repair shows zero part links', () => {
     const r = buildMonetization(
       input({
         verdict: 'repair',
         category: 'range_gas',
         faultComponent: 'gas_valve',
         safety: evaluateSafety('range_gas', 'gas_valve'),
-        invoiceLow: 200,
-        invoiceHigh: 350,
       }),
     );
     expect(r.affiliateLinks.filter((l) => l.kind === 'part').length).toBe(0);
-    expect(r.leadGen.length).toBeGreaterThan(0);
-    expect(r.leadGen[0].estimatedInvoiceLow).toBe(200);
-    expect(r.leadGen[0].estimatedInvoiceHigh).toBe(350);
   });
 
-  it('a repair on a non-DIY (but non-hazard) component suppresses parts and offers lead-gen', () => {
+  it('a repair on a non-DIY (but non-hazard) component suppresses parts', () => {
     const r = buildMonetization(
       input({
         verdict: 'repair',
         category: 'washer_topload',
         faultComponent: 'transmission',
         safety: evaluateSafety('washer_topload', 'transmission'),
-        invoiceLow: 350,
-        invoiceHigh: 550,
       }),
     );
     expect(r.affiliateLinks.filter((l) => l.kind === 'part').length).toBe(0);
-    expect(r.leadGen.length).toBeGreaterThan(0);
   });
 
-  it('an uncertain verdict offers a second-opinion lead-gen option', () => {
+  it('an uncertain verdict shows no links', () => {
     const r = buildMonetization(input({ verdict: 'uncertain' }));
-    expect(r.leadGen.length).toBeGreaterThan(0);
-    expect(r.leadGen[0].label).toMatch(/second/i);
     // No affiliate links when the verdict is withheld.
     expect(r.affiliateLinks.length).toBe(0);
   });

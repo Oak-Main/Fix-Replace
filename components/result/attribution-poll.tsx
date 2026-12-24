@@ -13,8 +13,8 @@ const ATTRIBUTION_OPTIONS: ReadonlyArray<{ label: string; source: string }> = [
 ]
 
 /**
- * Stateless, zero-PII 1-tap dark-funnel attribution poll rendered directly
- * beneath the verdict card. Uses no cookies, no storage, and never blocks UI.
+ * Stateless, zero-PII 1-tap dark-funnel attribution poll rendered
+ * at the end of the result. Uses no cookies, no storage, and never blocks UI.
  */
 export function AttributionPoll() {
   const [selected, setSelected] = React.useState<string | null>(null)
@@ -47,7 +47,7 @@ export function AttributionPoll() {
     >
       <p className="text-(length:--text-xs) font-medium text-(--color-body)">
         {selected
-          ? "Thanks — recorded anonymously with zero cookies or personal data."
+          ? "Thanks for telling us."
           : "How did you find this verdict?"}
       </p>
       <div

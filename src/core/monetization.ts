@@ -2,7 +2,6 @@ import type {
   AffiliateLink,
   ApplianceCategory,
   BrandTier,
-  LeadGenOption,
   MonetizationResult,
   SafetyResult,
   Verdict,
@@ -15,14 +14,14 @@ import { getComponent } from '../data/partCosts';
  *   1. Paid placements must never masquerade as the neutral result. The verdict
  *      is computed first and independently; links are appended afterward and the
  *      frontend renders them in a physically separate block.
- *   2. All affiliate/lead placements carry an FTC-compliant disclosure.
+ *   2. All affiliate placements carry an FTC-compliant disclosure.
  *
  * DIY parts links are only offered for a known, homeowner-serviceable component
  * on a repair verdict, and are hard-suppressed for any hazardous work.
  */
 
 const FTC_DISCLOSURE =
-  'Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links, and a referral fee if you request a quote from a local pro. These partnerships never influence your result above or which repair-vs-replace verdict we show.';
+  'Disclosure: RepairOrReplace may earn a commission on parts or products bought through these links. These links never influence your result above or which repair-vs-replace verdict we show.';
 
 /**
  * RepairClinic affiliate program — the specialist repair-parts complement to the
@@ -115,15 +114,11 @@ export interface MonetizationInput {
   tier: BrandTier;
   faultComponent: string | undefined | null;
   safety: SafetyResult;
-  /** Regionally-adjusted local repair invoice band for lead-gen context. */
-  invoiceLow: number;
-  invoiceHigh: number;
 }
 
 export function buildMonetization(input: MonetizationInput): MonetizationResult {
-  const { verdict, category, tier, faultComponent, safety, invoiceLow, invoiceHigh } = input;
+  const { verdict, category, tier, faultComponent, safety } = input;
   const affiliateLinks: AffiliateLink[] = [];
-  const leadGen: LeadGenOption[] = [];
 
   const component = getComponent(faultComponent);
 
@@ -138,26 +133,8 @@ export function buildMonetization(input: MonetizationInput): MonetizationResult 
     affiliateLinks.push(...newUnitLinks(category, tier));
   }
 
-  // Local pro lead-gen: whenever a professional is required, or a repair is
-  // advised on non-DIY work, or the verdict was suppressed (needs a real quote).
-  const needsPro =
-    safety.professionalRequired ||
-    (verdict === 'repair' && component && !component.diyFriendly) ||
-    verdict === 'uncertain';
-  if (needsPro) {
-    leadGen.push({
-      label:
-        verdict === 'uncertain'
-          ? 'Get a second, no-obligation quote from a vetted local pro'
-          : 'Get quotes from vetted local appliance pros',
-      estimatedInvoiceLow: Math.round(invoiceLow),
-      estimatedInvoiceHigh: Math.round(invoiceHigh),
-    });
-  }
-
   return {
     affiliateLinks,
-    leadGen,
     // The calculator result screen never runs display ads — they are reserved
     // for low-intent editorial pages so the financial verdict stays unobscured.
     showDisplayAds: false,

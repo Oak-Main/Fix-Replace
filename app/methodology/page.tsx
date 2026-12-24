@@ -47,9 +47,9 @@ const SOURCES = [
   {
     label: "Labor wages",
     source: "BLS Occupational Employment and Wage Statistics (OEWS) SOC 49-9031",
-    used: "National mean $24.10/hr; metro multipliers for 22 markets",
-    updated: "May 2023 release (published April 2024)",
-    link: "https://www.bls.gov/oes/current/oes499031.htm",
+    used: "National mean $26.94/hr; published metro means for 22 markets",
+    updated: "May 2025 release, read December 24, 2026",
+    link: "https://www.bls.gov/oes/tables.htm",
   },
   {
     label: "Residential electricity & gas rates",
@@ -68,16 +68,23 @@ const SOURCES = [
   {
     label: "Recall data",
     source: "CPSC SaferProducts.gov / Recalls.gov API",
-    used: "UPC-to-recall lookup when user provides a serial/UPC number",
+    used: "Barcode (UPC) lookup when you enter one. Many recalls list only model numbers, so no match is not an all-clear",
     updated: "Live — queried at request time",
     link: "https://www.saferproducts.gov/",
   },
   {
-    label: "ENERGY STAR baselines",
-    source: "EPA ENERGY STAR Certified Products database",
-    used: "New-unit energy consumption for efficiency delta calculation",
-    updated: "Snapshot June 2026",
-    link: "https://www.energystar.gov/productfinder/",
+    label: "Energy use of your current unit",
+    source: "Federal efficiency standards, 10 CFR 430.32",
+    used: "Refrigerators, dryers and dishwashers are charged the federal limit in force when they were made, for one common size. Central air and water heaters are scaled by the change in the standard. Washers, ranges, ovens and microwaves are our estimates",
+    updated: "Read December 24, 2026",
+    link: "https://www.law.cornell.edu/cfr/text/10/430.32",
+  },
+  {
+    label: "Energy use of a new unit",
+    source: "EPA ENERGY STAR certification criteria",
+    used: "Minimum criteria for refrigerators, dryers, dishwashers and central air; other types are our estimates",
+    updated: "Read December 24, 2026",
+    link: "https://www.energystar.gov/products",
   },
 ]
 
@@ -94,8 +101,8 @@ export default function MethodologyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Methodology" }]}
         eyebrow="Data sources"
         heading="Where every number comes from"
-        lede="We cite every data point. If a source updates, the model updates. Nothing is invented."
-        provenanceLine="Last reviewed July 19, 2026"
+        lede="The sources behind the calculator, and which figures are our own estimates."
+        provenanceLine="Last reviewed December 24, 2026"
       />
       <Container>
         <div className="py-12 pb-24">
