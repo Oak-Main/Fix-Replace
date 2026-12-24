@@ -1,6 +1,6 @@
 import type { ApplianceCategory, BrandTier } from './types';
 import { APPLIANCES } from '../data/appliances';
-import { componentsForCategory } from '../data/partCosts';
+import { componentsForCategory, TERMINAL_FAULTS } from '../data/partCosts';
 import { METROS } from '../data/laborRates';
 import { getLifespanBand } from '../data/lifespans';
 
@@ -31,6 +31,11 @@ export function getCatalog() {
         label: TIER_LABELS[t],
         newPrice: meta.newPrice[t],
         lifespan: getLifespanBand(cat, t),
+      })),
+      // Listed first: these are emergencies, not parts.
+      terminalFaults: TERMINAL_FAULTS.filter((f) => f.category === cat).map((f) => ({
+        id: f.id,
+        label: f.label,
       })),
       components: componentsForCategory(cat).map((c) => ({
         id: c.id,

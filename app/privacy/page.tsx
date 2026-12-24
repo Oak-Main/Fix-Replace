@@ -8,11 +8,11 @@ import { ORG, ORG_ADDRESS_LINE, SITE_URL, ogImageUrl } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What RepairOrReplace collects: calculator inputs stay in your session and are never sold. Google Analytics counts visits, and ads may follow as the site grows.",
+    "What RepairOrReplace collects: calculator entries are not stored and never sold. Google Analytics counts visits, and asks first in Europe and the UK.",
   alternates: { canonical: `${SITE_URL}/privacy` },
   openGraph: {
     title: "Privacy Policy — RepairOrReplace",
-    description: "Your calculator inputs stay in your session and are never sold. Google Analytics counts visits; ads may follow as the site grows.",
+    description: "Your calculator entries are not stored and never sold. Google Analytics counts visits, and asks first in Europe and the UK.",
     url: `${SITE_URL}/privacy`,
     images: [
       {
@@ -33,11 +33,11 @@ export const metadata: Metadata = {
 const SECTIONS: { heading: string; body: ReactNode }[] = [
   {
     heading: "What we collect",
-    body: "Nothing that identifies you. The calculator inputs you enter — appliance type, age, repair quote — are processed in your browser and on our servers to generate a result. They are not stored, logged, or associated with any identifier. There is one narrow exception, and it is not about your inputs: to stop automated abuse, the calculator API holds the IP address a request arrives from in server memory for up to one minute, purely as a request counter. That address is never written to disk, never linked to your inputs, and never used to build a profile of you.",
+    body: "Nothing that identifies you. The calculator inputs you enter — appliance type, age, repair quote — are processed on our servers to generate a result. They are not stored, logged, or associated with any identifier. If you ask for a recall check, a barcode is sent to the U.S. Consumer Product Safety Commission's public database to look it up; a brand and model are compared on our own server and sent nowhere. There is one narrow exception, and it is not about your inputs: to stop automated abuse, the calculator API holds the IP address a request arrives from in server memory for up to one minute, purely as a request counter. That address is never written to disk, never linked to your inputs, and never used to build a profile of you.",
   },
   {
     heading: "Analytics and advertising",
-    body: "We use analytics tools to learn which pages people read, and as the site grows we plan to show ads from advertising networks. These tools may set cookies or similar identifiers and collect usage data such as pages viewed, approximate location derived from IP address, device type and referring site. We name each tool on this page when we turn it on. In use today: Google Analytics 4 (Google LLC), which sets first-party cookies to count visits and pages viewed, and Cloudflare Web Analytics (Cloudflare, Inc.), which Cloudflare adds to each page as it leaves its network and which sets no cookies. No ads run yet. What you type into the calculator is never sent to analytics, and we do not sell your data.",
+    body: "We use analytics tools to learn which pages people read, and as the site grows we plan to show ads from advertising networks. These tools may set cookies or similar identifiers and collect usage data such as pages viewed, approximate location derived from IP address, device type and referring site. We name each tool on this page when we turn it on. In use today: Google Analytics 4 (Google LLC), which sets first-party cookies to count visits, pages viewed, finished verdicts (repair, replace or withheld) and clicks on shop links, and Cloudflare Web Analytics (Cloudflare, Inc.), which Cloudflare adds to each page as it leaves its network and which sets no cookies. If you visit from the European Economic Area, the United Kingdom or Switzerland, or we cannot tell where you are, Google Analytics stays off until you allow it. You can change your answer at any time with the Analytics choices button in the footer; it is remembered in your browser. No ads run yet. The quote, age, ZIP code, brand, model and barcode you type are never sent to analytics, and we do not sell your data. When you open a shop link, analytics may record its address, which names the type of appliance or part.",
   },
   {
     heading: "Shareable result links",
@@ -45,7 +45,7 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: "Third-party links",
-    body: "Some of the links in the block that appears after your verdict on the result page are referral links, and we receive a commission if you buy through one. Those links are clearly labelled and never influence the repair-vs-replace calculation. The cost guides and the rest of the editorial pages carry no referral links at all — their outbound links point to sources such as the NAHB, SaferProducts.gov and Recalls.gov, and we earn nothing from them.",
+    body: "The block that appears after your verdict links to shops. These are plain links: we have no paid arrangement with those shops today and earn nothing if you buy. They never influence the repair-vs-replace calculation. If we join a referral program we will say so beside the links and here. The cost guides and the other editorial pages link only to sources such as SaferProducts.gov and Recalls.gov.",
   },
   {
     heading: "Contact",
@@ -74,8 +74,8 @@ export default function PrivacyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
         eyebrow="Legal"
         heading="Privacy policy"
-        lede="Your calculator inputs stay in your session and are never sold. Google Analytics counts visits, and ads may follow as the site grows."
-        provenanceLine="Effective December 22, 2026"
+        lede="Your calculator entries are not stored and never sold. Google Analytics counts visits, and asks first in Europe and the UK."
+        provenanceLine="Effective December 24, 2026"
       />
       <Container>
         <div className="mx-auto max-w-[68ch] py-12 pb-24">

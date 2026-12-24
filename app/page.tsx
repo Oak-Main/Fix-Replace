@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/container"
-import { Hero } from "@/components/home/hero"
+import { Hero, KeyFacts } from "@/components/home/hero"
 import { WorkedExample } from "@/components/home/worked-example"
 import { buildWorkedExamples } from "@/lib/worked-examples"
 import { CalculatorExperience } from "@/components/home/calculator-experience"
@@ -28,7 +28,7 @@ import {
 const ld = graphLd(
   organizationLd(),
   websiteLd(),
-  webApplicationLd({ dateModified: "2026-12-24" }),
+  webApplicationLd(),
   faqLd(FAQS),
 )
 
@@ -40,7 +40,7 @@ function buildInitialCatalog(): Catalog {
       label: c.label,
       fuelDependent: c.fuelDependent,
       defaultFuel: c.defaultFuel,
-      components: c.components.map((comp) => ({
+      components: [...c.terminalFaults, ...c.components].map((comp) => ({
         id: comp.id,
         label: comp.label,
       })),
@@ -63,14 +63,14 @@ export default async function HomePage() {
       />
 
       {/* Above the fold: the 3-second test. Hero left, calculator right. */}
-      <Container className="py-10 lg:py-16">
-        {/* Left: freshness header, BLUF, key facts + worked example. Right: the
-            WebMCP-annotated calculator. The verdict spans both columns below. */}
+      <Container className="py-5 lg:py-16">
+        {/* The verdict spans both columns below the form. */}
         <CalculatorExperience
           initialCatalog={initialCatalog}
-          intro={
-            <div className="flex flex-col gap-8">
-              <Hero />
+          intro={<Hero />}
+          background={
+            <div className="mt-4 flex flex-col gap-8 lg:mt-0">
+              <KeyFacts />
               <WorkedExample examples={examples} />
             </div>
           }

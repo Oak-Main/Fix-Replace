@@ -10,7 +10,7 @@ const STEPS = [
   {
     num: "2",
     title: "We run the net-present-cost math",
-    body: "Weibull lifespan curves, localized labor rates, energy costs, and repeat-failure risk — all on real NAHB, BLS, and EIA data. No guesswork.",
+    body: "We add up each path over the life of a new unit: the quote, the chance of another failure, energy, and the price of replacing. Wages come from BLS and energy prices from EIA. Lifespans, part costs and appliance prices are our own estimates.",
   },
   {
     num: "3",
@@ -34,9 +34,9 @@ export function HowItWorks() {
             RepairOrReplace evaluates appliance repair versus replacement in three
             transparent steps using two-parameter Weibull survival curves, BLS OEWS
             49-9031 metro labor rates, and U.S. EIA residential utility costs. Every
-            verdict compares discounted 10-year Net Present Cost streams directly in
-            your browser with zero sign-up walls, zero ads, and every assumption
-            shown alongside a confidence score.
+            verdict compares the discounted cost of both paths over the expected life
+            of the new unit, with no sign-up and no ads, and shows every
+            assumption alongside a confidence score.
           </p>
         </div>
 

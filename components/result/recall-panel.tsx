@@ -8,14 +8,14 @@ import { AlertOctagonIcon, SearchIcon, HelpCircleIcon } from "lucide-react"
 
 export function RecallPanel({
   recall,
-  onAddUpc,
+  onAddModel,
   className,
 }: {
   recall: CalculateResponse["recall"]
-  onAddUpc: () => void
+  onAddModel: () => void
   className?: string
 }) {
-  // NO UPC SUPPLIED — an invitation, never "unavailable".
+  // NOTHING SUPPLIED — an invitation, never "unavailable".
   if (recall.status === "not_checked") {
     return (
       <Panel title="Recall check" className={className}>
@@ -23,11 +23,11 @@ export function RecallPanel({
           <SearchIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-(--color-muted)" />
           <div className="flex flex-col items-start gap-3">
             <p className="text-pretty text-(length:--text-sm) leading-relaxed text-(--color-body)">
-              Enter the UPC to look for a match in the federal recall database. Many recalls
-              list only model numbers, so search your brand and model there too.
+              Add the brand and model number from the label and we will search federal recall
+              notices for you.
             </p>
-            <Button variant="outline" size="sm" onClick={onAddUpc}>
-              Add a UPC
+            <Button variant="outline" size="sm" onClick={onAddModel}>
+              Add brand and model
             </Button>
             <CpscSearchLink />
           </div>
@@ -46,11 +46,19 @@ export function RecallPanel({
           ? "1 open recall found"
           : `${recall.matches.length} open recalls found`,
     },
+    possible: {
+      Icon: AlertOctagonIcon,
+      tone: "text-(--color-warn-ink)",
+      wrap: "border-(--color-warn) bg-(--color-warn-tint)",
+      title: recall.matches.some((m) => m.namesModel)
+        ? "A recall notice lists this model"
+        : "Recall notices to check for this brand",
+    },
     no_match: {
       Icon: SearchIcon,
       tone: "text-(--color-ink)",
       wrap: "",
-      title: "This barcode isn’t listed",
+      title: "No matching notice found",
     },
     unavailable: {
       Icon: HelpCircleIcon,
@@ -72,13 +80,14 @@ export function RecallPanel({
               {recall.matches.map((m, i) => (
                 <li key={i} className="flex flex-col gap-0.5">
                   <span className="text-(length:--text-sm) font-medium text-(--color-ink)">
-                    {m.company} — {m.productType}
+                    {m.title ?? `${m.company} — ${m.productType}`}
                   </span>
                   <span className="text-(length:--text-xs) text-(--color-muted)">
                     Hazard: {m.hazard}
                   </span>
                   <span className="text-(length:--text-xs) text-(--color-muted)">
                     {m.recallNumber} · {m.recallDate}
+                    {m.namesModel ? " · names your model" : ""}
                   </span>
                   {m.url && (
                     <a

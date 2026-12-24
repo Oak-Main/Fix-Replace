@@ -4,6 +4,7 @@
  * One Organization + WebSite entity referenced by @id from every page.
  */
 
+import { LAST_UPDATED } from "@/src/data/published"
 import { ORG, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const ORG_ID = `${SITE_URL}/#organization`
@@ -86,9 +87,9 @@ export function webApplicationLd(opts?: {
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,
-    dateModified: opts?.dateModified ?? "2026-12-13",
+    dateModified: opts?.dateModified ?? LAST_UPDATED,
     description:
-      "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace decision calculator using Weibull survival probability, Net Present Cost (NPC) math, BLS OEWS 49-9031 labor rates, and U.S. EIA residential energy benchmarks (18.17 ¢/kWh).",
+      "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace decision calculator using Weibull survival probability, Net Present Cost (NPC) math, BLS OEWS 49-9031 labor rates, and U.S. EIA residential energy benchmarks.",
     offers: {
       "@type": "Offer",
       price: "0",

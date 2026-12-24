@@ -65,7 +65,7 @@ export function AttributionPoll() {
               aria-pressed={active}
               onClick={() => handleVote(option.source)}
               className={cn(
-                "rounded-(--radius-pill) border px-2.5 py-1 text-(length:--text-xs) font-medium transition-colors [transition-duration:var(--duration-fast)]",
+                "rounded-(--radius-pill) border min-h-11 px-3.5 text-(length:--text-xs) font-medium transition-colors [transition-duration:var(--duration-fast)]",
                 "focus-visible:outline-2 focus-visible:outline-(--color-ring)",
                 active
                   ? "border-(--color-brand) bg-(--color-brand-tint) text-(--color-brand-ink)"

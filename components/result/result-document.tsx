@@ -25,9 +25,9 @@ export const ResultDocument = React.forwardRef<
   {
     result: CalculateResponse
     payload: CalculatePayload
-    onAddUpc: () => void
+    onAddModel: () => void
   }
->(function ResultDocument({ result, payload, onAddUpc }, headlineRef) {
+>(function ResultDocument({ result, payload, onAddModel }, headlineRef) {
   const reduced = useReducedMotion()
   // Gate count-up / sweep until after mount so numbers reserve width first.
   const [animate, setAnimate] = React.useState(false)
@@ -38,6 +38,8 @@ export const ResultDocument = React.forwardRef<
 
   const withheld = isWithheld(result)
   const coveredByMaker = result.recall.status === "active" || payload.warranty
+  // A leaking tank is not a money question, so no cost panel applies.
+  const terminal = result.terminalFault !== null
   const nearlyNew = payload.age !== undefined && payload.age < 2
   const hasHazard =
     result.safety.professionalRequired || result.safety.hazards.length > 0
@@ -48,7 +50,7 @@ export const ResultDocument = React.forwardRef<
 
       {/* One plain sentence. A recall or warranty verdict is not about the money,
           so it explains itself instead of quoting the cost comparison. */}
-      {coveredByMaker ? (
+      {coveredByMaker || terminal ? (
         <p className="text-pretty text-(length:--text-lg) leading-relaxed text-(--color-body)">
           {result.verdictExplanation}
         </p>
@@ -89,39 +91,43 @@ export const ResultDocument = React.forwardRef<
           <SafetyPanel safety={result.safety} className="col-span-12" />
         )}
 
-        <CostComparison
-          npc={result.npc}
-          withheld={withheld}
-          animate={animate}
-          className="col-span-12 lg:col-span-7"
-        />
-        <RulPanel
-          rul={result.rul}
-          animate={animate}
-          className="col-span-12 lg:col-span-5"
-        />
+        {!terminal && (
+          <>
+            <CostComparison
+              npc={result.npc}
+              withheld={withheld}
+              animate={animate}
+              className="col-span-12 lg:col-span-7"
+            />
+            <RulPanel
+              rul={result.rul}
+              animate={animate}
+              className="col-span-12 lg:col-span-5"
+            />
 
-        <RepairCostPanel
-          repairCost={result.repairCost}
-          animate={animate}
-          className="col-span-12 sm:col-span-6"
-        />
-        <EnergyPanel
-          energy={result.energy}
-          animate={animate}
-          className="col-span-12 sm:col-span-6"
-        />
+            <RepairCostPanel
+              repairCost={result.repairCost}
+              animate={animate}
+              className="col-span-12 sm:col-span-6"
+            />
+            <EnergyPanel
+              energy={result.energy}
+              animate={animate}
+              className="col-span-12 sm:col-span-6"
+            />
 
-        <ConfidencePanel
-          confidence={result.confidence}
-          className="col-span-12 sm:col-span-6"
-        />
+            <ConfidencePanel
+              confidence={result.confidence}
+              className="col-span-12 sm:col-span-6"
+            />
+          </>
+        )}
 
-        {/* Recall: half-width invitation when not checked; otherwise status. */}
+        {/* Recall: an invitation when not checked; otherwise the status. */}
         <RecallPanel
           recall={result.recall}
-          onAddUpc={onAddUpc}
-          className="col-span-12 sm:col-span-6"
+          onAddModel={onAddModel}
+          className={cn("col-span-12", !terminal && "sm:col-span-6")}
         />
 
         {/* Safety in its normal slot when there is no hazard to escalate. */}
@@ -129,11 +135,13 @@ export const ResultDocument = React.forwardRef<
           <SafetyPanel safety={result.safety} className="col-span-12 sm:col-span-6" />
         )}
 
-        <ProvenancePanel
-          provenance={result.provenance}
-          npc={result.npc}
-          className="col-span-12"
-        />
+        {!terminal && (
+          <ProvenancePanel
+            provenance={result.provenance}
+            npc={result.npc}
+            className="col-span-12"
+          />
+        )}
       </div>
 
       {/* Partner links after the analysis, on a flatter surface. */}

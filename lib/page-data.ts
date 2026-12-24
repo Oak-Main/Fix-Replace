@@ -3,6 +3,7 @@
  * Server-only module — assembles static data for every guide and metro page
  * from the existing engine data files. Never imported by client components.
  */
+import { LAST_UPDATED_LONG } from "@/src/data/published"
 import type { ApplianceCategory, BrandTier } from "@/src/core/types"
 import { LIFESPANS, getLifespanBand } from "@/src/data/lifespans"
 import {
@@ -178,8 +179,8 @@ export interface GuideData {
   faqs: GuideFaq[]
 }
 
-const PROVENANCE = "Data reviewed July 19, 2026"
-const SOURCES = "BLS OEWS 49-9031 · NAHB life-expectancy tables · EIA residential rates"
+const PROVENANCE = `Data reviewed ${LAST_UPDATED_LONG}`
+const SOURCES = "Lifespans and repair prices are our estimates, checked against published ranges"
 
 function isGuideSlug(v: string): v is GuideSlug {
   return GUIDE_SLUGS.some((g) => g.slug === v)
@@ -330,7 +331,7 @@ function buildGuideFaqs({
   return [
     {
       q: `How long should ${article} ${noun} last?`,
-      a: `A mid-range ${noun} typically lasts ${mid.range}. Budget models run shorter and premium units longer — see the lifespan table above for the full tier breakdown drawn from NAHB and InterNACHI data.`,
+      a: `A mid-range ${noun} typically lasts ${mid.range}. Budget models run shorter and premium units longer — see the lifespan table above for our full tier breakdown.`,
     },
     {
       q: `Is it worth repairing ${article} ${noun}?`,

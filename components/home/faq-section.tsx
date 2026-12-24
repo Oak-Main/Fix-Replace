@@ -9,11 +9,11 @@ import { Container } from "@/components/ui/container"
 export const FAQS = [
   {
     q: "Is this really free?",
-    a: "Yes. No sign-up, no paywall, no email gate. The verdict appears instantly on this page. We make money through optional partner links at the bottom of the result — never by holding your answer hostage.",
+    a: "Yes. No sign-up, no paywall, no email gate. The verdict appears instantly on this page. The shop links under the result are plain links that pay us nothing today. If that changes, the page will say so.",
   },
   {
     q: "How accurate is the verdict?",
-    a: "We use Weibull lifespan curves fitted to NAHB and InterNACHI data, localized BLS labor rates, and EIA energy costs. Every result includes a confidence score and shows every assumption. When the data can't support a confident answer, we say so.",
+    a: "It is an estimate. Repair wages come from BLS and energy prices from EIA. Lifespans, part costs and appliance prices are our own estimates, and lifespans are checked against the InterNACHI chart. Every result includes a confidence score and shows every assumption. When the data can't support a confident answer, we say so.",
   },
   {
     q: "What if my appliance isn't listed?",
@@ -21,15 +21,15 @@ export const FAQS = [
   },
   {
     q: "Do you store my information?",
-    a: "No. Your inputs stay in your browser, and we don't sell data. The only server call is the calculation itself, which is stateless. Google Analytics counts page visits; the privacy policy names every tool we use.",
+    a: "No. Your entries are sent to our server to work out the answer and are not saved. Google Analytics counts visits, finished verdicts and shop clicks, never what you typed. Visitors in Europe and the UK are asked first. The privacy policy names every tool we use.",
   },
   {
     q: "Can I trust the repair cost estimates?",
-    a: "They're based on real part costs and localized labor rates, but every repair is different. Use the verdict as a starting point, then get a second quote if the numbers are close. We show you exactly how we calculated everything.",
+    a: "They are our estimates, adjusted by local repair wages, and every repair is different. Use the verdict as a starting point, then get a second quote if the numbers are close. We show you exactly how we calculated everything.",
   },
   {
     q: "What about recalls?",
-    a: "If you provide a UPC, we check CPSC recall data. If there's an active recall, the verdict changes — manufacturers often repair recalled units for free. We never assume a recall exists without checking.",
+    a: "Enter a brand and model, or the barcode, and we search federal recall notices. A barcode match changes the verdict, because the manufacturer must offer a free remedy. A brand or model match gives you the notices to check. No match never means the appliance is clear.",
   },
 ]
 

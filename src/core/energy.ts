@@ -11,7 +11,7 @@ import { resolveEnergyRates } from '../data/energyRates';
  * Localized energy sub-model. The current unit's use follows the federal
  * standard in force when it was made. Replacing an old unit with a more efficient
  * one yields operating savings that compound over the ownership horizon; in
- * high-utility-cost states (e.g. New York at 26.49 ¢/kWh) those savings can
+ * high-utility-cost states those savings can
  * flip the decision toward replacement.
  */
 
@@ -44,5 +44,6 @@ export function computeEnergy(
     electricityRate: rates.electricRate,
     gasRate: current.therms > 0 || replacement.therms > 0 ? rates.gasRate : 0,
     localized: rates.localized,
+    state: rates.localized ? rates.state : null,
   };
 }

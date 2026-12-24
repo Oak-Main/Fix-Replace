@@ -1,17 +1,19 @@
 import Link from "next/link"
 import { Container } from "@/components/ui/container"
+import { NATIONAL_ELECTRIC_LABEL } from "@/src/data/energyRates"
 
 const USE_IF = [
-  "You hold an out-of-warranty technician quote for one of 12 major household appliances and want a 10-year Net Present Cost comparison instead of a flat 50% rule-of-thumb.",
+  "You hold an out-of-warranty technician quote for one of 12 major household appliances and want costs compared over the life of a new unit instead of a flat 50% rule-of-thumb.",
   "Your appliance is mid-life (4–11 years) where Weibull wear-out hazard and secondary failure risk materially shift the true cost of repairing.",
-  "You live in a high-wage labor market (BLS OEWS 49-9031) or a high-electricity state above the 18.17 ¢/kWh U.S. EIA residential mean, where efficiency savings accelerate replacement payback.",
+  `You live where repair wages (BLS OEWS 49-9031) or power prices sit far from the U.S. average of ${NATIONAL_ELECTRIC_LABEL}, so national rules of thumb mislead.`,
   "You want an instant, 100% ad-free and lead-wall-free verdict without entering an email address or phone number.",
 ]
 
 const CHECK_FIRST_IF = [
   "Your appliance is still covered by a manufacturer, home, or credit-card extended warranty that caps out-of-pocket repair spend.",
-  "An active CPSC safety recall applies to your model UPC, because manufacturers must provide a free repair, replacement, or refund remedy first.",
+  "A CPSC safety recall covers your model, because manufacturers must provide a free repair, replacement, or refund remedy first.",
   "The fault involves natural gas valves, sealed refrigerant lines, or high-voltage microwave capacitors — hire a licensed technician regardless of the financial margin.",
+  "Your water heater's tank itself is leaking. No repair will hold, so shut off the water and the power or gas, then plan a replacement.",
   "The quoted repair price looks abnormally high for the part and metro, signaling you should collect a second independent written estimate before deciding.",
 ]
 
@@ -34,7 +36,7 @@ export function ConditionalHooks() {
             modeling whenever an out-of-warranty appliance repair quote falls in the
             gray zone between an obvious minor fix and catastrophic end-of-life
             failure. Unlike the generic 50% rule, our engine weighs local BLS OEWS
-            49-9031 repair wages, U.S. EIA electricity rates (18.17 ¢/kWh average),
+            49-9031 repair wages, U.S. EIA electricity rates ({NATIONAL_ELECTRIC_LABEL} average),
             and repeat-failure hazard—while flagging warranty coverage and CPSC
             safety recalls first.
           </p>

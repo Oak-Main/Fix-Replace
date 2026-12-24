@@ -46,7 +46,7 @@ export function Segmented({
             key={opt.value}
             htmlFor={id}
             className={cn(
-              "relative cursor-pointer rounded-[calc(var(--radius-sm)-3px)] px-3.5 py-1.5 text-(length:--text-sm) font-medium",
+              "relative inline-flex min-h-11 cursor-pointer items-center rounded-[calc(var(--radius-sm)-3px)] px-3.5 py-1.5 text-(length:--text-sm) font-medium",
               "transition-colors [transition-duration:var(--duration-fast)] [transition-timing-function:var(--ease-out-quint)]",
               "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--color-ring)",
               checked

@@ -52,6 +52,12 @@ export function VerdictHero({
 
       <div className="flex min-w-0 flex-1 flex-col items-center gap-4 text-center md:items-start md:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+          {result.terminalFault ? (
+            <Badge variant="danger">
+              <ShieldAlert aria-hidden />
+              Shut off the water and the power or gas
+            </Badge>
+          ) : (
           <Badge variant={confidenceVariant(confidence.level)}>
             {confidence.level === "suppressed" && verdict !== "uncertain"
               ? "Unusually high quote"
@@ -69,8 +75,9 @@ export function VerdictHero({
               </span>
             ) : null}
           </Badge>
+          )}
 
-          {hazardous ? (
+          {hazardous && !result.terminalFault ? (
             <Badge variant="danger">
               <ShieldAlert aria-hidden />
               Licensed pro required

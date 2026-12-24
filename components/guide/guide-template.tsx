@@ -2,6 +2,7 @@
  * GuideTemplate — shared layout for every appliance cost-guide page.
  * Pure server component; no client interactivity needed.
  */
+import { LIFESPAN_SOURCE, LIFESPAN_SOURCE_URL } from "@/src/data/published"
 import { NATIONAL_MEAN_WAGE, WAGE_RELEASE } from "@/src/data/laborRates"
 import * as React from "react"
 import Link from "next/link"
@@ -104,16 +105,16 @@ export function GuideTemplate({ data }: GuideTemplateProps) {
               How long does {article} {noun} last?
             </h2>
             <p className="mb-5 text-(length:--text-sm) text-(--color-muted)">
-              Median lifespan by brand tier, from NAHB field data. Source:{" "}
+              Our estimates by brand tier. They are not survey figures. Compare them with the{" "}
               <a
-                href="https://www.nahb.org/news-and-economics/housing-economics/special-studies/study-of-life-expectancy-of-home-components"
+                href={LIFESPAN_SOURCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--color-brand) underline underline-offset-2"
               >
-                NAHB Study of Life Expectancy of Home Components
+                {LIFESPAN_SOURCE}
               </a>
-              .
+              , which gives one range per appliance.
             </p>
             <div className="overflow-x-auto rounded-(--radius-md) border border-(--color-line)">
               <table className="w-full text-(length:--text-sm)">

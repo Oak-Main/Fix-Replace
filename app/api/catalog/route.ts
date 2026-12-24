@@ -19,7 +19,7 @@ export function GET() {
       label: c.label,
       fuelDependent: c.fuelDependent,
       defaultFuel: c.defaultFuel,
-      components: c.components.map((comp) => ({
+      components: [...c.terminalFaults, ...c.components].map((comp) => ({
         id: comp.id,
         label: comp.label,
       })),

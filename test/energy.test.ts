@@ -13,12 +13,12 @@ describe('computeEnergy — localized energy sub-model', () => {
     expect(ny.annualSavings).toBeGreaterThan(wa.annualSavings);
   });
 
-  it('pins the anchored NY electricity rate (0.2649 $/kWh)', () => {
+  it('pins the anchored NY electricity rate (EIA, January to October 2026)', () => {
     const ny = computeEnergy('refrigerator_freestanding', 'electric', { state: 'NY' }, true, OLD);
-    expect(ny.electricityRate).toBeCloseTo(0.2649, 4);
+    expect(ny.electricityRate).toBeCloseTo(0.2912, 4);
     // 1993 federal limit 16.5 x 30 + 367 = 862 kWh; new is 10% under 582.5.
-    expect(ny.annualOldCost).toBeCloseTo(862 * 0.2649, 4);
-    expect(ny.annualNewCost).toBeCloseTo(582.5 * 0.9 * 0.2649, 4);
+    expect(ny.annualOldCost).toBeCloseTo(862 * 0.2912, 4);
+    expect(ny.annualNewCost).toBeCloseTo(582.5 * 0.9 * 0.2912, 4);
     expect(ny.localized).toBe(true);
   });
 
@@ -32,7 +32,7 @@ describe('computeEnergy — localized energy sub-model', () => {
     const nonEs = computeEnergy('refrigerator_freestanding', 'electric', { state: 'NY' }, false, OLD);
     expect(es.annualSavings).toBeGreaterThanOrEqual(nonEs.annualSavings);
     // A non-ENERGY-STAR replacement only meets today's federal limit.
-    expect(nonEs.annualNewCost).toBeCloseTo(582.5 * 0.2649, 4);
+    expect(nonEs.annualNewCost).toBeCloseTo(582.5 * 0.2912, 4);
     // Both still beat running the old unit.
     expect(nonEs.annualNewCost).toBeLessThan(nonEs.annualOldCost);
   });
@@ -55,21 +55,21 @@ describe('computeEnergy — localized energy sub-model', () => {
 
   it('a gas water heater uses the gas rate and therms', () => {
     const wh = computeEnergy('water_heater', 'gas', { state: 'NY' }, true, OLD);
-    // NY gas rate 1.70 $/therm; old 215 therms, new 185 therms.
-    expect(wh.gasRate).toBeCloseTo(1.7, 4);
-    expect(wh.annualOldCost).toBeCloseTo(215 * 1.7, 3);
-    expect(wh.annualNewCost).toBeCloseTo(185 * 1.7, 3);
+    // NY 2025 gas price, $17.60 per thousand cubic feet; old 215 therms, new 185 therms.
+    expect(wh.gasRate).toBeCloseTo(17.6 / 10.37, 4);
+    expect(wh.annualOldCost).toBeCloseTo(215 * 17.6 / 10.37, 3);
+    expect(wh.annualNewCost).toBeCloseTo(185 * 17.6 / 10.37, 3);
   });
 
   it('localized flag is false and national rates used when no state is provided', () => {
     const r = computeEnergy('refrigerator_freestanding', 'electric', undefined, true, OLD);
     expect(r.localized).toBe(false);
-    expect(r.electricityRate).toBeCloseTo(0.178, 4); // NATIONAL_ELECTRIC_RATE
+    expect(r.electricityRate).toBeCloseTo(0.1822, 4); // NATIONAL_ELECTRIC_RATE
   });
 
   it('localized flag is false for an unknown state', () => {
     const r = computeEnergy('refrigerator_freestanding', 'electric', { state: 'ZZ' }, true, OLD);
     expect(r.localized).toBe(false);
-    expect(r.electricityRate).toBeCloseTo(0.178, 4);
+    expect(r.electricityRate).toBeCloseTo(0.1822, 4);
   });
 });

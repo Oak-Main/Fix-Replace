@@ -3,11 +3,21 @@ import { PageHero } from "@/components/site/page-hero"
 import { Container } from "@/components/ui/container"
 import { breadcrumbLd, organizationLd, websiteLd, graphLd, jsonLdScript } from "@/lib/json-ld"
 import { SITE_URL, ogImageUrl } from "@/lib/site"
+import {
+  ELECTRIC_RATE_PERIOD,
+  ELECTRIC_RATE_URL,
+  GAS_RATE_PERIOD,
+  GAS_RATE_URL,
+  NATIONAL_ELECTRIC_LABEL,
+  NATIONAL_GAS_RATE,
+  THERMS_PER_MCF,
+} from "@/src/data/energyRates"
+import { LAST_UPDATED_LONG, LIFESPAN_SOURCE, LIFESPAN_SOURCE_URL } from "@/src/data/published"
 
 export const metadata: Metadata = {
   title: "Data Sources & Methodology — RepairOrReplace",
   description:
-    "Every data source, update schedule, and assumption behind RepairOrReplace. BLS OEWS, EIA RECS, NAHB, InterNACHI, CPSC — all cited with direct links.",
+    "Every data source, update schedule, and assumption behind RepairOrReplace. BLS, EIA, InterNACHI and CPSC, with direct links, and which figures are our own estimates.",
   alternates: { canonical: `${SITE_URL}/methodology` },
   openGraph: {
     title: "Data Sources & Methodology",
@@ -18,7 +28,7 @@ export const metadata: Metadata = {
         url: ogImageUrl({
           type: "editorial",
           title: "Where every number comes from",
-          description: "BLS, EIA, NAHB, InterNACHI and CPSC — every input cited and dated.",
+          description: "BLS, EIA, InterNACHI and CPSC, plus our own estimates, each dated.",
         }),
         width: 1200,
         height: 630,
@@ -29,20 +39,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 }
 
-const SOURCES = [
+const SOURCES: { label: string; source: string; used: string; updated: string; link?: string }[] = [
   {
     label: "Appliance lifespans",
-    source: "NAHB / Bank of America Home Equity Study",
-    used: "Weibull scale (η) calibration; median expected life by category",
-    updated: "Study vintage 2007; corroborated against InterNACHI 2023",
-    link: "https://www.nahb.org/advocacy/industry-news/2007/10/Study-Examines-How-Long-Building-Products-Last",
-  },
-  {
-    label: "Inspection benchmarks",
-    source: "InterNACHI Standards of Practice",
-    used: "Cross-check on NAHB lifespans; failure-mode catalogue",
-    updated: "Reviewed 2023",
-    link: "https://www.internachi.org/training/articles/appliance-life-expectancy/",
+    source: LIFESPAN_SOURCE,
+    used: "Our lifespan ranges by brand tier are our own estimates, checked against this chart. Our mid-range figures run longer than it for refrigerators, dishwashers and central air, which leans those verdicts toward repair",
+    updated: "Read December 24, 2026",
+    link: LIFESPAN_SOURCE_URL,
   },
   {
     label: "Labor wages",
@@ -52,24 +55,30 @@ const SOURCES = [
     link: "https://www.bls.gov/oes/tables.htm",
   },
   {
-    label: "Residential electricity & gas rates",
-    source: "EIA Residential Energy Consumption Survey (RECS) + Form EIA-861",
-    used: "Annual energy spend per appliance; per-state electricity and gas rates",
-    updated: "RECS 2020; Form EIA-861 2022",
-    link: "https://www.eia.gov/consumption/residential/",
+    label: "Electricity prices",
+    source: "EIA Electric Power Monthly, table 5.6.B",
+    used: `Average home price in each state and D.C.; ${NATIONAL_ELECTRIC_LABEL} nationally`,
+    updated: `${ELECTRIC_RATE_PERIOD}, preliminary; released December 22, 2026`,
+    link: ELECTRIC_RATE_URL,
   },
   {
-    label: "Replacement cost indices",
-    source: "BLS Consumer Price Index — Household appliances (series CUUR0000SEHG)",
-    used: "Nominal replacement cost by appliance category, adjusted for inflation",
-    updated: "Through April 2026",
-    link: "https://data.bls.gov/timeseries/CUUR0000SEHG",
+    label: "Natural gas prices",
+    source: "EIA Natural Gas Prices, residential",
+    used: `Average home price in each state and D.C., converted at EIA's ${THERMS_PER_MCF} therms per thousand cubic feet; $${NATIONAL_GAS_RATE.toFixed(2)} a therm nationally`,
+    updated: `${GAS_RATE_PERIOD} annual average; released November 30, 2026`,
+    link: GAS_RATE_URL,
+  },
+  {
+    label: "Repair, new-unit and removal prices",
+    source: "Our own estimates",
+    used: "Fixed figures in the calculator, not a price feed. Repair labor is adjusted by the local wage. Get real quotes before you decide",
+    updated: "Reviewed December 24, 2026",
   },
   {
     label: "Recall data",
-    source: "CPSC SaferProducts.gov / Recalls.gov API",
-    used: "Barcode (UPC) lookup when you enter one. Many recalls list only model numbers, so no match is not an all-clear",
-    updated: "Live — queried at request time",
+    source: "CPSC SaferProducts.gov",
+    used: "Barcode lookup, and a search of recall notices by brand and model. Only a barcode match changes the verdict. No match is not an all-clear",
+    updated: "Barcode live; notices refreshed daily",
     link: "https://www.saferproducts.gov/",
   },
   {
@@ -102,7 +111,7 @@ export default function MethodologyPage() {
         eyebrow="Data sources"
         heading="Where every number comes from"
         lede="The sources behind the calculator, and which figures are our own estimates."
-        provenanceLine="Last reviewed December 24, 2026"
+        provenanceLine={`Last reviewed ${LAST_UPDATED_LONG}`}
       />
       <Container>
         <div className="py-12 pb-24">
@@ -122,9 +131,13 @@ export default function MethodologyPage() {
                   <tr key={row.label} className="border-b border-(--color-line) align-top">
                     <td className="py-4 pr-6 font-medium text-(--color-ink)">{row.label}</td>
                     <td className="py-4 pr-6 text-(--color-body)">
-                      <a href={row.link} className="text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)" target="_blank" rel="noopener noreferrer">
+                      {row.link ? (
+<a href={row.link} className="text-(--color-brand) underline decoration-1 underline-offset-2 hover:text-(--color-brand-strong)" target="_blank" rel="noopener noreferrer">
                         {row.source}
                       </a>
+) : (
+row.source
+)}
                     </td>
                     <td className="py-4 pr-6 text-(--color-body)">{row.used}</td>
                     <td className="py-4 text-(--color-muted)">{row.updated}</td>
@@ -140,7 +153,11 @@ export default function MethodologyPage() {
               <div key={row.label} className="rounded-(--radius-lg) border border-(--color-line) bg-(--color-surface) p-4">
                 <dt className="font-semibold text-(--color-ink)">{row.label}</dt>
                 <dd className="mt-1 text-(length:--text-sm) text-(--color-body)">
-                  <a href={row.link} className="text-(--color-brand) underline" target="_blank" rel="noopener noreferrer">{row.source}</a>
+                  {row.link ? (
+<a href={row.link} className="text-(--color-brand) underline" target="_blank" rel="noopener noreferrer">{row.source}</a>
+) : (
+row.source
+)}
                 </dd>
                 <dd className="mt-1 text-(length:--text-xs) text-(--color-muted)">{row.used}</dd>
                 <dd className="mt-1 text-(length:--text-xs) text-(--color-muted)">{row.updated}</dd>
