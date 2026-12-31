@@ -23,6 +23,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
+      data-geo-methodology="true"
       className="border-t border-(--color-line) bg-(--color-canvas) py-20"
     >
       <Container>

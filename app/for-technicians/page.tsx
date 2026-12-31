@@ -44,7 +44,7 @@ export default function ForTechniciansPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "For professionals" }]}
         eyebrow="Professionals"
         heading="For appliance repair professionals"
-        lede="Reference the cost guides in your estimates, or use the labor-rate pages to show how local markets compare."
+        lede="Reference the independent appliance cost guides in your customer estimates, or use the local labor-rate pages to show how regional markets compare."
       />
       <Container>
         <div className="mx-auto max-w-[72ch] py-12 pb-24">

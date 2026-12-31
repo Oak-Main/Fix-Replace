@@ -1,0 +1,635 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "dom_repairorreplace",
+  "canonical_origin": "https://www.repair-or-replace.net",
+  "indexnow_key": "d390aee0a606d453b3585684871efd3e",
+  "generated_at_utc": "2026-12-31T09:54:28Z",
+  "pages": [
+    {
+      "page_url": "https://www.repair-or-replace.net/about",
+      "route": "/about",
+      "title": "About RepairOrReplace — Why This Tool Exists · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "About",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "df2360c6dd87fffb29d6763f635f3547edbfbe2bff7c3f20cdd9263937f7ec11",
+      "jsonld_graph_sha256": "9736f714660615b52c5762910f4d39d4ca5aa8021a390a3f4e90743974aa1a29"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/dishwashers",
+      "route": "/cost-guides/dishwashers",
+      "title": "Dishwasher repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Dishwasher",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "e26ae9c109615028d2047ebdfb4d6f29213268329df1d2ac701de5c736b44b09",
+      "jsonld_graph_sha256": "9270d17e3afd66c94b2db1d7ae8f7e82bc0421ca6991c725bd2ae956a213f3f5"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/dryers",
+      "route": "/cost-guides/dryers",
+      "title": "Dryer repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Dryer",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "b0287a18c2db15aaa0ada5028eb1f523a7e1bb9639251422073e469eebe20683",
+      "jsonld_graph_sha256": "0567a41a77e0e6e156c7bc7efe24b7376bacd0d8b5368618248679a994f6b307"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/hvac",
+      "route": "/cost-guides/hvac",
+      "title": "Central HVAC repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Central HVAC",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "e0ff2bd48bd35fcaa458b7211f1e441c710a4699aeeb69cfa621a409b94934b9",
+      "jsonld_graph_sha256": "b7efa1be82d45bbb431ef9d6460b5deaf64d809bc1c9566e890cc1210355dbbe"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/microwaves",
+      "route": "/cost-guides/microwaves",
+      "title": "Microwave repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Microwave",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "52f229e10ee0ba56e22a2cc785ca6080cc7c9536619d81d9ece3a908da113262",
+      "jsonld_graph_sha256": "6b4998d51fc73cf8f0d81e445e5a5d8f916cd1ee6daefffb4cf19f9d79805cb9"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/ranges",
+      "route": "/cost-guides/ranges",
+      "title": "Range repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Range",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "77ef13167b6f5cfebe8621693bf79d3a04fb5cbdbd704f9dcabf6fc2a568a0a8",
+      "jsonld_graph_sha256": "e9c0a1592b6c938861da7ffef5b1f12417768539e25e493300b93c15b9ae91a5"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/refrigerators",
+      "route": "/cost-guides/refrigerators",
+      "title": "Refrigerator repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Refrigerator",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "6ffc28443b6970521eec72b90c460cceebb49e97fa2ff45e49d634189937b76c",
+      "jsonld_graph_sha256": "0025b2096439fce8071700c6d9ca6847f5aa33aff5d45318ae9cd9b590b263da"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/wall-ovens",
+      "route": "/cost-guides/wall-ovens",
+      "title": "Wall Oven repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Wall Oven",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "604195be0f8997db4d4864a3e4b7b9ca56dad78b66d436c5805c5d9617b2bb8f",
+      "jsonld_graph_sha256": "f2810d6e208dc71145268123659ee35a0a40d557cba1a11c3a26d9a09784dfd0"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/washing-machines",
+      "route": "/cost-guides/washing-machines",
+      "title": "Washing Machine repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Washing Machine",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "a2b33c987ebbcc0e7836c39cbbbc973cb4bdc502529b9ac5ed578d24927c671f",
+      "jsonld_graph_sha256": "6d1f16d2f96165f12cab58ae7920c12c67fc4c8ef1177459cabac314c168f84a"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides/water-heaters",
+      "route": "/cost-guides/water-heaters",
+      "title": "Water Heater repair cost guide — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guide · Water Heater",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://recalls.gov/"
+      ],
+      "substantive_body_sha256": "875d0c0a713032f2e7e939ab8c61635bd7b9ed392877609f1b75a7111f95740b",
+      "jsonld_graph_sha256": "e61bbb8fac3fc4c81689da99dbc46aced5a3a059079dbc4015f44c607149feb0"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/cost-guides",
+      "route": "/cost-guides",
+      "title": "Appliance Repair Cost Guides — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Cost guides",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "be47b5c03c2ecdd2ba0e03bdcebdc5860b90b7091e9884ab9d883ecd304d5810",
+      "jsonld_graph_sha256": "0673d238961aa30f5a457615bdfb009713aa3f8f04140af64bb861f044ec80cc"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/for-technicians",
+      "route": "/for-technicians",
+      "title": "For Appliance Repair Professionals — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Professionals",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "f0112cea6c69e40e29d06c9d598f7d28117f296e772911ca133e40eba2896159",
+      "jsonld_graph_sha256": "87d4dbae8b03f960c3f1192f16bef1b5aecdfd475952fe7318d7535c00d6e504"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/how-it-works",
+      "route": "/how-it-works",
+      "title": "How RepairOrReplace Works — The Math Behind the Verdict · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Methodology",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "49a557c7e34a2269f9991ba2acaa38633e585567d14dace01ff923574a1f7b80",
+      "jsonld_graph_sha256": "452cf4a21b0ffba8ed7de5db750bdc52b51a9eb468bb5c469d5813b50e90a75b"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/",
+      "route": "/",
+      "title": "RepairOrReplace — Should you fix it or buy new?",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "RepairOrReplace compares what fixing your broken appliance and buying a new one would each cost you over the new unit&#x27;s expected life.",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm"
+      ],
+      "substantive_body_sha256": "80b7af8a7ffcb509f6befd17e735b91ccacb43c266d1998a21078162a0205c6f",
+      "jsonld_graph_sha256": "60d2dbc7ba3458d6cda9c015dc1d82f44d681d021c3670491070f5b1dbe898ed"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/atlanta",
+      "route": "/local-costs/atlanta",
+      "title": "Atlanta, GA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "961ad0eb50da69542e0559d6f9fd087f89ba73694d72e877e0aec3de8187bd25",
+      "jsonld_graph_sha256": "fcc52165bb090fc8ebc1ba5566de32efbcc1527ba50b38bf72bc25cae455e348"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/austin",
+      "route": "/local-costs/austin",
+      "title": "Austin, TX appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "f9ba517950ded5776dc3aeecc17f36643eea98f3ec8417991393a38f6107c140",
+      "jsonld_graph_sha256": "0f923c713fd7e57819741313ddc11e501b5f259eacaa01aac848d6b50653aa3d"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/boston",
+      "route": "/local-costs/boston",
+      "title": "Boston, MA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "10e2078cbe8a96791432d4fc2de4f6326881ad26655951b2b6657abc36499671",
+      "jsonld_graph_sha256": "f17cceda47b0b00f8f2db2abb335d1e10f8cf24a363a23c9c47b8398daeb63a3"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/charlotte",
+      "route": "/local-costs/charlotte",
+      "title": "Charlotte, NC appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "e57477769a968d61ff225514c4824718c3a83050a96762d71ca12e30c5592fd2",
+      "jsonld_graph_sha256": "3075296a0e2d5c3e99f7493329291affc490939dfb7615038347195bfd872fd4"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/chicago",
+      "route": "/local-costs/chicago",
+      "title": "Chicago, IL appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "72c57aa19e12ffc283f21a69a5a85a1d6e76dba3135d0da6174af37323fbc9f8",
+      "jsonld_graph_sha256": "da1e63152867e57a76c55d17d3dc954948f125e1e6558f282041b81ac342e559"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/dallas",
+      "route": "/local-costs/dallas",
+      "title": "Dallas, TX appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "359141a91237a462a67b5c3793e574164af38bcade5e96619a00f7ba36b367d3",
+      "jsonld_graph_sha256": "7c5ceaa5ce290b1f4df5b53b2b574fda25b82b0ff3c625fa1fb09d7866783315"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/denver",
+      "route": "/local-costs/denver",
+      "title": "Denver, CO appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "b0cfd14831ccc0ce60ae5f1d146eac3c5719a83f5a04666bacfe97ce913fc31a",
+      "jsonld_graph_sha256": "81a4f47ca59e0f5054ea4fda3ae22051c6b2dad15809a49d93837aebb03dbe98"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/detroit",
+      "route": "/local-costs/detroit",
+      "title": "Detroit, MI appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "15a201da2e7d76b9ed62ffba1aba78784714db7dc7497d201e009189744bb934",
+      "jsonld_graph_sha256": "f89598c54e6254782cd3fc60f82370236ed2b3ec01c2a55e70782aef0210a873"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/houston",
+      "route": "/local-costs/houston",
+      "title": "Houston, TX appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "644d07cebc8e43b2819afee9f7e06026c5447804ad8a61d31c393c66245594d5",
+      "jsonld_graph_sha256": "dba1ee828f958e127a5a65c1f49dfe6fbeb49efa40a0b810d662aa17be2f417f"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/las-vegas",
+      "route": "/local-costs/las-vegas",
+      "title": "Las Vegas, NV appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "4b071faed69bd92fb3d84dc8958a207400e4a0b13637882a29da1d171d12b733",
+      "jsonld_graph_sha256": "ec35a1304a47c488b38058e60f32d60faa72ff47f736261bc11e3c1ac4a916b4"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/los-angeles",
+      "route": "/local-costs/los-angeles",
+      "title": "Los Angeles, CA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "27b538d10ef4f2cf7894cc9efa4a6d8926ea20da447c5aa21c756df6b69e1311",
+      "jsonld_graph_sha256": "84421cb2b8e469fecad3486958e9ff3e8865d0fd7e92baebe88a9e54956700ab"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/miami",
+      "route": "/local-costs/miami",
+      "title": "Miami, FL appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "a0ed6936a49e5df29bf66f5bbfb9ce24c4dcde218deeacfaa56be9e26574a832",
+      "jsonld_graph_sha256": "59963af6153750cbc2f4127301f404a305e5dce56b9f071ca6cfc50193aaff40"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/minneapolis",
+      "route": "/local-costs/minneapolis",
+      "title": "Minneapolis–St. Paul, MN appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "26da9ac68201390698f03d3613c290c6a8a5a3d876adeee6cec30f8a9f015835",
+      "jsonld_graph_sha256": "727adfb0e20080d2911703cdf5e7d8fba36f80278cbb95db6c35b09d2f009910"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/nashville",
+      "route": "/local-costs/nashville",
+      "title": "Nashville, TN appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "911d0021c3f2265a27af47adeb7d73abfbf41740524143909be135293493401d",
+      "jsonld_graph_sha256": "c2ef8bfae00688c258055f9dac237e8dcc84978aa96b4210643ee4aad01ab084"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/new-york",
+      "route": "/local-costs/new-york",
+      "title": "New York, NY appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "ab658b85651f0df2563f22400712ff41882855bde95f91554e0225c1ad44c00c",
+      "jsonld_graph_sha256": "c086182da7b65c3fc14a233d5642c3b5210a310a1c21db97b6bd91b92d415f41"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/philadelphia",
+      "route": "/local-costs/philadelphia",
+      "title": "Philadelphia, PA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "dc51205f1e313006787f5f01b70c8377e8320614ff42761e069410bf09ba7fe7",
+      "jsonld_graph_sha256": "3081dc3418b4acfd03aa355e8a2c6d3c78625b15d536a1f69a693d3e91442eba"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/phoenix",
+      "route": "/local-costs/phoenix",
+      "title": "Phoenix, AZ appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "7b24e3e9a37e2d5af2aa850edd9612d30b7e3c11affe29d5d896e104e8716d14",
+      "jsonld_graph_sha256": "63ed70454c45e260c9c0763c2a063aefe2c2d014ca9f85dc38fcf1d764a0cb5a"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/portland",
+      "route": "/local-costs/portland",
+      "title": "Portland, OR appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "c117bf367145db9e9ed7dba529d095b6e140b22f1a929c342b5c964dc1195e48",
+      "jsonld_graph_sha256": "139e658298840a40d61faa7d55eac6ea4cd74557f2471eece0638cd240ae12d6"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/san-diego",
+      "route": "/local-costs/san-diego",
+      "title": "San Diego, CA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "3c20191953a64b023cc71c37a6206a8375175cad41a9c1dba1315ff1d8394545",
+      "jsonld_graph_sha256": "21daff138032302d0f1648dcbb9415d5aa7458b3eac185932ed237cd20cdc87b"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/san-francisco",
+      "route": "/local-costs/san-francisco",
+      "title": "San Francisco, CA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "283850651b4328d19d8ed0e8beeb7335a6eed5c252e02285c89af474a1549c22",
+      "jsonld_graph_sha256": "9aca92add3d56c69593df245f4cb642b168bf99b10b70c5ad8d2f38e142cc3ea"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/seattle",
+      "route": "/local-costs/seattle",
+      "title": "Seattle, WA appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "fe48c93f3f0fdda01d83e9996de3a884eb448b33fd0502728fc2b1bd2c8b30db",
+      "jsonld_graph_sha256": "52c9c91431a7128dfa51153ba47e021afe227df7704c9bf8e40ca6cdf32b0f68"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs/washington-dc",
+      "route": "/local-costs/washington-dc",
+      "title": "Washington, DC appliance repair labor rates · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "34b3e48e92164c1ad91760e2638b8b52d2d2d14c27eac226db6809fc2784c4d3",
+      "jsonld_graph_sha256": "81eeb26379f163b7a3c8bc12ecd3cf9c8f385f619b97dba932032ad3944747c3"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/local-costs",
+      "route": "/local-costs",
+      "title": "Appliance repair labor rates by metro · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Local labor costs",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/"
+      ],
+      "substantive_body_sha256": "7f546e5cad4ea74572519ea870b84dafbfcb6fdec9d31515da3e8f0287062dcc",
+      "jsonld_graph_sha256": "1363fd2b2cf71f16c0e9cf29fd080f731386ab03397fef1c5f4aa813739e20d6"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/methodology",
+      "route": "/methodology",
+      "title": "Data Sources &amp; Methodology — RepairOrReplace · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Data sources",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm",
+        "https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm",
+        "https://www.law.cornell.edu/cfr/text/10/430.32",
+        "https://www.energystar.gov/products"
+      ],
+      "substantive_body_sha256": "5d76be85f4c6bb1b61ae68177ed9ceed86642fd7b45bf5e74c4c0eb598970646",
+      "jsonld_graph_sha256": "74c78e796c0bd21a8660fa77de9c9e41c4869284fa8739eff37b26548f51e6cd"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/recall-checks",
+      "route": "/recall-checks",
+      "title": "Appliance Recall Check — Federal Recall Resources · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "Safety",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.recalls.gov/",
+        "https://www.cpsc.gov/Recalls"
+      ],
+      "substantive_body_sha256": "db65531a75b2c73b9d9c6edc1e168613418ef4e28f308efde67beceb6f58c527",
+      "jsonld_graph_sha256": "c32801dc154242805418d5dda81587b6b8fa630647df39e3db5863611b600958"
+    },
+    {
+      "page_url": "https://www.repair-or-replace.net/vs/50-percent-appliance-rule-vs-weibull-npc-math",
+      "route": "/vs/50-percent-appliance-rule-vs-weibull-npc-math",
+      "title": "50% Appliance Repair Rule vs. Weibull Net Present Cost (NPC) Math · RepairOrReplace",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-24",
+      "answer_lead": "The generic 50% appliance repair rule frequently misclassifies mid-life repairs because it ignores non-linear wear-out risk, brand tier longevity, regional technician wages, and utility efficiency losses. Weibull Net Present Cost (NPC) math compares the discounted cost of repairing and replacing over the new unit&#x27;s expected life, using BLS OEWS 49-9031 metro labor benchmarks and U.S. EIA residential electricity rates ( 18.22 ¢/kWh national average) for a transparent, ad-free verdict.",
+      "citations": [
+        "https://www.bls.gov/oes/tables.htm",
+        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+        "https://www.saferproducts.gov/",
+        "https://www.nachi.org/life-expectancy.htm"
+      ],
+      "substantive_body_sha256": "8495e1546eb2c97ff97f3cec96a542886e7567b9a4eba647e23d6b4b2a36b1f8",
+      "jsonld_graph_sha256": "aed478302ec95f7b5088a5b2394da069c2a732a0faba0ec58609fb999e58bcd3"
+    }
+  ]
+}

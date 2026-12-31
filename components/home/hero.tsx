@@ -63,7 +63,10 @@ export function Hero() {
         </span>
       </h1>
 
-      <p className="aeo-bluf mt-2 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body) lg:mt-5 lg:text-(length:--text-lg)">
+      <p
+        data-aeo-answer="true"
+        className="aeo-bluf mt-2 text-pretty text-(length:--text-base) leading-relaxed text-(--color-body) lg:mt-5 lg:text-(length:--text-lg)"
+      >
         RepairOrReplace compares what fixing your broken appliance and buying a new one would each
         cost you over the new unit&apos;s expected life.
       </p>
@@ -96,6 +99,7 @@ export function KeyFacts() {
 
       <aside
         aria-label="Key facts"
+        data-geo-provenance="true"
         className="aeo-key-facts mt-6 rounded-(--radius-md) border border-(--color-line) bg-(--color-surface) p-4"
       >
         <p className="text-(length:--text-2xs) font-semibold uppercase tracking-[0.12em] text-(--color-muted)">
