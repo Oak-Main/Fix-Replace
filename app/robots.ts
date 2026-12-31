@@ -34,6 +34,18 @@ export default function robots(): MetadataRoute.Robots {
         // back alongside it.
         disallow: ["/api/"],
       },
+      {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "ClaudeBot",
+        ],
+        allow: "/",
+        disallow: ["/api/"],
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

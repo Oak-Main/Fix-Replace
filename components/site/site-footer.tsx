@@ -81,7 +81,7 @@ export function SiteFooter() {
           </address>
 
           <div className="flex flex-col gap-1 text-(length:--text-xs) text-(--color-muted) sm:items-end sm:text-right">
-            <p>
+            <p data-geo-methodology="true">
               Built on net-present-cost math &amp; Weibull lifespan modeling.
             </p>
             <p>

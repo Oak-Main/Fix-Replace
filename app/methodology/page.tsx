@@ -110,7 +110,7 @@ export default function MethodologyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Methodology" }]}
         eyebrow="Data sources"
         heading="Where every number comes from"
-        lede="The sources behind the calculator, and which figures are our own estimates."
+        lede="Every primary federal data source behind the RepairOrReplace net-present-cost calculator, how often each dataset is refreshed, and which lifespan figures are our own estimates."
         provenanceLine={`Last reviewed ${LAST_UPDATED_LONG}`}
       />
       <Container>

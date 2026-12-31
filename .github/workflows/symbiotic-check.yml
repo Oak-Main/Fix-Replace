@@ -1,0 +1,48 @@
+name: Symbiotic AEO + GEO Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  symbiotic-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js site
+        run: npm run build
+
+      - name: Stage static HTML + Symbiotic artifacts
+        run: node scripts/stage-symbiotic-dist.mjs --out-dir .symbiotic-dist
+
+      - name: Capture PR diff
+        run: git diff origin/main...HEAD > /tmp/caller-pr.diff
+
+      - name: Run Symbiotic AEO + GEO Linter
+        run: |
+          node scripts/aeo-geo-lint.mjs \
+            --workspace-dir . \
+            --dist-dir .symbiotic-dist \
+            --domain-id dom_repairorreplace \
+            --canonical-origin https://www.repair-or-replace.net \
+            --vertical CALCULATOR_UTILITY \
+            --layout-lock-status STANDARD \
+            --diff-file /tmp/caller-pr.diff \
+            --report-out /tmp/aeo-geo-lint-report.json

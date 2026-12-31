@@ -10,6 +10,12 @@ import { ORG, SITE_NAME, SITE_URL } from "@/lib/site"
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
 
+export const PRIMARY_CITATIONS = [
+  "https://www.bls.gov/oes/tables.htm",
+  "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b",
+  "https://www.saferproducts.gov/",
+] as const
+
 /**
  * Serialize a JSON-LD object into a <script> tag string for dangerouslySetInnerHTML.
  *
@@ -88,6 +94,7 @@ export function webApplicationLd(opts?: {
     operatingSystem: "Any",
     isAccessibleForFree: true,
     dateModified: opts?.dateModified ?? LAST_UPDATED,
+    citation: [...PRIMARY_CITATIONS],
     description:
       "Free, 100% ad-free and lead-wall-free appliance repair-vs-replace decision calculator using Weibull survival probability, Net Present Cost (NPC) math, BLS OEWS 49-9031 labor rates, and U.S. EIA residential energy benchmarks.",
     offers: {
@@ -107,13 +114,16 @@ export function articleLd(opts: {
   description: string
   dateModified: string
 }): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}${opts.url}`
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${fullUrl}#article`,
     headline: opts.title,
     description: opts.description,
-    url: `${SITE_URL}${opts.url}`,
+    url: fullUrl,
     dateModified: opts.dateModified,
+    citation: [...PRIMARY_CITATIONS],
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": SITE_ID },
   }
@@ -150,9 +160,60 @@ export function breadcrumbLd(
 
 /** Combine multiple JSON-LD nodes into a @graph for a single <script> tag. */
 export function graphLd(...nodes: Record<string, unknown>[]): Record<string, unknown> {
+  const cleaned = nodes.map(({ "@context": _ctx, ...rest }) => ({ ...rest }))
+  const breadcrumb = cleaned.find((n) => n["@type"] === "BreadcrumbList")
+  const items = Array.isArray(breadcrumb?.itemListElement)
+    ? (breadcrumb.itemListElement as Array<Record<string, unknown>>)
+    : []
+  const lastItem = items.length > 0 ? items[items.length - 1] : undefined
+  const article = cleaned.find((n) => n["@type"] === "Article")
+  const webPageNode = cleaned.find(
+    (n) =>
+      n["@type"] === "WebPage" ||
+      n["@type"] === "WebApplication" ||
+      n["@type"] === "SoftwareApplication" ||
+      n["@type"] === "FinancialProduct",
+  )
+  const pageUrl =
+    (typeof webPageNode?.url === "string" && webPageNode.url) ||
+    (typeof article?.url === "string" && article.url) ||
+    (typeof lastItem?.item === "string" && lastItem.item) ||
+    SITE_URL
+  const pageBase = pageUrl.replace(/\/+$/, "")
+
+  if (!webPageNode) {
+    const pageName =
+      (typeof article?.headline === "string" && article.headline) ||
+      (typeof lastItem?.name === "string" && lastItem.name) ||
+      SITE_NAME
+    cleaned.push({
+      "@type": "WebPage",
+      "@id": `${pageBase}/#webpage`,
+      url: pageUrl,
+      name: pageName,
+      dateModified:
+        (typeof article?.dateModified === "string" && article.dateModified) ||
+        LAST_UPDATED,
+      citation: [...PRIMARY_CITATIONS],
+      isPartOf: { "@id": SITE_ID },
+      publisher: { "@id": ORG_ID },
+    })
+  }
+
+  for (const node of cleaned) {
+    if (node["@type"] === "BreadcrumbList") {
+      if (!node["@id"]) node["@id"] = `${pageBase}/#breadcrumb`
+      if (!node.isPartOf) node.isPartOf = { "@id": SITE_ID }
+    } else if (node["@type"] === "FAQPage") {
+      if (!node["@id"]) node["@id"] = `${pageBase}/#faq`
+      if (!node.isPartOf) node.isPartOf = { "@id": SITE_ID }
+      if (!node.publisher) node.publisher = { "@id": ORG_ID }
+    }
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": nodes.map(({ "@context": _ctx, ...rest }) => rest),
+    "@graph": cleaned,
   }
 }
 
@@ -178,13 +239,18 @@ export function webPage(opts: {
   name?: string
   title?: string
   description: string
+  dateModified?: string
 }): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}${opts.url}`
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": `${fullUrl.replace(/\/+$/, "")}/#webpage`,
     name: opts.name ?? opts.title ?? "",
     description: opts.description,
-    url: `${SITE_URL}${opts.url}`,
+    url: fullUrl,
+    dateModified: opts.dateModified ?? LAST_UPDATED,
+    citation: [...PRIMARY_CITATIONS],
     isPartOf: { "@id": SITE_ID },
     publisher: { "@id": ORG_ID },
   }

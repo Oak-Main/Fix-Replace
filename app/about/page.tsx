@@ -43,7 +43,7 @@ export default function AboutPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         eyebrow="About"
         heading="Why this tool exists"
-        lede="One question — repair or replace? — deserves a straight answer grounded in real data, not a sales funnel."
+        lede="One everyday homeowner question — repair or replace? — deserves a straight answer grounded in real labor and energy data, not a sales funnel."
       />
       <Container>
         <div className="mx-auto max-w-[68ch] py-12 pb-24">

@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]}
         eyebrow="Methodology"
         heading="How the math works"
-        lede="The steps behind each verdict, in the order the calculator runs them, and which figures are our own estimates."
+        lede="The five deterministic steps behind every repair-or-replace verdict, in the exact order the calculator runs them, and which figures are our own estimates."
         provenanceLine={`Model reviewed ${LAST_UPDATED_LONG}`}
       />
       <Container>
